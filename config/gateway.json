@@ -1,0 +1,41 @@
+{
+  "network": {
+    "bind_ip": "0.0.0.0",
+    "tcp_port": 5000,
+    "http_host": "0.0.0.0",
+    "http_port": 8000
+  },
+  "serial": {
+    "mode": "pyserial",
+    "port": "COM4",
+    "baud": 115200,
+    "link_ack_timeout_ms": 200,
+    "link_max_retries": 3,
+    "reopen_interval_ms": 1000,
+    "max_frame_bytes": 512,
+    "sim_host": "127.0.0.1",
+    "sim_port": 6001
+  },
+  "tcp": {
+    "max_frame_bytes": 4096
+  },
+  "reliability": {
+    "ack_timeout_ms": 500,
+    "max_retries": 3,
+    "cmd_completion_ms": 2000,
+    "completion_margin_ms": 2000,
+    "requeue_backoff_ms": 250
+  },
+  "timing": {
+    "tick_ms": 50,
+    "hb_timeout_ms": 3000,
+    "stale_age_ms": 2500,
+    "metrics_interval_ms": 1000
+  },
+  "queue": {
+    "capacity": 5
+  },
+  "storage": {
+    "dir": "runtime"
+  }
+}

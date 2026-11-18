@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Network Production and Inspection Network</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Production and Inspection Network <span class="sub">Production Network</span></h1>
+  <div class="server">
+    <label>Gateway <input id="server" value="" placeholder="host:port (blank = this server)"></label>
+    <button id="reconnect">Connect</button>
+    <span id="link" class="pill off">offline</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel controls">
+    <h2>Batch parameters <span class="hint">entered per run; never stored as defaults</span></h2>
+    <form id="batch-form">
+      <label>Target parts <input name="target" type="number" min="1" max="10000" required></label>
+      <label>Production cycle (ms) <input name="cycle_ms" type="number" min="50" max="600000" required></label>
+      <label>Inspection time (ms) <input name="insp_ms" type="number" min="50" max="600000" required></label>
+      <label>N <input name="N" type="number" min="1" max="1000000" required></label>
+      <label>K <input name="K" type="number" min="0" max="999999" required></label>
+    </form>
+    <div class="buttons">
+      <button id="start" class="go">Start</button>
+      <button id="pause">Pause</button>
+      <button id="resume">Resume</button>
+      <button id="stop" class="stop">Stop</button>
+    </div>
+    <p id="feedback" class="feedback"></p>
+  </section>
+
+  <section class="panel status">
+    <h2>System</h2>
+    <div id="state" class="state">Idle</div>
+    <div id="fault" class="fault hidden"></div>
+    <dl class="counts">
+      <dt>Produced</dt><dd id="c-produced">0</dd>
+      <dt>Accepted (PASS)</dt><dd id="c-accepted">0</dd>
+      <dt>Rejected (FAIL)</dt><dd id="c-rejected">0</dd>
+      <dt>Cancelled</dt><dd id="c-cancelled">0</dd>
+      <dt>Queue</dt><dd id="c-queue">0 / 0</dd>
+      <dt>Batch</dt><dd id="c-batch">none</dd>
+    </dl>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <h3>Devices</h3>
+    <ul id="devices" class="devices"></ul>
+  </section>
+
+  <section class="panel line">
+    <h2>Production line <span id="backpressure" class="pill hidden">blocked by backpressure</span></h2>
+    <div class="line-grid">
+      <div class="station" id="st-a">ESP32 A<small>production</small></div>
+      <div class="belt"><div id="queue-slots" class="slots"></div><small>inspection queue</small></div>
+      <div class="station" id="st-b">ESP32 B<small>inspection</small></div>
+      <div class="outputs">
+        <div class="lane pass"><b>Accepted</b><div id="lane-pass"></div></div>
+        <div class="lane fail"><b>Rejected</b><div id="lane-fail"></div></div>
+      </div>
+    </div>
+    <p class="legend">Part colours change only when ESP32 B reports a verdict. Parts sit at the inspection station only after the gateway has received the job acceptance.</p>
+  </section>
+
+  <section class="panel network">
+    <h2>Communication</h2>
+    <div class="net">
+      <div class="node">Operator PC<small>HTTP / WebSocket</small></div>
+      <div class="node">Gateway</div>
+      <div class="node" id="net-a">ESP32 A<small>USB serial, SLIP + ATR</small></div>
+      <div class="node" id="net-b">ESP32 B<small>TCP over Wi-Fi</small></div>
+    </div>
+    <dl class="counts small">
+      <dt>Messages</dt><dd id="m-messages">0</dd>
+      <dt>Messages / s</dt><dd id="m-rate">0</dd>
+      <dt>Retries</dt><dd id="m-retries">0</dd>
+      <dt>Refused</dt><dd id="m-refused">0</dd>
+      <dt>Failed</dt><dd id="m-failed">0</dd>
+      <dt>Invalid</dt><dd id="m-invalid">0</dd>
+    </dl>
+    <p class="legend">Counts are application messages. They are not network throughput. Formal RTT and goodput results come from Milestone 2 benchmarks.</p>
+  </section>
+
+  <section class="panel log">
+    <h2>Event log</h2>
+    <ol id="log"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

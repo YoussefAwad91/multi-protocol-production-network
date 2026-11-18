@@ -1,0 +1,8 @@
+build
+.vscode
+managed_components
+.venv
+__pycache__
+runtime
+*.md
+!README.md

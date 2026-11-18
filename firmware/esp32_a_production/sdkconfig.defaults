@@ -1,0 +1,2 @@
+# The UART0 console would corrupt the SLIP stream: disable it, logs are silenced in code.
+CONFIG_ESP_CONSOLE_NONE=y

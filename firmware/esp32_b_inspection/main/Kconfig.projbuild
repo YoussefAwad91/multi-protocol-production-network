@@ -1,0 +1,20 @@
+menu "Inspection Station"
+
+    config NETWORK_WIFI_SSID
+        string "Wi-Fi SSID (hotspot or router)"
+        default "ProductionNetwork"
+
+    config NETWORK_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "change-me-now"
+
+    config GATEWAY_HOST
+        string "Gateway IPv4 address"
+        default "192.168.137.1"
+
+    config GATEWAY_PORT
+        int "Gateway TCP port"
+        range 1 65535
+        default 5000
+
+endmenu
