@@ -1,0 +1,208 @@
+# Multi-Protocol Production and Inspection Network
+
+A miniature industrial production line built around two ESP32 stations, a Python gateway, and a browser-based operator interface. The gateway coordinates production and inspection batches, tracks device and batch state, and records events and reports.
+
+This repository implements **Milestone 1**. MQTT, Modbus TCP, and benchmarking are not included.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    Operator["Operator browser<br/>HTTP + WebSocket"] <--> Gateway["Python gateway<br/>FastAPI + asyncio"]
+    Gateway <-->|"USB serial<br/>SLIP + ATR + CRC-16"| A["ESP32 A<br/>Production station"]
+    Gateway <-->|"Wi-Fi / TCP<br/>length-prefixed JSON"| B["ESP32 B<br/>Inspection station"]
+    Gateway --> Storage["runtime/<br/>events, diagnostics,<br/>counters, batch reports"]
+```
+
+The gateway is the single owner of system state. ESP32 A produces parts and sends them to the gateway. The gateway queues parts and dispatches inspection jobs to ESP32 B. **ESP32 B computes each verdict**; the gateway validates the returned evidence and records the result.
+
+## Implementation summary
+
+- **Production and inspection:** Runtime batch settings include target quantity, production cycle, inspection time, and rule parameters `N` and `K`. The reference verdict rule is `(part number + K) mod N == 0` for rejection.
+- **Communication:** ESP32 A uses SLIP-framed ATR records with CRC-16/CCITT-FALSE and link acknowledgements. ESP32 B connects to the gateway over TCP using a four-byte length prefix and JSON messages.
+- **Reliable operations:** Delivery, acceptance, and completion are separate stages. Retries are bounded; duplicate jobs are suppressed and completed outcomes can be replayed.
+- **Coordination:** The gateway applies backpressure when its bounded queue is full, tracks heartbeats, and manages `Idle`, `Running`, `Paused`, and `Fault` states, including reconnect recovery.
+- **Operator and records:** The web interface starts and controls batches and displays live device status. The gateway stores event logs, diagnostics, counters, and batch reports under `runtime/`.
+- **Testing:** Python unit and integration tests cover core logic, protocols, and end-to-end runs with simulated devices. Shared firmware protocol primitives also have a host-side C++ test.
+
+## Batch communication sequence
+
+```mermaid
+sequenceDiagram
+    actor Operator
+    participant Gateway
+    participant A as ESP32 A
+    participant B as ESP32 B
+    Operator->>Gateway: Start batch (target, cycle, inspection, N, K)
+    Gateway->>B: Apply inspection configuration
+    Gateway->>A: Start production
+    A->>Gateway: Produced part
+    Gateway->>B: Inspect job
+    B-->>Gateway: Delivery receipt (rcpt)
+    B-->>Gateway: Acceptance (ack)
+    Note over B: Inspect part and compute verdict
+    B-->>Gateway: Completion and evidence (res)
+    Gateway->>Gateway: Validate evidence and update batch
+    Gateway-->>Operator: Live status and batch progress
+```
+
+## System states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running: Start with both devices connected
+    Running --> Paused: Operator pause or device disconnect
+    Paused --> Running: Resume or successful reconnect and resync
+    Running --> Fault: Communication failure, timeout, or invalid result
+    Fault --> Running: Resume after resync
+    Running --> Idle: Batch complete or stop
+    Paused --> Idle: Stop
+    Fault --> Idle: Stop
+```
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `firmware/esp32_a_production/` | ESP-IDF firmware for the UART production station |
+| `firmware/esp32_b_inspection/` | ESP-IDF firmware for the Wi-Fi/TCP inspection station |
+| `firmware/components/common/` | Shared firmware protocol primitives and host test |
+| `gateway/production_gateway/` | Python gateway, protocols, links, orchestration, storage, and web API |
+| `gateway/tools/simulators/` | Software simulators for both ESP32 stations |
+| `gateway/tests/` | Unit, protocol, and end-to-end tests |
+| `web/` | Operator web application |
+| `config/gateway.json` | Gateway network, serial, reliability, timing, queue, and storage settings |
+
+
+## Requirements
+
+For a real-device run:
+
+- Windows PC with **Python 3.11+**
+- **ESP-IDF 5.x** and two ESP32-WROOM-32 boards
+- USB connection from ESP32 A to the gateway PC
+- ESP32 B and the gateway PC on the same Wi-Fi network (a local hotspot or router is sufficient)
+- A modern browser
+
+For a simulator-only run, Python and the gateway dependencies are sufficient; ESP-IDF and hardware are not needed.
+
+## Run with physical ESP32 boards
+
+### 1. Set up the Python gateway
+
+From the repository root, open PowerShell:
+
+```powershell
+cd gateway
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, allow it for the current terminal and activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+Alternatively, skip activation and use `.\.venv\Scripts\python.exe` in place of `python` in the commands below.
+
+### 2. Configure the gateway and network
+
+In `config/gateway.json`, set `serial.mode` to `pyserial` and change `serial.port` to ESP32 A's COM port (find it in Windows Device Manager). The default is `COM4`.
+
+Connect the gateway PC, ESP32 B, and (if separate) the operator device to the same local network. Run `ipconfig` on the gateway PC and note its Wi-Fi/hotspot IPv4 address. Allow inbound TCP ports **5000** (ESP32 B) and **8000** (web interface) through Windows Firewall on the private network.
+
+### 3. Build and flash ESP32 A
+
+From the repository root, use an ESP-IDF PowerShell terminal. Replace `COMx` with ESP32 A's port:
+
+```powershell
+cd firmware\esp32_a_production
+idf.py set-target esp32
+idf.py build
+idf.py -p COMx flash
+```
+
+Do not run `idf.py monitor` on ESP32 A: its USB serial port carries the gateway protocol.
+
+### 4. Configure, build, and flash ESP32 B
+
+From the repository root, in an ESP-IDF terminal:
+
+```powershell
+cd firmware\esp32_b_inspection
+idf.py set-target esp32
+idf.py menuconfig
+```
+
+Under **Production Inspection Station**, enter the Wi-Fi SSID/password and the gateway PC's IPv4 address. Use TCP port `5000` unless you changed `network.tcp_port` in the gateway configuration. Then build and flash; replace `COMy` with ESP32 B's port:
+
+```powershell
+idf.py build
+idf.py -p COMy flash monitor
+```
+
+The monitor can remain open while the board runs; it should report that it connected to the gateway.
+
+### 5. Start the gateway and open the interface
+
+In a regular PowerShell terminal:
+
+```powershell
+cd gateway
+.\.venv\Scripts\Activate.ps1
+python -m production_gateway --config ..\config\gateway.json
+```
+
+Wait for Uvicorn to report that it is serving on port `8000`, then open [http://localhost:8000](http://localhost:8000). Connect both stations, enter the batch parameters in the interface, and press **Start**.
+
+> **Start-up note:** Keep the gateway terminal running. If the browser cannot connect, check that the gateway started without errors and that port `8000` is available. If ESP32 B is disconnected, verify its Wi-Fi and gateway IP settings and the firewall rule for port `5000`.
+
+## Run without hardware (simulators)
+
+Set `serial.mode` to `tcp-sim` in `config/gateway.json`. Open three PowerShell terminals, each starting in the `gateway` directory. Activate `.venv` in each terminal, or use `.\.venv\Scripts\python.exe` instead of `python`.
+
+**Terminal 1 - simulated ESP32 A**
+
+```powershell
+python -m tools.simulators.run_sim a --port 6001
+```
+
+**Terminal 2 - gateway**
+
+```powershell
+python -m production_gateway --config ..\config\gateway.json
+```
+
+**Terminal 3 - simulated ESP32 B**
+
+```powershell
+python -m tools.simulators.run_sim b --host 127.0.0.1 --port 5000
+```
+
+Open [http://localhost:8000](http://localhost:8000) and start a batch. Both simulator commands are long-running services; leave their terminals open. Restore `serial.mode` to `pyserial` when switching back to the physical ESP32 A.
+
+## Tests
+
+From the `gateway` directory, with the virtual environment active:
+
+```powershell
+python -m unittest discover -s tests -t . -v
+```
+
+The end-to-end tests use simulated devices and real local sockets. To run only those tests:
+
+```powershell
+python -m unittest tests.test_e2e -v
+```
+
+The shared C++ protocol component can also be tested without ESP32 hardware:
+
+```powershell
+cd ..\firmware\components\mct_common\test
+g++ -std=c++17 -Wall -Wextra -I..\include host_test.cpp -o host_test.exe
+.\host_test.exe
+```
