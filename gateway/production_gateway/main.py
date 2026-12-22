@@ -20,6 +20,7 @@ from .links.serial_link import PySerialStream, SerialLink, TcpByteStream
 from .links.tcp_link import TcpInspectionLink
 from .orchestrator import Orchestrator
 from .storage import Storage
+from .mqtt_operator import MqttOperatorBridge
 
 
 def _resolve(root: Path, value: str) -> Path:
@@ -60,6 +61,16 @@ def build_system(cfg: GatewayConfig, root: Path):
         await asyncio.Event().wait()  # keep the task alive; links run their own tasks
 
     lifecycle = [storage.run, orch.run, start_links]
+    if cfg.mqtt.enabled:
+        mqtt_bridge = MqttOperatorBridge(cfg.mqtt, orch, bus, storage)
+        async def start_mqtt():
+            mqtt_bridge.set_loop(asyncio.get_running_loop())
+            mqtt_bridge.start()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                mqtt_bridge.stop()
+        lifecycle.append(start_mqtt)
     return orch, storage, links, bus, lifecycle
 
 

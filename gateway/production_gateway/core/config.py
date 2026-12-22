@@ -74,6 +74,16 @@ class StorageConfig:
 
 
 @dataclass(frozen=True)
+class MqttOperatorConfig:
+    enabled: bool
+    host: str
+    port: int
+    command_prefix: str
+    status_topic: str
+    allowed_client_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class GatewayConfig:
     network: NetworkConfig
     serial: SerialConfig
@@ -82,6 +92,7 @@ class GatewayConfig:
     timing: TimingConfig
     queue: QueueConfig
     storage: StorageConfig
+    mqtt: MqttOperatorConfig
 
 
 # (type, ...) rules: ("int", lo, hi) | ("str",) | ("choice", *allowed)
@@ -108,6 +119,14 @@ _SPEC: dict[str, dict[str, tuple]] = {
     },
     "queue": {"capacity": ("int", 1, 1000)},
     "storage": {"dir": ("str",)},
+    "mqtt": {
+        "enabled": ("bool",),
+        "host": ("str",),
+        "port": ("int", 1, 65535),
+        "command_prefix": ("str",),
+        "status_topic": ("str",),
+        "allowed_client_ids": ("list_str",),
+    },
 }
 
 
@@ -124,6 +143,14 @@ def _validate_value(where: str, value: Any, rule: tuple) -> Any:
     elif kind == "choice":
         if value not in rule[1:]:
             raise ConfigError(f"{where} must be one of {list(rule[1:])}, got {value!r}")
+    elif kind == "bool":
+        if not isinstance(value, bool):
+            raise ConfigError(f"{where} must be true or false")
+    elif kind == "list_str":
+        if not isinstance(value, list) or not value:
+            raise ConfigError(f"{where} must be a non-empty array")
+        if any(not isinstance(item, str) or not item.strip() for item in value):
+            raise ConfigError(f"{where} must contain only non-empty strings")
     return value
 
 
@@ -171,4 +198,12 @@ def load_config(path: str | Path) -> GatewayConfig:
         timing=TimingConfig(**parsed["timing"]),
         queue=QueueConfig(**parsed["queue"]),
         storage=StorageConfig(**parsed["storage"]),
+        mqtt=MqttOperatorConfig(
+            enabled=parsed["mqtt"]["enabled"],
+            host=parsed["mqtt"]["host"],
+            port=parsed["mqtt"]["port"],
+            command_prefix=parsed["mqtt"]["command_prefix"],
+            status_topic=parsed["mqtt"]["status_topic"],
+            allowed_client_ids=tuple(parsed["mqtt"]["allowed_client_ids"]),
+        ),
     )

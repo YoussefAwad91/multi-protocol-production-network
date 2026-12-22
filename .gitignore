@@ -6,6 +6,8 @@ __pycache__
 runtime
 *.md
 !README.md
+!SUBMISSION_GUIDE.md
+!MILESTONE2_SUBMISSION_GUIDE.md
 # Provisioning secrets (PSK keys, NVS images) - never commit
 secrets/
 firmware/build/

@@ -37,5 +37,15 @@
   },
   "storage": {
     "dir": "runtime"
+  },
+  "mqtt": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 1883,
+    "command_prefix": "mct431/op/cmd/",
+    "status_topic": "mct431/op/status",
+    "allowed_client_ids": [
+      "operator-1"
+    ]
   }
 }

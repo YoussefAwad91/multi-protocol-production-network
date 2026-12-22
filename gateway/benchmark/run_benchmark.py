@@ -193,6 +193,11 @@ def main(argv: list[str] | None = None) -> int:
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     log.info("done: %d runs written to %s", len(summaries), out_dir)
+    for handler in logging.getLogger().handlers:
+        handler.flush()
+        if isinstance(handler, logging.FileHandler):
+            handler.close()
+            logging.getLogger().removeHandler(handler)
     return 0
 
 
