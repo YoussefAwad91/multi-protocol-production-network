@@ -1,0 +1,22 @@
+{
+  "_note": "Single editable palette for GUI, figures and reports. Bluish industrial. Project palette, NOT an official Siemens palette. Edit values, then run: python theme/build_theme.py",
+  "name": "Bluish industrial",
+  "colors": {
+    "ink": "#0B1F33",
+    "panel": "#F3F7FB",
+    "surface": "#FFFFFF",
+    "border": "#C9D6E3",
+    "primary": "#1F5C99",
+    "primary_dark": "#133A63",
+    "accent": "#2BA3C7",
+    "ok": "#2E8B57",
+    "warn": "#D98E04",
+    "fault": "#C0392B",
+    "muted": "#6B7C8F"
+  },
+  "series": ["#1F5C99", "#2BA3C7", "#7FA7C9", "#133A63", "#8FB9A8", "#D98E04"],
+  "fonts": {
+    "ui": "Segoe UI, Arial, sans-serif",
+    "mono": "Consolas, Menlo, monospace"
+  }
+}

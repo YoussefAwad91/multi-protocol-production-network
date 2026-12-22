@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Path | Contents |
 |---|---|
-| `firmware/esp32_a_production/` | ESP-IDF firmware for the UART production station |
-| `firmware/esp32_b_inspection/` | ESP-IDF firmware for the Wi-Fi/TCP inspection station |
+| `legacy/esp32_a_production/` | ESP-IDF firmware for the UART production station |
+| `legacy/esp32_b_inspection/` | ESP-IDF firmware for the Wi-Fi/TCP inspection station |
 | `firmware/components/common/` | Shared firmware protocol primitives and host test |
 | `gateway/production_gateway/` | Python gateway, protocols, links, orchestration, storage, and web API |
 | `gateway/tools/simulators/` | Software simulators for both ESP32 stations |

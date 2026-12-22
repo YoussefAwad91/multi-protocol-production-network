@@ -1,0 +1,39 @@
+menu "Benchmark network (Wi-Fi)"
+
+    config NETWORK_WIFI_SSID
+        string "Wi-Fi SSID (gateway hotspot or router)"
+        default "ProductionNetwork"
+
+    config NETWORK_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "change-me-now"
+
+endmenu
+
+menu "Benchmark endpoints"
+
+    config BENCH_TCP_PORT
+        int "ATR echo TCP port"
+        range 1 65535
+        default 5101
+
+    config BENCH_UDP_PORT
+        int "ATR echo UDP port"
+        range 1 65535
+        default 5102
+
+    config BENCH_MODBUS_PORT
+        int "Modbus TCP server port"
+        range 1 65535
+        default 5502
+
+    config BENCH_UNIT_ID
+        int "Modbus unit ID"
+        range 1 247
+        default 1
+
+    config BENCH_MQTT_URI
+        string "MQTT broker URI (TLS-PSK)"
+        default "mqtts://192.168.137.1:8883"
+
+endmenu

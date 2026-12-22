@@ -6,3 +6,6 @@ __pycache__
 runtime
 *.md
 !README.md
+# Provisioning secrets (PSK keys, NVS images) - never commit
+secrets/
+firmware/build/

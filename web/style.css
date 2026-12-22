@@ -1,49 +1,49 @@
-:root { --bg:#0f1720; --panel:#17222e; --line:#2c3e50; --text:#e6edf3; --muted:#8aa0b4;
-        --ok:#2ecc71; --bad:#e74c3c; --warn:#f1c40f; --accent:#39a0ed; }
+/* Operator UI styles. Colours and fonts come ONLY from config/palette.json
+   via web/theme.css (generated). Do not add hex colours here. */
 * { box-sizing: border-box; }
-body { margin:0; font:14px/1.4 system-ui, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 18px; border-bottom:1px solid var(--line); }
-h1 { font-size:18px; margin:0; } .sub { color:var(--muted); font-weight:400; font-size:13px; }
-h2 { font-size:15px; margin:0 0 10px; } h3 { font-size:13px; color:var(--muted); margin:14px 0 6px; }
+body { margin:0; font:14px/1.4 var(--font-ui); background:var(--panel); color:var(--ink); }
+header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 18px; border-bottom:1px solid var(--border); background:var(--surface); }
+h1 { font-size:18px; margin:0; color:var(--primary-dark); } .sub { color:var(--muted); font-weight:400; font-size:13px; }
+h2 { font-size:15px; margin:0 0 10px; color:var(--primary-dark); } h3 { font-size:13px; color:var(--muted); margin:14px 0 6px; }
 main { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; padding:12px; }
-.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
+.panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px; }
 .line { grid-column: span 2; } .log { grid-column: span 3; }
-input { background:#0b121a; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px 7px; width:100%; }
+input { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:4px; padding:5px 7px; width:100%; }
 label { display:block; color:var(--muted); margin-bottom:6px; }
 form { display:grid; grid-template-columns: 1fr 1fr; gap:6px 12px; }
-button { background:#24384d; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:7px 12px; cursor:pointer; }
-button:hover { border-color:var(--accent); } button:disabled { opacity:.4; cursor:default; }
-button.go { background:#1e7c4a; } button.stop { background:#7c2a2a; }
+button { background:var(--primary); color:var(--surface); border:1px solid var(--primary-dark); border-radius:5px; padding:7px 12px; cursor:pointer; }
+button:hover { border-color:var(--accent); background:var(--primary-dark); } button:disabled { opacity:.4; cursor:default; }
+button.go { background:var(--ok); border-color:var(--ok); } button.stop { background:var(--fault); border-color:var(--fault); }
 .buttons { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
 .feedback { min-height:1.4em; color:var(--warn); }
 .hint { color:var(--muted); font-size:12px; font-weight:400; }
-.pill { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; background:#2c3e50; }
-.pill.on { background:#1e7c4a; } .pill.off { background:#7c2a2a; } .hidden { display:none; }
+.pill { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; background:var(--border); color:var(--ink); }
+.pill.on { background:var(--ok); color:var(--surface); } .pill.off { background:var(--fault); color:var(--surface); } .hidden { display:none; }
 .state { font-size:26px; font-weight:600; margin-bottom:6px; }
-.state.Running { color:var(--ok); } .state.Paused { color:var(--warn); } .state.Fault { color:var(--bad); }
-.fault { background:#4a1d1d; border:1px solid var(--bad); padding:8px; border-radius:6px; margin-bottom:8px; }
+.state.Running { color:var(--ok); } .state.Paused { color:var(--warn); } .state.Fault { color:var(--fault); }
+.fault { background:color-mix(in srgb, var(--fault) 12%, var(--surface)); border:1px solid var(--fault); padding:8px; border-radius:6px; margin-bottom:8px; }
 .counts { display:grid; grid-template-columns: 1fr auto; gap:4px 12px; margin:8px 0; }
 .counts dt { color:var(--muted); } .counts dd { margin:0; text-align:right; font-variant-numeric: tabular-nums; }
-.progress { height:8px; background:#0b121a; border-radius:4px; overflow:hidden; }
+.progress { height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
 #progress-bar { height:100%; width:0; background:var(--accent); transition: width .3s; }
-.devices { list-style:none; padding:0; margin:0; } .devices li { padding:4px 0; border-bottom:1px solid var(--line); }
+.devices { list-style:none; padding:0; margin:0; } .devices li { padding:4px 0; border-bottom:1px solid var(--border); }
 .line-grid { display:grid; grid-template-columns: 120px 1fr 120px 1fr; gap:12px; align-items:center; }
-.station { border:2px solid var(--line); border-radius:8px; padding:18px 8px; text-align:center; font-weight:600; transition: border-color .2s, box-shadow .2s; }
-.station.active { border-color:var(--accent); box-shadow:0 0 14px rgba(57,160,237,.6); }
+.station { border:2px solid var(--border); border-radius:8px; padding:18px 8px; text-align:center; font-weight:600; transition: border-color .2s, box-shadow .2s; }
+.station.active { border-color:var(--accent); box-shadow:0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
 .station small, .belt small, .node small, .lane b { display:block; color:var(--muted); font-weight:400; font-size:12px; }
-.slots { display:flex; gap:6px; flex-wrap:wrap; min-height:52px; padding:8px; border:1px dashed var(--line); border-radius:8px; }
-.slot { width:44px; height:36px; border-radius:6px; background:#26394d; font-size:11px; display:flex; align-items:center; justify-content:center; transition: all .3s; }
-.slot.inspecting { background:var(--accent); color:#000; font-weight:600; }
-.slot.full { outline: 2px solid var(--bad); }
-.outputs { display:grid; gap:10px; } .lane { border:1px solid var(--line); border-radius:8px; padding:8px; min-height:60px; }
-.lane.pass { border-color:#1e7c4a; } .lane.fail { border-color:#7c2a2a; }
+.slots { display:flex; gap:6px; flex-wrap:wrap; min-height:52px; padding:8px; border:1px dashed var(--border); border-radius:8px; }
+.slot { width:44px; height:36px; border-radius:6px; background:var(--border); font-size:11px; display:flex; align-items:center; justify-content:center; transition: all .3s; }
+.slot.inspecting { background:var(--accent); color:var(--ink); font-weight:600; }
+.slot.full { outline: 2px solid var(--fault); }
+.outputs { display:grid; gap:10px; } .lane { border:1px solid var(--border); border-radius:8px; padding:8px; min-height:60px; }
+.lane.pass { border-color:var(--ok); } .lane.fail { border-color:var(--fault); }
 .lane div { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
-.part { font-size:11px; padding:2px 5px; border-radius:4px; background:#26394d; }
-.part.PASS { background:var(--ok); color:#000; } .part.FAIL { background:var(--bad); color:#000; }
+.part { font-size:11px; padding:2px 5px; border-radius:4px; background:var(--border); }
+.part.PASS { background:var(--ok); color:var(--surface); } .part.FAIL { background:var(--fault); color:var(--surface); }
 .net { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
-.node { border:1px solid var(--line); border-radius:8px; padding:10px; text-align:center; font-weight:600; }
-.node.ok { border-color:var(--ok); } .node.down { border-color:var(--bad); opacity:.6; }
+.node { border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; font-weight:600; }
+.node.ok { border-color:var(--ok); } .node.down { border-color:var(--fault); opacity:.6; }
 .legend { color:var(--muted); font-size:12px; margin:8px 0 0; }
-.log ol { max-height:260px; overflow:auto; margin:0; padding-left:22px; font-family: Consolas, monospace; font-size:12px; }
-.log li.fault { color:var(--bad); } .log li.warn { color:var(--warn); }
+.log ol { max-height:260px; overflow:auto; margin:0; padding-left:22px; font-family: var(--font-mono); font-size:12px; }
+.log li.fault { color:var(--fault); } .log li.warn { color:var(--warn); }
 @media (max-width: 900px) { main { grid-template-columns:1fr; } .line, .log { grid-column: auto; } .line-grid { grid-template-columns:1fr; } }

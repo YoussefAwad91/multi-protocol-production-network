@@ -33,7 +33,7 @@
 
   function setFeedback(text, bad = false) {
     $("feedback").textContent = text;
-    $("feedback").style.color = bad ? "var(--bad)" : "var(--warn)";
+    $("feedback").style.color = bad ? "var(--fault)" : "var(--warn)";
   }
 
   // ---------- rendering -------------------------------------------------
