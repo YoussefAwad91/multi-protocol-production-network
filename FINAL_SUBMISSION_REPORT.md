@@ -6,7 +6,7 @@
 **Operator interface:** HTTP/WebSocket plus a separate authenticated MQTT command/status channel  
 **Primary benchmark evidence:** `benchmark_results/20261223T021500Z_submission_complete/`  
 **Reproducible archive analysis:** `benchmark_results/archive_analysis/`
-**Github Repo:** '(multip)[]'
+**GitHub repository:** [YoussefAwad91/multi-protocol-production-network](https://github.com/YoussefAwad91/multi-protocol-production-network)
 
 ## Executive summary
 
