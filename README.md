@@ -240,7 +240,36 @@ For an already provisioned board, use
 
 ### 5. Start the gateway and open the interface
 
-In a regular PowerShell terminal:
+Update and prepare the most recent repository version before the demo:
+
+```powershell
+Set-Location "<project>\multi-protocol-production-network"
+git fetch origin
+git switch master
+git pull --ff-only origin master
+
+cd gateway
+py -3.12 -m pip install -r requirements.txt
+cd ..
+```
+
+Use the latest production firmware before starting the live demo. Build it once
+in an ESP-IDF v6.1 terminal and update only the application partitions so the
+board roles and transport values in NVS are preserved:
+
+```powershell
+cd firmware\esp32_production
+idf.py set-target esp32
+idf.py build
+idf.py -p COM4 app-flash
+idf.py -p COM9 app-flash
+```
+
+If the PSK identities or NVS transport changed, re-provision and flash the NVS
+partition before the app-flash; do not use the demo launcher for flashing or
+NVS changes.
+
+In a regular PowerShell terminal, the gateway can be started directly:
 
 ```powershell
 cd gateway
@@ -255,8 +284,10 @@ double-click `Start-LiveDemo.cmd` in the repository root. It launches
 `Start-LiveDemo.ps1` with the required execution-policy bypass, keeps the
 console open, starts the local authenticated broker and gateway as needed,
 opens the operator page, and waits for both stations to connect. It does not
-flash boards or start a batch; enter the demonstration parameters in the HMI
-and press **Start** when ready.
+pull repository changes or flash boards. Prepare the latest source and
+firmware with the commands above first. The launcher uses the checked-out
+Python gateway and web files, then starts or refreshes the gateway; enter the
+demonstration parameters in the HMI and press **Start** when ready.
 
 > **Start-up note:** Keep the gateway terminal running. If the browser cannot connect, check that the gateway started without errors and that port `8000` is available. If ESP32 B is disconnected, verify its Wi-Fi and gateway IP settings and the firewall rule for port `5000`.
 
