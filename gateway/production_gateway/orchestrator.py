@@ -85,12 +85,19 @@ class Orchestrator:
         self._backpressure = False
         self._last_metrics = clock()
         self._metrics_prev = dict(self.metrics)
+        self.transport_manager = None
+        self.current_transport = cfg.network.b_transport
+        self.pending_transport: str | None = None
 
     # =====================================================================
     # Entry points
     # =====================================================================
     def post(self, event: tuple) -> None:
         self.inbox.put_nowait(event)
+
+    def set_transport_manager(self, manager: Any) -> None:
+        self.transport_manager = manager
+        self.current_transport = manager.current
 
     async def call(self, op: str, params: dict[str, Any] | None = None) -> Any:
         """Operator API entry point. Waits for the orchestrator to process the request."""
@@ -135,7 +142,7 @@ class Orchestrator:
         handlers: dict[str, Callable[[dict[str, Any]], Any]] = {
             "start": self._api_start, "pause": self._api_pause,
             "resume": self._api_resume, "stop": self._api_stop,
-            "status": self._api_status,
+            "status": self._api_status, "transport": self._api_transport,
         }
         handler = handlers.get(op)
         try:
@@ -181,6 +188,12 @@ class Orchestrator:
         dropped = self.channels[dev].drop_all()
         self._diag("link_down", device=dev, reason=reason,
                    dropped=[p.kind for p in dropped])
+        if dev == "B" and any(p.kind == "transport" for p in dropped):
+            self.pending_transport = None
+            self.bus.publish("transport.switch_failed", {
+                "transport": self.current_transport,
+                "reason": "device disconnected before confirmation",
+            })
         if self.inflight is not None and dev == "B":
             self.inflight.state = "UNKNOWN"
         b = self.batch
@@ -351,6 +364,25 @@ class Orchestrator:
 
     async def _on_completed(self, dev: str, pending: Pending, msg: dict[str, Any]) -> None:
         self.metrics["completed"] += 1
+        if pending.kind == "transport":
+            target = pending.context["transport"]
+            if msg.get("applied") is not True or msg.get("transport") != target:
+                self.pending_transport = None
+                self.bus.publish("transport.switch_failed", {
+                    "transport": target,
+                    "reason": "ESP32 B did not confirm the requested transport",
+                })
+                return
+            if self.transport_manager is None:
+                self.pending_transport = None
+                self.bus.publish("transport.switch_failed", {
+                    "transport": target, "reason": "runtime transport manager is unavailable",
+                })
+                return
+            asyncio.create_task(self._finish_transport_switch(
+                target, pending.context.get("modbus_host")
+            ))
+            return
         b = self.batch
         if pending.kind == "job":
             await self._on_job_result(pending, msg)
@@ -476,6 +508,11 @@ class Orchestrator:
             await self._unresolved_or_fault("COMM_FAILURE", f"stat refused: {reason}")
         elif pending.kind in ("cfg", "run", "pause"):
             await self._enter_fault("CMD_REFUSED", f"{pending.kind}: {reason}")
+        elif pending.kind == "transport":
+            self.pending_transport = None
+            self.bus.publish("transport.switch_failed", {
+                "transport": pending.context.get("transport"), "reason": reason,
+            })
         else:
             self._diag("command_refused", kind=pending.kind, reason=reason)
 
@@ -525,6 +562,11 @@ class Orchestrator:
             if self.batch is not None and self.batch.closing:
                 self._diag("stop_unacknowledged", device=dev)
                 await self._finalize("STOPPED")
+        elif pending.kind == "transport":
+            self.pending_transport = None
+            self.bus.publish("transport.switch_failed", {
+                "transport": pending.context.get("transport"), "reason": reason,
+            })
         elif self.batch is not None:
             await self._enter_fault("COMM_FAILURE", f"{pending.kind} {reason}")
 
@@ -796,6 +838,47 @@ class Orchestrator:
         await self._begin_resync(run=False)
         return {"status": "STOPPING" if self.batch is not None else "STOPPED"}
 
+    async def _api_transport(self, params: dict[str, Any]) -> dict[str, Any]:
+        target = params.get("transport")
+        if target not in ("tcp", "udp", "mqtt", "modbus"):
+            raise ApiError(422, "INVALID_TRANSPORT", "transport must be tcp, udp, mqtt, or modbus")
+        if self.batch is not None or self.state is not SystemState.IDLE:
+            raise ApiError(409, "BATCH_ACTIVE", "protocol can only change while the line is idle")
+        if self.transport_manager is None:
+            raise ApiError(503, "TRANSPORT_SWITCH_UNAVAILABLE", "runtime transport switching is unavailable")
+        if self.pending_transport is not None:
+            raise ApiError(409, "TRANSPORT_SWITCH_PENDING", "a protocol switch is already in progress")
+        modbus_host = params.get("modbus_host")
+        if target == "modbus" and (
+            not isinstance(modbus_host, str) or not modbus_host.strip()
+        ):
+            raise ApiError(422, "INVALID_MODBUS_HOST", "an ESP32 B Modbus server address is required")
+        if target == self.current_transport:
+            return {"status": "unchanged", "transport": target}
+        if not self.devices["B"].connected:
+            raise ApiError(409, "DEVICE_NOT_CONNECTED", "ESP32 B must be connected to request a switch")
+        try:
+            await self._send("B", "transport", "transport", {"transport": target},
+                             completion_ms=10_000,
+                             context={"transport": target, "modbus_host": modbus_host})
+        except LinkDown as exc:
+            raise ApiError(409, "DEVICE_NOT_CONNECTED", str(exc)) from exc
+        self.pending_transport = target
+        self.bus.publish("transport.switching", {"transport": target})
+        return {"status": "switching", "transport": target}
+
+    async def _finish_transport_switch(self, target: str, modbus_host: str | None) -> None:
+        try:
+            await self.transport_manager.switch(target, modbus_host)
+            self.current_transport = target
+            self.bus.publish("transport.changed", {"transport": target})
+        except (OSError, ConnectionError, RuntimeError, ValueError) as exc:
+            self.bus.publish("transport.switch_failed", {
+                "transport": target, "reason": str(exc),
+            })
+        finally:
+            self.pending_transport = None
+
     async def _api_status(self, _params: dict[str, Any]) -> dict[str, Any]:
         return self.snapshot()
 
@@ -815,6 +898,7 @@ class Orchestrator:
             "metrics": dict(self.metrics),
             "last_report": self.last_report,
             "backpressure": self._backpressure,
+            "transport": {"current": self.current_transport, "pending": self.pending_transport},
         }
 
     def _batch_view(self) -> dict[str, Any] | None:

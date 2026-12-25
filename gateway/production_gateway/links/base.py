@@ -57,6 +57,8 @@ class DeviceLink(ABC):
     async def stop(self) -> None:
         if self._tx_task:
             self._tx_task.cancel()
+            await asyncio.gather(self._tx_task, return_exceptions=True)
+            self._tx_task = None
         await self._stop_io()
 
     @abstractmethod

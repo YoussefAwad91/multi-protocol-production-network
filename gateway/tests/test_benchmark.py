@@ -5,13 +5,15 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from benchmark import echo_server, record, stats  # noqa: E402
 from benchmark.faults import FaultPlan  # noqa: E402
-from benchmark.run_benchmark import main as bench_main  # noqa: E402
+from benchmark.mqtt_modbus import _call  # noqa: E402
+from benchmark.run_benchmark import _open_adapter, main as bench_main, make_plan  # noqa: E402
 from benchmark.runner import run_condition, run_disconnect_test  # noqa: E402
 from benchmark.transports import TcpAdapter, UdpAdapter  # noqa: E402
 
@@ -83,6 +85,18 @@ class FaultTests(unittest.TestCase):
             FaultPlan("omit", 0)
 
 
+class ModbusAdapterTests(unittest.TestCase):
+    def test_pymodbus_connection_error_is_normalized(self):
+        from pymodbus.exceptions import ConnectionException
+
+        class Client:
+            def request(self, *, device_id):
+                raise ConnectionException("connection closed")
+
+        with self.assertRaises(ConnectionError):
+            _call(Client().request, unit_id=1)
+
+
 class LoopbackTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -130,6 +144,43 @@ class LoopbackTests(unittest.TestCase):
         self.assertEqual(res.summary["err_corrupt"], 6)
         self.assertEqual(res.summary["valid"], 54)
 
+    def test_transport_error_is_counted_and_adapter_reopened(self):
+        class FlakyAdapter:
+            def __init__(self):
+                self.fail_once = True
+                self.pending = None
+                self.reset_calls = 0
+
+            def send(self, frame):
+                if self.fail_once:
+                    self.fail_once = False
+                    raise ConnectionError("connection reset")
+                self.pending = frame
+
+            def recv(self, timeout_s):
+                frame, self.pending = self.pending, None
+                return frame
+
+            def reset(self):
+                self.reset_calls += 1
+
+        adapter = FlakyAdapter()
+        res = run_condition(adapter, test_id=0x125, payload_len=16, messages=3,
+                            rate_hz=0, deadline_ms=500, protocol="modbus_tcp")
+        self.assertEqual(res.summary["valid"], 2)
+        self.assertEqual(res.summary["err_missing"], 1)
+        self.assertEqual(res.rows[0]["status"], "missing")
+        self.assertEqual(adapter.reset_calls, 1)
+
+    def test_partial_plan_can_skip_baseline_runs(self):
+        cfg = {
+            "include_baseline": False,
+            "fault_types": ["corrupt"],
+            "fault_protocols": ["modbus_tcp"],
+        }
+        plan = list(make_plan(cfg, ["modbus_tcp"], 500, 1, [64], [50]))
+        self.assertEqual(plan, [("modbus_tcp", "corrupt", 64, 50, 1)])
+
     def test_disconnect_recovers_and_reports_recovery_time(self):
         adapter = TcpAdapter("127.0.0.1", self.tcp_port)
         res = run_disconnect_test(adapter, test_id=0x123, payload_len=16, messages=40,
@@ -138,6 +189,61 @@ class LoopbackTests(unittest.TestCase):
         self.assertEqual(res.summary["valid"], 40)
         self.assertIsNotNone(res.summary["recovery_s"])
         self.assertLess(res.summary["recovery_s"], 5)
+
+    def test_disconnect_supports_adapters_without_socket_attribute(self):
+        class MemoryAdapter:
+            def __init__(self):
+                self.is_open = False
+                self.open_calls = 0
+                self.reset_calls = 0
+                self.pending = None
+
+            def open(self):
+                if self.is_open:
+                    raise OSError("already open")
+                self.is_open = True
+                self.open_calls += 1
+
+            def send(self, frame):
+                if not self.is_open:
+                    raise OSError("not open")
+                self.pending = frame
+
+            def recv(self, timeout_s):
+                frame, self.pending = self.pending, None
+                return frame
+
+            def reset(self):
+                self.reset_calls += 1
+                self.close()
+                self.open()
+
+            def close(self):
+                self.is_open = False
+                self.pending = None
+
+        adapter = MemoryAdapter()
+        res = run_disconnect_test(adapter, test_id=0x124, payload_len=16, messages=4,
+                                  at_message=2, deadline_ms=500, max_wait_s=5)
+        adapter.close()
+        self.assertEqual(res.summary["valid"], 4)
+        self.assertEqual(adapter.open_calls, 2)
+        self.assertEqual(adapter.reset_calls, 1)
+
+    def test_adapter_open_retries_transient_socket_error(self):
+        class FlakyAdapter:
+            def __init__(self):
+                self.open_calls = 0
+
+            def open(self):
+                self.open_calls += 1
+                if self.open_calls == 1:
+                    raise ConnectionError("temporary timeout")
+
+        adapter = FlakyAdapter()
+        with patch("benchmark.run_benchmark.time.sleep"):
+            _open_adapter(adapter, "modbus_tcp")
+        self.assertEqual(adapter.open_calls, 2)
 
     def test_cli_loopback_smoke_writes_outputs(self):
         cfg_path = Path(__file__).resolve().parents[2] / "config" / "benchmark.json"
@@ -155,6 +261,7 @@ class LoopbackTests(unittest.TestCase):
             self.assertEqual(len(rows), 2 * per_proto + 1)
             self.assertTrue((out / "manifest.json").exists())
             self.assertTrue(any(r["fault"] == "disconnect" for r in rows))
+            self.assertTrue(all((out / r["raw_file"]).exists() for r in rows))
 
 
 if __name__ == "__main__":

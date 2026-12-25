@@ -17,13 +17,18 @@
   </div>
 </header>
 
-<main>
+<nav class="tab-nav" aria-label="Operator views">
+  <button type="button" class="tab-button active" data-tab="overview">Live overview</button>
+  <button type="button" class="tab-button" data-tab="results">Benchmark results</button>
+</nav>
+
+<main id="overview-tab" class="tab-panel">
   <section class="panel controls">
     <h2>Batch parameters <span class="hint">entered per run; never stored as defaults</span></h2>
     <form id="batch-form">
       <label>Target parts <input name="target" type="number" min="1" max="10000" required></label>
       <label>Production cycle (ms) <input name="cycle_ms" type="number" min="50" max="600000" required></label>
-      <label>Inspection time (ms) <input name="insp_ms" type="number" min="50" max="600000" required></label>
+      <label>Inspection time (ms) <input name="insp_ms" type="number" min="1" max="600000" required></label>
       <label>N <input name="N" type="number" min="1" max="1000000" required></label>
       <label>K <input name="K" type="number" min="0" max="999999" required></label>
     </form>
@@ -73,7 +78,7 @@
       <div class="node">Operator PC<small>HTTP / WebSocket</small></div>
       <div class="node">Gateway</div>
       <div class="node" id="net-a">ESP32 A<small>USB serial, SLIP + ATR</small></div>
-      <div class="node" id="net-b">ESP32 B<small>TCP over Wi-Fi</small></div>
+      <div class="node" id="net-b">ESP32 B<small>selected protocol over Wi-Fi</small></div>
     </div>
     <dl class="counts small">
       <dt>Messages</dt><dd id="m-messages">0</dd>
@@ -91,6 +96,15 @@
     <ol id="log"></ol>
   </section>
 </main>
+
+<section id="results-tab" class="tab-panel hidden" aria-label="Benchmark results">
+  <iframe
+    class="results-frame"
+    title="Offline benchmark results"
+    src="benchmark-results.html"
+  ></iframe>
+</section>
+
 <script src="app.js"></script>
 </body>
 </html>

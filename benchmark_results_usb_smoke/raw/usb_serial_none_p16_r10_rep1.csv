@@ -1,0 +1,13 @@
+protocol,repetition,seq,t_send_s,rtt_ms,status
+usb_serial,1,0,7.1e-05,,missing
+usb_serial,1,1,1.001046,21.892,ok
+usb_serial,1,2,1.023003,19.0889,ok
+usb_serial,1,3,1.04216,20.0449,ok
+usb_serial,1,4,1.062272,20.6041,ok
+usb_serial,1,5,1.082976,19.426,ok
+usb_serial,1,6,1.102513,20.2037,ok
+usb_serial,1,7,1.122795,19.4094,ok
+usb_serial,1,8,1.142284,20.2645,ok
+usb_serial,1,9,1.162607,20.295,ok
+usb_serial,1,10,1.182966,20.0722,ok
+usb_serial,1,11,1.203101,19.0592,ok

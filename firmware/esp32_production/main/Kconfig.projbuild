@@ -17,4 +17,31 @@ menu "Inspection Station"
         range 1 65535
         default 5000
 
+    config GATEWAY_UDP_PORT
+        int "Gateway UDP port"
+        range 1 65535
+        default 5001
+
+    config GATEWAY_MODBUS_PORT
+        int "Gateway Modbus TCP port"
+        range 1 65535
+        default 5502
+
+    config GATEWAY_MODBUS_UNIT_ID
+        int "Gateway Modbus unit ID"
+        range 1 247
+        default 1
+
+    config GATEWAY_MQTT_URI
+        string "MQTT broker TLS-PSK URI"
+        default "mqtts://192.168.137.1:8883"
+
+    config GATEWAY_MQTT_COMMAND_TOPIC
+        string "MQTT command topic"
+        default "mct431/production/b/cmd"
+
+    config GATEWAY_MQTT_STATUS_TOPIC
+        string "MQTT status topic"
+        default "mct431/production/b/rsp"
+
 endmenu

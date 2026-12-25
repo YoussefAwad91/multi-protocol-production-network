@@ -1,0 +1,148 @@
+2026-12-23 05:16:16,905 run proto=modbus_tcp fault=none size=16 rate=10 rep=1 test_id=1
+2026-12-23 05:17:07,236   valid=500/500 rtt_median=38.3044
+2026-12-23 05:17:07,236 run proto=modbus_tcp fault=none size=16 rate=10 rep=2 test_id=2
+2026-12-23 05:17:57,230   valid=500/500 rtt_median=35.668
+2026-12-23 05:17:57,230 run proto=modbus_tcp fault=none size=16 rate=10 rep=3 test_id=3
+2026-12-23 05:18:47,194   valid=500/500 rtt_median=45.0354
+2026-12-23 05:18:47,194 run proto=modbus_tcp fault=none size=16 rate=50 rep=1 test_id=4
+2026-12-23 05:19:03,466   valid=500/500 rtt_median=28.1775
+2026-12-23 05:19:03,466 run proto=modbus_tcp fault=none size=16 rate=50 rep=2 test_id=5
+2026-12-23 05:19:18,869   valid=500/500 rtt_median=31.418
+2026-12-23 05:19:18,872 run proto=modbus_tcp fault=none size=16 rate=50 rep=3 test_id=6
+2026-12-23 05:19:35,562   valid=500/500 rtt_median=33.8057
+2026-12-23 05:19:35,562 run proto=modbus_tcp fault=none size=64 rate=10 rep=1 test_id=7
+2026-12-23 05:20:25,572   valid=500/500 rtt_median=34.5245
+2026-12-23 05:20:25,572 run proto=modbus_tcp fault=none size=64 rate=10 rep=2 test_id=8
+2026-12-23 05:21:15,553   valid=500/500 rtt_median=38.9493
+2026-12-23 05:21:15,553 run proto=modbus_tcp fault=none size=64 rate=10 rep=3 test_id=9
+2026-12-23 05:22:05,524   valid=500/500 rtt_median=38.196
+2026-12-23 05:22:05,524 run proto=modbus_tcp fault=none size=64 rate=50 rep=1 test_id=10
+2026-12-23 05:22:23,225   valid=500/500 rtt_median=34.8164
+2026-12-23 05:22:23,227 run proto=modbus_tcp fault=none size=64 rate=50 rep=2 test_id=11
+2026-12-23 05:22:40,842   valid=500/500 rtt_median=28.538
+2026-12-23 05:22:40,842 run proto=modbus_tcp fault=none size=64 rate=50 rep=3 test_id=12
+2026-12-23 05:22:58,000   valid=500/500 rtt_median=30.7219
+2026-12-23 05:22:58,000 run proto=modbus_tcp fault=none size=128 rate=10 rep=1 test_id=13
+2026-12-23 05:23:47,955   valid=500/500 rtt_median=29.0364
+2026-12-23 05:23:47,955 run proto=modbus_tcp fault=none size=128 rate=10 rep=2 test_id=14
+2026-12-23 05:24:37,891   valid=500/500 rtt_median=36.5886
+2026-12-23 05:24:37,891 run proto=modbus_tcp fault=none size=128 rate=10 rep=3 test_id=15
+2026-12-23 05:25:27,868   valid=500/500 rtt_median=28.6852
+2026-12-23 05:25:27,868 run proto=modbus_tcp fault=none size=128 rate=50 rep=1 test_id=16
+2026-12-23 05:25:37,965   valid=500/500 rtt_median=15.958
+2026-12-23 05:25:37,965 run proto=modbus_tcp fault=none size=128 rate=50 rep=2 test_id=17
+2026-12-23 05:25:47,983   valid=500/500 rtt_median=15.197
+2026-12-23 05:25:47,983 run proto=modbus_tcp fault=none size=128 rate=50 rep=3 test_id=18
+2026-12-23 05:25:57,992   valid=500/500 rtt_median=15.0159
+2026-12-23 05:25:57,992 run proto=modbus_tcp fault=omit size=16 rate=10 rep=1 test_id=19
+2026-12-23 05:26:49,526 modbus_tcp transport error at seq=491; marking missing and reopening adapter: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-23 05:26:49,728   valid=474/500 rtt_median=17.9123
+2026-12-23 05:26:49,728 run proto=modbus_tcp fault=omit size=16 rate=10 rep=2 test_id=20
+2026-12-23 05:27:39,715   valid=475/500 rtt_median=17.8361
+2026-12-23 05:27:39,715 run proto=modbus_tcp fault=omit size=16 rate=10 rep=3 test_id=21
+2026-12-23 05:28:29,627   valid=475/500 rtt_median=15.2607
+2026-12-23 05:28:29,627 run proto=modbus_tcp fault=omit size=16 rate=50 rep=1 test_id=22
+2026-12-23 05:28:39,659   valid=475/500 rtt_median=13.8007
+2026-12-23 05:28:39,659 run proto=modbus_tcp fault=omit size=16 rate=50 rep=2 test_id=23
+2026-12-23 05:28:49,651   valid=475/500 rtt_median=13.5203
+2026-12-23 05:28:49,651 run proto=modbus_tcp fault=omit size=16 rate=50 rep=3 test_id=24
+2026-12-23 05:28:59,641   valid=475/500 rtt_median=13.6522
+2026-12-23 05:28:59,641 run proto=modbus_tcp fault=omit size=64 rate=10 rep=1 test_id=25
+2026-12-23 05:29:49,561   valid=475/500 rtt_median=16.7744
+2026-12-23 05:29:49,561 run proto=modbus_tcp fault=omit size=64 rate=10 rep=2 test_id=26
+2026-12-23 05:30:39,486   valid=475/500 rtt_median=17.0179
+2026-12-23 05:30:39,487 run proto=modbus_tcp fault=omit size=64 rate=10 rep=3 test_id=27
+2026-12-23 05:31:29,396   valid=475/500 rtt_median=17.7615
+2026-12-23 05:31:29,396 run proto=modbus_tcp fault=omit size=64 rate=50 rep=1 test_id=28
+2026-12-23 05:31:41,060   valid=475/500 rtt_median=16.2396
+2026-12-23 05:31:41,060 run proto=modbus_tcp fault=omit size=64 rate=50 rep=2 test_id=29
+2026-12-23 05:31:51,054   valid=475/500 rtt_median=14.9569
+2026-12-23 05:31:51,055 run proto=modbus_tcp fault=omit size=64 rate=50 rep=3 test_id=30
+2026-12-23 05:32:01,041   valid=475/500 rtt_median=12.8918
+2026-12-23 05:32:01,041 run proto=modbus_tcp fault=omit size=128 rate=10 rep=1 test_id=31
+2026-12-23 05:32:50,975   valid=475/500 rtt_median=14.2691
+2026-12-23 05:32:50,975 run proto=modbus_tcp fault=omit size=128 rate=10 rep=2 test_id=32
+2026-12-23 05:33:40,883   valid=475/500 rtt_median=13.6047
+2026-12-23 05:33:40,883 run proto=modbus_tcp fault=omit size=128 rate=10 rep=3 test_id=33
+2026-12-23 05:34:30,809   valid=475/500 rtt_median=13.539
+2026-12-23 05:34:30,810 run proto=modbus_tcp fault=omit size=128 rate=50 rep=1 test_id=34
+2026-12-23 05:34:40,796   valid=475/500 rtt_median=12.6301
+2026-12-23 05:34:40,796 run proto=modbus_tcp fault=omit size=128 rate=50 rep=2 test_id=35
+2026-12-23 05:34:50,784   valid=475/500 rtt_median=12.6512
+2026-12-23 05:34:50,784 run proto=modbus_tcp fault=omit size=128 rate=50 rep=3 test_id=36
+2026-12-23 05:35:00,772   valid=475/500 rtt_median=12.5951
+2026-12-23 05:35:00,773 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=1 test_id=37
+2026-12-23 05:35:50,740   valid=500/500 rtt_median=13.2907
+2026-12-23 05:35:50,740 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=2 test_id=38
+2026-12-23 05:36:40,730   valid=500/500 rtt_median=13.2345
+2026-12-23 05:36:40,730 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=3 test_id=39
+2026-12-23 05:37:30,662   valid=500/500 rtt_median=13.2977
+2026-12-23 05:37:30,662 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=1 test_id=40
+2026-12-23 05:37:40,683   valid=500/500 rtt_median=12.6603
+2026-12-23 05:37:40,683 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=2 test_id=41
+2026-12-23 05:37:50,693   valid=500/500 rtt_median=12.0454
+2026-12-23 05:37:50,693 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=3 test_id=42
+2026-12-23 05:38:00,718   valid=500/500 rtt_median=12.4079
+2026-12-23 05:38:00,718 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=1 test_id=43
+2026-12-23 05:38:50,667   valid=500/500 rtt_median=13.4797
+2026-12-23 05:38:50,667 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=2 test_id=44
+2026-12-23 05:39:40,600   valid=500/500 rtt_median=13.0253
+2026-12-23 05:39:40,600 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=3 test_id=45
+2026-12-23 05:40:30,529   valid=500/500 rtt_median=12.8541
+2026-12-23 05:40:30,530 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=1 test_id=46
+2026-12-23 05:40:40,556   valid=500/500 rtt_median=12.4431
+2026-12-23 05:40:40,556 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=2 test_id=47
+2026-12-23 05:40:50,566   valid=500/500 rtt_median=12.5707
+2026-12-23 05:40:50,566 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=3 test_id=48
+2026-12-23 05:41:00,589   valid=500/500 rtt_median=12.5369
+2026-12-23 05:41:00,589 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=1 test_id=49
+2026-12-23 05:41:50,519   valid=500/500 rtt_median=13.0344
+2026-12-23 05:41:50,519 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=2 test_id=50
+2026-12-23 05:42:40,451   valid=500/500 rtt_median=12.9138
+2026-12-23 05:42:40,451 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=3 test_id=51
+2026-12-23 05:43:30,397   valid=500/500 rtt_median=12.8307
+2026-12-23 05:43:30,397 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=1 test_id=52
+2026-12-23 05:43:40,427   valid=500/500 rtt_median=12.3073
+2026-12-23 05:43:40,427 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=2 test_id=53
+2026-12-23 05:43:50,460   valid=500/500 rtt_median=12.2309
+2026-12-23 05:43:50,460 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=3 test_id=54
+2026-12-23 05:44:00,488   valid=500/500 rtt_median=12.1329
+2026-12-23 05:44:00,491 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=1 test_id=55
+2026-12-23 05:44:50,422   valid=475/500 rtt_median=12.8676
+2026-12-23 05:44:50,422 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=2 test_id=56
+2026-12-23 05:45:40,455   valid=475/500 rtt_median=13.4526
+2026-12-23 05:45:40,455 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=3 test_id=57
+2026-12-23 05:46:30,530   valid=475/500 rtt_median=13.1789
+2026-12-23 05:46:30,530 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=1 test_id=58
+2026-12-23 05:46:40,533   valid=475/500 rtt_median=12.3109
+2026-12-23 05:46:40,533 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=2 test_id=59
+2026-12-23 05:46:50,538   valid=475/500 rtt_median=12.3932
+2026-12-23 05:46:50,538 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=3 test_id=60
+2026-12-23 05:47:00,538   valid=475/500 rtt_median=12.3664
+2026-12-23 05:47:00,538 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=1 test_id=61
+2026-12-23 05:47:50,461   valid=475/500 rtt_median=14.6832
+2026-12-23 05:47:50,461 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=2 test_id=62
+2026-12-23 05:48:40,389   valid=475/500 rtt_median=15.0337
+2026-12-23 05:48:40,389 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=3 test_id=63
+2026-12-23 05:49:30,447   valid=475/500 rtt_median=14.5141
+2026-12-23 05:49:30,447 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=1 test_id=64
+2026-12-23 05:49:40,489   valid=475/500 rtt_median=12.7076
+2026-12-23 05:49:40,489 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=2 test_id=65
+2026-12-23 05:49:50,560   valid=475/500 rtt_median=12.3242
+2026-12-23 05:49:50,560 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=3 test_id=66
+2026-12-23 05:50:00,552   valid=475/500 rtt_median=12.5306
+2026-12-23 05:50:00,552 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=1 test_id=67
+2026-12-23 05:50:50,478   valid=475/500 rtt_median=12.9689
+2026-12-23 05:50:50,478 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=2 test_id=68
+2026-12-23 05:51:40,500   valid=475/500 rtt_median=13.1289
+2026-12-23 05:51:40,500 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=3 test_id=69
+2026-12-23 05:52:30,423   valid=475/500 rtt_median=13.1589
+2026-12-23 05:52:30,423 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=1 test_id=70
+2026-12-23 05:52:40,420   valid=475/500 rtt_median=12.9016
+2026-12-23 05:52:40,420 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=2 test_id=71
+2026-12-23 05:52:50,421   valid=475/500 rtt_median=12.805
+2026-12-23 05:52:50,421 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=3 test_id=72
+2026-12-23 05:53:00,421   valid=475/500 rtt_median=12.4718
+2026-12-23 05:53:00,421 run proto=modbus_tcp fault=disconnect test_id=73
+2026-12-23 05:53:06,930   recovery_s=0.0324
+2026-12-23 05:53:07,149 done: 73 runs written to ..\benchmark_results\20261223T021500Z_modbus_complete

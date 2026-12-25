@@ -11,10 +11,13 @@
 
 #include "bench_regs.h"
 #include "bench_responder.h"
+#include "common.h"
+#include "driver/uart.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_wifi.h"
+#include "freertos/event_groups.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lwip/sockets.h"
@@ -25,7 +28,38 @@
 static const char* TAG = "MCT_BENCH";
 static constexpr const char* kReqTopic = "mct431/bench/req";
 static constexpr const char* kRspTopic = "mct431/bench/rsp";
+static constexpr EventBits_t kGotIpBit = BIT0;
+static EventGroupHandle_t s_wifi_events = nullptr;
 static esp_mqtt_client_handle_t s_mqtt = nullptr;
+
+static void usb_atr_echo_task(void*) {
+    uart_config_t uart_cfg = {};
+    uart_cfg.baud_rate = 115200;
+    uart_cfg.data_bits = UART_DATA_8_BITS;
+    uart_cfg.parity = UART_PARITY_DISABLE;
+    uart_cfg.stop_bits = UART_STOP_BITS_1;
+    uart_cfg.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
+    uart_cfg.source_clk = UART_SCLK_APB;
+    ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &uart_cfg));
+    ESP_ERROR_CHECK(uart_set_pin(UART_NUM_0, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE,
+                                 UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+    ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0, 2048, 2048, 0, nullptr, 0));
+
+    common::SlipDecoder decoder;
+    uint8_t rx[64];
+    uint8_t wire[2 * (common::ATR_HEADER_LEN + common::ATR_MAX_PAYLOAD + common::ATR_CRC_LEN) + 2];
+    for (;;) {
+        const int n = uart_read_bytes(UART_NUM_0, rx, sizeof rx, pdMS_TO_TICKS(20));
+        for (int i = 0; i < n; ++i) {
+            if (decoder.push(rx[i]) != 1) continue;
+            common::Atr atr{};
+            if (!common::atr_decode(decoder.data(), decoder.size(), atr)) continue;
+            const size_t wire_len = common::slip_encode(decoder.data(), decoder.size(),
+                                                        wire, sizeof wire);
+            if (wire_len > 0) uart_write_bytes(UART_NUM_0, wire, wire_len);
+        }
+    }
+}
 
 static bool send_all(int sock, const uint8_t* data, size_t len) {
     while (len > 0) {
@@ -165,19 +199,32 @@ static void mqtt_start() {
     esp_mqtt_client_register_event(s_mqtt, MQTT_EVENT_ANY, mqtt_handler, nullptr);
 }
 
+static void mqtt_start_after_ip(void*) {
+    xEventGroupWaitBits(s_wifi_events, kGotIpBit, pdFALSE, pdTRUE, portMAX_DELAY);
+    ESP_LOGI(TAG, "station has IP; starting MQTT client");
+    mqtt_start();
+    ESP_LOGI(TAG, "MQTT client initialization finished");
+    vTaskDelete(nullptr);
+}
+
 static void wifi_handler(void*, esp_event_base_t base, int32_t id, void*) {
     if ((base == WIFI_EVENT && id == WIFI_EVENT_STA_START) || (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED)) {
         esp_wifi_connect();
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        xEventGroupSetBits(s_wifi_events, kGotIpBit);
     }
 }
 
 static void wifi_start() {
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
+    s_wifi_events = xEventGroupCreate();
+    configASSERT(s_wifi_events != nullptr);
     esp_netif_create_default_wifi_sta();
     wifi_init_config_t init_cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&init_cfg));
     ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, wifi_handler, nullptr, nullptr));
+    ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, wifi_handler, nullptr, nullptr));
     wifi_config_t wifi{};
     std::snprintf(reinterpret_cast<char*>(wifi.sta.ssid), sizeof wifi.sta.ssid, "%s", CONFIG_NETWORK_WIFI_SSID);
     std::snprintf(reinterpret_cast<char*>(wifi.sta.password), sizeof wifi.sta.password, "%s", CONFIG_NETWORK_WIFI_PASSWORD);
@@ -190,7 +237,8 @@ static void wifi_start() {
 extern "C" void bench_responder_start(void) {
     ESP_LOGW(TAG, "benchmark firmware: TCP, UDP, MQTT and Modbus endpoints");
     wifi_start();
-    mqtt_start();
+    xTaskCreate(mqtt_start_after_ip, "bench_mqtt", 4096, nullptr, 5, nullptr);
+    xTaskCreate(usb_atr_echo_task, "bench_usb", 4096, nullptr, 5, nullptr);
     xTaskCreate(tcp_echo_task, "bench_tcp", 4096, nullptr, 5, nullptr);
     xTaskCreate(udp_echo_task, "bench_udp", 4096, nullptr, 5, nullptr);
     xTaskCreate(modbus_task, "bench_mb", 6144, nullptr, 5, nullptr);

@@ -1,0 +1,49 @@
+{
+  "finished_utc": "2026-12-23T03:14:39.256404+00:00",
+  "host": "Youssef",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.2",
+  "messages_per_run": 500,
+  "repetitions": 3,
+  "protocols": [
+    "modbus_tcp"
+  ],
+  "loopback": false,
+  "runs": 12,
+  "config": {
+    "messages_per_run": 500,
+    "payload_sizes": [
+      64,
+      128
+    ],
+    "rates_hz": [
+      10,
+      50
+    ],
+    "repetitions": 3,
+    "include_baseline": false,
+    "deadline_ms": 1000,
+    "fault_every": 20,
+    "fault_types": [
+      "corrupt"
+    ],
+    "fault_protocols": [
+      "modbus_tcp"
+    ],
+    "disconnect_test": {
+      "enabled": false
+    },
+    "protocols": {
+      "modbus_tcp": {
+        "host": "192.168.137.95",
+        "port": 5502,
+        "unit_id": 1
+      }
+    }
+  },
+  "library_versions": {
+    "paho-mqtt": "2.2.0",
+    "pymodbus": "3.16.3",
+    "pyserial": "3.5"
+  }
+}

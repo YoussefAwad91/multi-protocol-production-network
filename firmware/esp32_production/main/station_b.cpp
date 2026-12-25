@@ -1,5 +1,5 @@
 // ESP32 B - Inspection station (ESP-IDF, C++17).
-// Protocol: length-prefixed JSON over TCP; gateway is the server, this board is the client.
+// Selectable TCP, UDP, MQTT, or Modbus TCP link; production messages use JSON semantics.
 // Every command is answered with rcpt (delivery) -> ack (acceptance) -> res (completion).
 // Verdicts are computed here only, with (num + K) mod N == 0. Duplicate ids replay the stored outcome.
 #include <cstdio>
@@ -11,6 +11,7 @@
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_random.h"
+#include "esp_system.h"
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
@@ -19,7 +20,12 @@
 #include "lwip/inet.h"
 #include "lwip/sockets.h"
 #include "common.h"
+#include "mqtt_client.h"
+#include "nvs.h"
 #include "nvs_flash.h"
+#include "production_modbus.h"
+#include "role.h"
+#include "tls_psk_mqtt.h"
 
 static const char* TAG = "MCT_B";
 static constexpr size_t kMaxFrame = 4096;
@@ -55,6 +61,30 @@ static int s_sock = -1;
 static EventGroupHandle_t s_wifi_events;
 static SemaphoreHandle_t s_tx_mutex;
 static SemaphoreHandle_t s_state_mutex;
+static common::Transport s_transport = common::Transport::Unset;
+static esp_mqtt_client_handle_t s_mqtt = nullptr;
+static bool s_mqtt_connected = false;
+static bool s_mqtt_seen_gateway = false;
+static int s_udp_sock = -1;
+static production_modbus::RegisterMap s_modbus;
+static uint16_t s_modbus_seq = 0;
+static sockaddr_in s_gateway_addr{};
+static bool s_transport_restart_scheduled = false;
+static char s_mqtt_rx[kMaxFrame + 1]{};
+static size_t s_mqtt_rx_total = 0;
+static size_t s_mqtt_rx_used = 0;
+
+static void handle_message(const char* text, size_t len);
+
+static const char* transport_name(common::Transport transport) {
+    switch (transport) {
+        case common::Transport::Tcp: return "tcp";
+        case common::Transport::Udp: return "udp";
+        case common::Transport::Mqtt: return "mqtt";
+        case common::Transport::Modbus: return "modbus";
+        default: return "";
+    }
+}
 
 static bool send_all(int sock, const uint8_t* data, size_t len) {
     while (len > 0) {
@@ -64,6 +94,33 @@ static bool send_all(int sock, const uint8_t* data, size_t len) {
         len -= static_cast<size_t>(sent);
     }
     return true;
+}
+
+static bool recv_exact(int sock, uint8_t* data, size_t len) {
+    size_t got = 0;
+    while (got < len) {
+        const int n = recv(sock, data + got, len - got, 0);
+        if (n <= 0) return false;
+        got += static_cast<size_t>(n);
+    }
+    return true;
+}
+
+static int listen_on(uint16_t port) {
+    const int server = socket(AF_INET, SOCK_STREAM, IPPROTO_IP);
+    if (server < 0) return -1;
+    int one = 1;
+    setsockopt(server, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(port);
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    if (bind(server, reinterpret_cast<sockaddr*>(&addr), sizeof addr) != 0 ||
+        listen(server, 1) != 0) {
+        close(server);
+        return -1;
+    }
+    return server;
 }
 
 static cJSON* envelope(const char* type) {
@@ -85,11 +142,21 @@ static bool send_obj(cJSON* msg) {
     const size_t len = std::strlen(text);
     bool ok = false;
     if (len <= kMaxFrame) {
-        const uint8_t header[4] = {static_cast<uint8_t>(len >> 24), static_cast<uint8_t>(len >> 16),
-                                   static_cast<uint8_t>(len >> 8), static_cast<uint8_t>(len)};
         xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
-        if (s_sock >= 0) {
+        if (s_transport == common::Transport::Tcp && s_sock >= 0) {
+            const uint8_t header[4] = {static_cast<uint8_t>(len >> 24), static_cast<uint8_t>(len >> 16),
+                                       static_cast<uint8_t>(len >> 8), static_cast<uint8_t>(len)};
             ok = send_all(s_sock, header, 4) && send_all(s_sock, reinterpret_cast<const uint8_t*>(text), len);
+        } else if (s_transport == common::Transport::Udp && s_udp_sock >= 0) {
+            ok = sendto(s_udp_sock, text, len, 0,
+                        reinterpret_cast<const sockaddr*>(&s_gateway_addr), sizeof s_gateway_addr) ==
+                 static_cast<int>(len);
+        } else if (s_transport == common::Transport::Mqtt && s_mqtt_connected && s_mqtt != nullptr) {
+            ok = esp_mqtt_client_publish(s_mqtt, CONFIG_GATEWAY_MQTT_STATUS_TOPIC,
+                                         text, static_cast<int>(len), 1, 0) >= 0;
+        } else if (s_transport == common::Transport::Modbus && s_modbus_seq != 0) {
+            ok = s_modbus.set_response(s_modbus_seq,
+                                       reinterpret_cast<const uint8_t*>(text), len);
         }
         xSemaphoreGive(s_tx_mutex);
     }
@@ -133,6 +200,12 @@ static void send_job_result(const char* ref, const char* jid, const char* pid, c
     send_obj(m);
 }
 
+static void send_hello() {
+    cJSON* msg = envelope("hello");
+    cJSON_AddStringToObject(msg, "dev", "B");
+    send_obj(msg);
+}
+
 static Record* find_record(const char* id) {
     for (auto& r : s_records) {
         if (r.used && std::strcmp(r.id, id) == 0) return &r;
@@ -156,7 +229,7 @@ static void on_cfg(const cJSON* m, const char* mid, const char* cid) {
     const cJSON* insp = cJSON_GetObjectItem(m, "insp_ms");
     const bool numbers = cJSON_IsNumber(n) && cJSON_IsNumber(k) && cJSON_IsNumber(insp);
     const bool valid = numbers && n->valuedouble >= 1 && k->valuedouble >= 0 &&
-                       k->valuedouble < n->valuedouble && insp->valuedouble >= 50 &&
+                       k->valuedouble < n->valuedouble && insp->valuedouble >= 1 &&
                        insp->valuedouble <= 600000;
     xSemaphoreTake(s_state_mutex, portMAX_DELAY);
     const bool busy = s_busy_jid[0] != '\0';
@@ -272,6 +345,55 @@ static void on_stat(const char* mid, const char* jid) {
     send_obj(m);
 }
 
+static void restart_after_transport_change(void*) {
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    esp_restart();
+}
+
+static void on_transport(const char* mid, const char* target) {
+    send_rcpt(mid, target);
+    const common::Transport next = common::parse_transport(target);
+    if (next == common::Transport::Unset || next == common::Transport::Invalid) {
+        send_ack(mid, target, false, "BAD_TRANSPORT");
+        return;
+    }
+    xSemaphoreTake(s_state_mutex, portMAX_DELAY);
+    const bool busy = s_busy_jid[0] != '\0';
+    xSemaphoreGive(s_state_mutex);
+    if (busy) {
+        send_ack(mid, target, false, "BUSY");
+        return;
+    }
+    if (next != s_transport) {
+        nvs_handle_t handle;
+        if (nvs_open("station", NVS_READWRITE, &handle) != ESP_OK) {
+            send_ack(mid, target, false, "NVS_OPEN_FAILED");
+            return;
+        }
+        const esp_err_t set_err = nvs_set_str(handle, "transport", transport_name(next));
+        const esp_err_t commit_err = set_err == ESP_OK ? nvs_commit(handle) : set_err;
+        nvs_close(handle);
+        if (commit_err != ESP_OK) {
+            send_ack(mid, target, false, "NVS_WRITE_FAILED");
+            return;
+        }
+    }
+    send_ack(mid, target, true, "");
+    cJSON* result = envelope("res");
+    cJSON_AddStringToObject(result, "ref", mid);
+    cJSON_AddBoolToObject(result, "applied", true);
+    cJSON_AddStringToObject(result, "transport", transport_name(next));
+    send_obj(result);
+    if (next != s_transport && !s_transport_restart_scheduled) {
+        s_transport_restart_scheduled = true;
+        if (xTaskCreate(restart_after_transport_change, "transport_restart", 2048,
+                        nullptr, 5, nullptr) != pdPASS) {
+            ESP_LOGE(TAG, "Failed to schedule transport restart; restarting synchronously");
+            restart_after_transport_change(nullptr);
+        }
+    }
+}
+
 static void handle_message(const char* text, size_t len) {
     cJSON* m = cJSON_ParseWithLength(text, len);
     if (m == nullptr) {
@@ -291,6 +413,9 @@ static void handle_message(const char* text, size_t len) {
         } else if (std::strcmp(t->valuestring, "stat") == 0) {
             const cJSON* jid = cJSON_GetObjectItem(m, "jid");
             if (cJSON_IsString(jid)) on_stat(mid->valuestring, jid->valuestring);
+        } else if (std::strcmp(t->valuestring, "transport") == 0) {
+            const cJSON* value = cJSON_GetObjectItem(m, "transport");
+            if (cJSON_IsString(value)) on_transport(mid->valuestring, value->valuestring);
         }
     }
     cJSON_Delete(m);
@@ -299,7 +424,12 @@ static void handle_message(const char* text, size_t len) {
 static void heartbeat_task(void*) {
     for (;;) {
         vTaskDelay(pdMS_TO_TICKS(1000));
-        if (s_sock < 0) continue;
+        if (s_transport == common::Transport::Modbus) continue;
+        if ((s_transport == common::Transport::Tcp && s_sock < 0) ||
+            (s_transport == common::Transport::Udp && s_udp_sock < 0) ||
+            (s_transport == common::Transport::Mqtt && !s_mqtt_connected)) continue;
+        if (s_transport == common::Transport::Udp) send_hello();
+        if (s_transport == common::Transport::Mqtt && !s_mqtt_seen_gateway) send_hello();
         cJSON* m = envelope("hb");
         xSemaphoreTake(s_state_mutex, portMAX_DELAY);
         cJSON_AddStringToObject(m, "state", s_busy_jid[0] ? "BUSY" : "IDLE");
@@ -327,9 +457,7 @@ static void network_task(void*) {
         xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
         s_sock = sock;
         xSemaphoreGive(s_tx_mutex);
-        cJSON* hello = envelope("hello");
-        cJSON_AddStringToObject(hello, "dev", "B");
-        send_obj(hello);
+        send_hello();
 
         size_t used = 0;
         for (;;) {
@@ -363,6 +491,146 @@ static void network_task(void*) {
         ESP_LOGW(TAG, "gateway connection lost");
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
+}
+
+static void udp_network_task(void*) {
+    static char rx[kMaxFrame + 1];
+    for (;;) {
+        xEventGroupWaitBits(s_wifi_events, kGotIpBit, pdFALSE, pdTRUE, portMAX_DELAY);
+        const int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
+        if (sock < 0) {
+            vTaskDelay(pdMS_TO_TICKS(1000));
+            continue;
+        }
+        xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+        s_udp_sock = sock;
+        xSemaphoreGive(s_tx_mutex);
+        send_hello();
+        for (;;) {
+            sockaddr_in peer{};
+            socklen_t peer_len = sizeof peer;
+            const int n = recvfrom(sock, rx, sizeof rx, 0,
+                                   reinterpret_cast<sockaddr*>(&peer), &peer_len);
+            if (n <= 0) break;
+            handle_message(rx, static_cast<size_t>(n));
+        }
+        xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+        s_udp_sock = -1;
+        xSemaphoreGive(s_tx_mutex);
+        close(sock);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+
+static void modbus_server_task(void*) {
+    static uint8_t pdu[253], resp[260], command_frame[kMaxFrame], frame[270];
+    const int server = listen_on(CONFIG_GATEWAY_MODBUS_PORT);
+    if (server < 0) {
+        ESP_LOGE(TAG, "Modbus server: cannot listen on port %d", CONFIG_GATEWAY_MODBUS_PORT);
+        vTaskDelete(nullptr);
+        return;
+    }
+    for (;;) {
+        const int client = accept(server, nullptr, nullptr);
+        if (client < 0) continue;
+        int one = 1;
+        setsockopt(client, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
+        for (;;) {
+            uint8_t mbap[7];
+            if (!recv_exact(client, mbap, sizeof mbap)) break;
+            const uint16_t protocol = static_cast<uint16_t>((mbap[2] << 8) | mbap[3]);
+            const uint16_t length = static_cast<uint16_t>((mbap[4] << 8) | mbap[5]);
+            if (protocol != 0 || length < 2 || length > 254) break;
+            if (!recv_exact(client, pdu, length - 1u)) break;
+            if (mbap[6] != CONFIG_GATEWAY_MODBUS_UNIT_ID) continue;
+
+            size_t response_len = 0;
+            uint16_t command_seq = 0;
+            size_t command_len = 0;
+            bool have_command = false;
+            xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+            response_len = s_modbus.handle_pdu(pdu, length - 1u, resp, sizeof resp);
+            if (response_len > 0) {
+                have_command = s_modbus.take_command(command_seq, command_frame,
+                                                      sizeof command_frame, command_len);
+                if (have_command) s_modbus_seq = command_seq;
+            }
+            xSemaphoreGive(s_tx_mutex);
+            if (response_len == 0) continue;
+
+            const uint16_t out_length = static_cast<uint16_t>(response_len + 1);
+            std::memcpy(frame, mbap, 4);
+            frame[4] = static_cast<uint8_t>(out_length >> 8);
+            frame[5] = static_cast<uint8_t>(out_length);
+            frame[6] = mbap[6];
+            std::memcpy(frame + 7, resp, response_len);
+            if (!send_all(client, frame, 7 + response_len)) break;
+            if (have_command)
+                handle_message(reinterpret_cast<const char*>(command_frame), command_len);
+        }
+        close(client);
+    }
+}
+
+static void mqtt_event_handler(void*, esp_event_base_t, int32_t event_id, void* event_data) {
+    auto* event = static_cast<esp_mqtt_event_handle_t>(event_data);
+    if (event_id == MQTT_EVENT_CONNECTED) {
+        s_mqtt_connected = true;
+        esp_mqtt_client_subscribe(event->client, CONFIG_GATEWAY_MQTT_COMMAND_TOPIC, 1);
+        send_hello();
+    } else if (event_id == MQTT_EVENT_DISCONNECTED) {
+        s_mqtt_connected = false;
+    } else if (event_id == MQTT_EVENT_DATA) {
+        s_mqtt_seen_gateway = true;
+        if (event->current_data_offset == 0) {
+            s_mqtt_rx_total = static_cast<size_t>(event->total_data_len);
+            s_mqtt_rx_used = 0;
+        }
+        if (s_mqtt_rx_total > kMaxFrame ||
+            static_cast<size_t>(event->current_data_offset) != s_mqtt_rx_used ||
+            s_mqtt_rx_used + static_cast<size_t>(event->data_len) > s_mqtt_rx_total) {
+            s_mqtt_rx_total = s_mqtt_rx_used = 0;
+            ESP_LOGW(TAG, "MQTT message exceeds the frame limit or arrived out of order");
+            return;
+        }
+        std::memcpy(s_mqtt_rx + s_mqtt_rx_used, event->data,
+                    static_cast<size_t>(event->data_len));
+        s_mqtt_rx_used += static_cast<size_t>(event->data_len);
+        if (s_mqtt_rx_used == s_mqtt_rx_total) {
+            s_mqtt_rx[s_mqtt_rx_used] = '\0';
+            handle_message(s_mqtt_rx, s_mqtt_rx_used);
+            s_mqtt_rx_total = s_mqtt_rx_used = 0;
+        }
+    }
+}
+
+static void mqtt_start_after_ip(void*) {
+    xEventGroupWaitBits(s_wifi_events, kGotIpBit, pdFALSE, pdTRUE, portMAX_DELAY);
+    nvs_handle_t handle;
+    char identity[40]{}, key[136]{};
+    size_t identity_len = sizeof identity, key_len = sizeof key;
+    if (nvs_open("station", NVS_READONLY, &handle) != ESP_OK) {
+        ESP_LOGE(TAG, "MQTT: cannot open station NVS namespace");
+        vTaskDelete(nullptr);
+        return;
+    }
+    const bool have_id = nvs_get_str(handle, "psk_id", identity, &identity_len) == ESP_OK;
+    const bool have_key = nvs_get_str(handle, "psk_key", key, &key_len) == ESP_OK;
+    nvs_close(handle);
+    if (!have_id || !have_key) {
+        ESP_LOGE(TAG, "MQTT: station PSK identity or key is missing");
+        vTaskDelete(nullptr);
+        return;
+    }
+    const esp_err_t err = tls_psk_mqtt_start(CONFIG_GATEWAY_MQTT_URI, identity, key, &s_mqtt);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "MQTT: TLS-PSK client failed to start (%s)", esp_err_to_name(err));
+        vTaskDelete(nullptr);
+        return;
+    }
+    ESP_ERROR_CHECK(esp_mqtt_client_register_event(s_mqtt, MQTT_EVENT_ANY,
+                                                    mqtt_event_handler, nullptr));
+    vTaskDelete(nullptr);
 }
 
 static void wifi_event_handler(void*, esp_event_base_t base, int32_t id, void*) {
@@ -400,12 +668,53 @@ extern "C" void station_b_start(void) {
         err = nvs_flash_init();
     }
     ESP_ERROR_CHECK(err);
+    nvs_handle_t handle;
+    char transport_text[12]{};
+    size_t transport_len = sizeof transport_text;
+    const esp_err_t open_err = nvs_open("station", NVS_READONLY, &handle);
+    if (open_err != ESP_OK) {
+        ESP_LOGE(TAG, "Board B transport is missing from NVS");
+        return;
+    }
+    const esp_err_t transport_err = nvs_get_str(handle, "transport", transport_text, &transport_len);
+    nvs_close(handle);
+    if (transport_err != ESP_OK) {
+        ESP_LOGE(TAG, "Board B transport is missing from NVS");
+        return;
+    }
+    s_transport = common::parse_transport(transport_text);
+    if (s_transport == common::Transport::Unset || s_transport == common::Transport::Invalid) {
+        ESP_LOGE(TAG, "Board B transport value is invalid");
+        return;
+    }
     s_wifi_events = xEventGroupCreate();
     s_tx_mutex = xSemaphoreCreateMutex();
     s_state_mutex = xSemaphoreCreateMutex();
-    std::snprintf(s_session, sizeof s_session, "B-%08X", static_cast<unsigned>(esp_random()));
+    if (s_wifi_events == nullptr || s_tx_mutex == nullptr || s_state_mutex == nullptr) {
+        ESP_LOGE(TAG, "Failed to create station synchronization objects");
+        return;
+    }
+    std::snprintf(s_session, sizeof s_session, "%s",
+                  s_transport == common::Transport::Modbus
+                      ? "MB-MODBUS-01"
+                      : "B-00000000");
+    if (s_transport != common::Transport::Modbus)
+        std::snprintf(s_session, sizeof s_session, "B-%08X", static_cast<unsigned>(esp_random()));
+    s_gateway_addr.sin_family = AF_INET;
+    s_gateway_addr.sin_port = htons(CONFIG_GATEWAY_UDP_PORT);
+    if (inet_pton(AF_INET, CONFIG_GATEWAY_HOST, &s_gateway_addr.sin_addr) != 1) {
+        ESP_LOGE(TAG, "Invalid gateway IPv4 address");
+        return;
+    }
     ESP_LOGI(TAG, "boot session %s", s_session);
     wifi_start_station();
-    xTaskCreate(network_task, "net", 8192, nullptr, 5, nullptr);
+    if (s_transport == common::Transport::Tcp)
+        xTaskCreate(network_task, "net", 8192, nullptr, 5, nullptr);
+    else if (s_transport == common::Transport::Udp)
+        xTaskCreate(udp_network_task, "udp", 6144, nullptr, 5, nullptr);
+    else if (s_transport == common::Transport::Mqtt)
+        xTaskCreate(mqtt_start_after_ip, "mqtt", 6144, nullptr, 5, nullptr);
+    else if (s_transport == common::Transport::Modbus)
+        xTaskCreate(modbus_server_task, "modbus", 8192, nullptr, 5, nullptr);
     xTaskCreate(heartbeat_task, "hb", 4096, nullptr, 4, nullptr);
 }

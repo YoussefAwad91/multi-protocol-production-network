@@ -1,5 +1,5 @@
 // station.h - the two station personalities in the production firmware.
-// NVS station/role selects A or B; for B, station/transport must be tcp (the only one implemented so far).
+// NVS station/role selects A or B; station/transport selects ESP32 B's production link.
 #pragma once
 
 extern "C" void station_a_start(void);  // USB-serial production station (legacy ESP32 A behaviour)

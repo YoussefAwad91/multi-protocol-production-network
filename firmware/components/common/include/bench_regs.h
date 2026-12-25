@@ -29,6 +29,9 @@ public:
 
     uint16_t reg(uint16_t address) const { return address < modbus_map::REG_COUNT ? regs_[address] : 0; }
     uint32_t commits() const { return commits_; }
+    // Replace the completion block with an application frame.
+    // Used by production Modbus when ESP32 B returns JSON instead of echoing benchmark bytes.
+    bool set_response(uint16_t seq, const uint8_t* frame, uint16_t length);
 
 private:
     uint16_t regs_[modbus_map::REG_COUNT] = {};
@@ -39,6 +42,20 @@ private:
     void write_word(uint16_t address, uint16_t value);
     void commit(uint16_t seq);
 };
+
+inline bool BenchRegisters::set_response(uint16_t seq, const uint8_t* frame, uint16_t length) {
+    if (length > modbus_map::MAX_FRAME_BYTES) return false;
+    regs_[modbus_map::RSP_SEQ] = seq;
+    regs_[modbus_map::RSP_LEN] = length;
+    for (uint16_t i = 0; i < modbus_map::DATA_WORDS; ++i) {
+        const uint16_t src = static_cast<uint16_t>(i * 2);
+        uint16_t value = 0;
+        if (src < length) value = static_cast<uint16_t>(frame[src]) << 8;
+        if (src + 1 < length) value |= frame[src + 1];
+        regs_[modbus_map::RSP_DATA + i] = value;
+    }
+    return true;
+}
 
 inline size_t BenchRegisters::exception(uint8_t fc, uint8_t code, uint8_t* out, size_t out_cap) {
     if (out_cap < 2) return 0;

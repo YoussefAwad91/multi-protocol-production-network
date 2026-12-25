@@ -47,13 +47,13 @@ extern "C" void app_main(void) {
             read_station_string("transport", transport_text, sizeof transport_text);
             switch (common::parse_transport(transport_text)) {
                 case common::Transport::Tcp:
-                    station_b_start();
-                    return;
+                case common::Transport::Udp:
                 case common::Transport::Mqtt:
                 case common::Transport::Modbus:
-                    halt_forever("Transport mqtt/modbus is not implemented in this firmware yet. Provision with --transport tcp.");
+                    station_b_start();
+                    return;
                 default:
-                    halt_forever("No valid transport in NVS for board B (expected tcp, mqtt or modbus).");
+                    halt_forever("No valid transport in NVS for board B (expected tcp, udp, mqtt or modbus).");
             }
         }
         default:

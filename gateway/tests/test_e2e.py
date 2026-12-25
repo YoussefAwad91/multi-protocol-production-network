@@ -69,6 +69,22 @@ class E2ETests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(ctx.exception.status, 422)
         self.assertEqual(self.h.orch.state.value, "Idle")
 
+    async def test_transport_change_is_rejected_during_a_batch(self):
+        self.h = await SystemHarness().start()
+        await self.h.orch.call("start", dict(PARAMS, target=50))
+        from production_gateway.orchestrator import ApiError
+        with self.assertRaises(ApiError) as ctx:
+            await self.h.orch.call("transport", {"transport": "udp"})
+        self.assertEqual(ctx.exception.status, 409)
+        self.assertIsNone(self.h.orch.pending_transport)
+
+    async def test_modbus_transport_requires_board_address(self):
+        self.h = await SystemHarness().start()
+        from production_gateway.orchestrator import ApiError
+        with self.assertRaises(ApiError) as ctx:
+            await self.h.orch.call("transport", {"transport": "modbus"})
+        self.assertEqual(ctx.exception.status, 422)
+
     async def test_pause_stops_production_and_resume_completes(self):
         self.h = await SystemHarness().start()
         await self.h.orch.call("start", dict(PARAMS, cycle_ms=120, insp_ms=80))

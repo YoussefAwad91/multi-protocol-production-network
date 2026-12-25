@@ -29,8 +29,9 @@ def main() -> int:
         entry = protocols[name]
         host = entry["host"]
         if host in ("127.0.0.1", "localhost", "::1"):
-            print(f"FAIL {name}: loopback address {host} is not a hardware target")
-            ok = False
+            if name not in ("mqtt_qos0", "mqtt_qos1"):
+                print(f"FAIL {name}: loopback address {host} is not a hardware target")
+                ok = False
 
     for name, port in (("tcp", protocols["tcp"]["port"]),
                        ("udp", protocols["udp"]["port"]),

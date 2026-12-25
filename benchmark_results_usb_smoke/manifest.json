@@ -1,0 +1,89 @@
+{
+  "finished_utc": "2026-12-22T09:45:52.826857+00:00",
+  "host": "Youssef",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.2",
+  "messages_per_run": 12,
+  "repetitions": 1,
+  "protocols": [
+    "usb_serial"
+  ],
+  "loopback": false,
+  "runs": 6,
+  "config": {
+    "_note": "Benchmark settings only. Kept separate from config/gateway.json so gateway validation is unchanged. Hardware addresses must be edited for your PCs. MQTT host/port = Mosquitto on the gateway PC (loopback 1883). Modbus port must match the ESP32 B firmware.",
+    "messages_per_run": 500,
+    "payload_sizes": [
+      16,
+      64,
+      128
+    ],
+    "rates_hz": [
+      10,
+      50
+    ],
+    "repetitions": 3,
+    "deadline_ms": 1000,
+    "fault_every": 20,
+    "fault_types": [
+      "omit",
+      "duplicate",
+      "corrupt"
+    ],
+    "fault_protocols": [
+      "tcp",
+      "udp",
+      "mqtt_qos0",
+      "mqtt_qos1",
+      "modbus_tcp"
+    ],
+    "disconnect_test": {
+      "enabled": true,
+      "at_message": 250,
+      "protocols": [
+        "tcp",
+        "mqtt_qos1",
+        "modbus_tcp"
+      ],
+      "max_recovery_wait_s": 30
+    },
+    "protocols": {
+      "tcp": {
+        "host": "192.168.137.130",
+        "port": 5101
+      },
+      "udp": {
+        "host": "192.168.137.130",
+        "port": 5102
+      },
+      "usb_serial": {
+        "port": "COM4",
+        "baud": 115200
+      },
+      "mqtt_qos0": {
+        "host": "127.0.0.1",
+        "port": 1883,
+        "req_topic": "mct431/bench/req",
+        "rsp_topic": "mct431/bench/rsp",
+        "qos": 0
+      },
+      "mqtt_qos1": {
+        "host": "127.0.0.1",
+        "port": 1883,
+        "req_topic": "mct431/bench/req",
+        "rsp_topic": "mct431/bench/rsp",
+        "qos": 1
+      },
+      "modbus_tcp": {
+        "host": "192.168.137.130",
+        "port": 5502,
+        "unit_id": 1
+      }
+    }
+  },
+  "library_versions": {
+    "paho-mqtt": "2.2.0",
+    "pymodbus": "3.16.3",
+    "pyserial": "3.5"
+  }
+}

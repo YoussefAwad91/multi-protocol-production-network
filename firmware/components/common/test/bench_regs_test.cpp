@@ -88,11 +88,21 @@ static void test_exceptions() {
     CHECK(n == 2 && out[1] == 0x03);
 }
 
+static void test_application_response_replacement() {
+    BenchRegisters dev;
+    const uint8_t response[] = "{\"v\":1,\"t\":\"res\",\"ok\":true}";
+    CHECK(dev.set_response(123, response, sizeof response - 1));
+    CHECK(dev.reg(m::RSP_SEQ) == 123);
+    CHECK(dev.reg(m::RSP_LEN) == sizeof response - 1);
+    CHECK(!dev.set_response(124, response, m::MAX_FRAME_BYTES + 1));
+}
+
 int main() {
     test_full_handshake();
     test_duplicate_commit_is_ignored();
     test_invalid_length_gives_zero();
     test_exceptions();
+    test_application_response_replacement();
     std::printf(failures == 0 ? "bench_regs: all tests passed\n" : "bench_regs: %d failure(s)\n", failures);
     return failures == 0 ? 0 : 1;
 }

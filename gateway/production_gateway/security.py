@@ -9,8 +9,9 @@ Secrets are never stored: passwords, PSK keys and tokens are masked before the
 payload preview is written. The rejection also produces a cross-reference line
 for comm.jsonl (rejected: true, security_ref -> security entry id).
 
-Limits: the SHA-256 and redaction are for audit only. They do not authenticate
-anything; authentication is done by Mosquitto (TLS-PSK identity + ACL).
+Limits: the SHA-256 and redaction are for audit only. Operator authentication
+is enforced by Mosquitto's username/password file and topic ACL; ESP32 TLS-PSK
+authentication uses a separate listener.
 """
 
 from __future__ import annotations

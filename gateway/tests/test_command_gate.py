@@ -62,6 +62,12 @@ class CommandGateTests(unittest.TestCase):
         self.assertEqual(self.reason_of(self.admit({**GOOD_START, "cmd_id": "C6", "target": True})),
                          "invalid_parameter")
 
+    def test_inspection_can_be_faster_than_production(self):
+        payload = {**GOOD_START, "cmd_id": "C8", "cycle_ms": 150, "insp_ms": 20}
+        result = self.admit(payload)
+        self.assertNotIsInstance(result, str)
+        self.assertEqual(result.params["insp_ms"], 20)
+
     def test_rejected_message_is_not_remembered_as_seen(self):
         self.admit({**GOOD_START, "cmd_id": "C7", "N": 1, "K": 5})  # invalid
         self.assertNotIsInstance(self.admit({**GOOD_START, "cmd_id": "C7"}), str)

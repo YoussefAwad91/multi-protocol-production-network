@@ -94,9 +94,14 @@ class MqttAdapter:
 
 def _call(method, *args, unit_id: int, **kwargs):
     """pymodbus renamed the unit argument (slave -> device_id) across versions."""
+    from pymodbus.exceptions import ConnectionException
+
     params = inspect.signature(method).parameters
     key = "device_id" if "device_id" in params else "slave"
-    return method(*args, **{key: unit_id}, **kwargs)
+    try:
+        return method(*args, **{key: unit_id}, **kwargs)
+    except ConnectionException as exc:
+        raise ConnectionError(f"Modbus TCP request failed: {exc}") from exc
 
 
 class ModbusTcpAdapter:

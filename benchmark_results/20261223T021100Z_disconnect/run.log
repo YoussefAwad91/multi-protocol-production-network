@@ -1,0 +1,7 @@
+2026-12-23 05:14:51,699 run proto=tcp fault=disconnect test_id=1
+2026-12-23 05:14:56,893   recovery_s=0.0097
+2026-12-23 05:14:56,893 run proto=mqtt_qos1 fault=disconnect test_id=2
+2026-12-23 05:15:17,111   recovery_s=1.116
+2026-12-23 05:15:17,111 run proto=modbus_tcp fault=disconnect test_id=3
+2026-12-23 05:15:32,984   recovery_s=0.0182
+2026-12-23 05:15:33,122 done: 3 runs written to ..\benchmark_results\20261223T021100Z_disconnect

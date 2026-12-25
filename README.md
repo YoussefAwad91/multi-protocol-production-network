@@ -2,15 +2,23 @@
 
 A miniature industrial production line built around two ESP32 stations, a Python gateway, and a browser-based operator interface. The gateway coordinates production and inspection batches, tracks device and batch state, and records events and reports.
 
-This repository implements **Milestone 1**. MQTT, Modbus TCP, and benchmarking are not included.
+ESP32 B supports TCP, UDP, MQTT, and Modbus TCP production links. The operator
+interface can switch B's protocol while the line is idle; B saves the choice
+to NVS and reboots. ESP32 A remains connected to the gateway over USB serial.
+Production transport code has not yet been verified on hardware for every
+option; the recorded live production run used TCP.
 
 ## System architecture
+
+The consolidated submission report, including benchmark methodology, analysis,
+plots, protocol selection, requirements traceability, and known limits, is
+[FINAL_SUBMISSION_REPORT.md](./FINAL_SUBMISSION_REPORT.md).
 
 ```mermaid
 flowchart LR
     Operator["Operator browser<br/>HTTP + WebSocket"] <--> Gateway["Python gateway<br/>FastAPI + asyncio"]
     Gateway <-->|"USB serial<br/>SLIP + ATR + CRC-16"| A["ESP32 A<br/>Production station"]
-    Gateway <-->|"Wi-Fi / TCP<br/>length-prefixed JSON"| B["ESP32 B<br/>Inspection station"]
+    Gateway <-->|"Wi-Fi / TCP, UDP, MQTT or Modbus TCP"| B["ESP32 B<br/>Inspection station"]
     Gateway --> Storage["runtime/<br/>events, diagnostics,<br/>counters, batch reports"]
 ```
 
@@ -19,11 +27,12 @@ The gateway is the single owner of system state. ESP32 A produces parts and send
 ## Implementation summary
 
 - **Production and inspection:** Runtime batch settings include target quantity, production cycle, inspection time, and rule parameters `N` and `K`. The reference verdict rule is `(part number + K) mod N == 0` for rejection.
-- **Communication:** ESP32 A uses SLIP-framed ATR records with CRC-16/CCITT-FALSE and link acknowledgements. ESP32 B connects to the gateway over TCP using a four-byte length prefix and JSON messages.
+- **Communication:** ESP32 A uses SLIP-framed ATR records with CRC-16/CCITT-FALSE and link acknowledgements. ESP32 B carries production JSON over TCP, UDP, MQTT/TLS-PSK, or Modbus TCP.
 - **Reliable operations:** Delivery, acceptance, and completion are separate stages. Retries are bounded; duplicate jobs are suppressed and completed outcomes can be replayed.
 - **Coordination:** The gateway applies backpressure when its bounded queue is full, tracks heartbeats, and manages `Idle`, `Running`, `Paused`, and `Fault` states, including reconnect recovery.
-- **Operator and records:** The web interface starts and controls batches and displays live device status. The gateway stores event logs, diagnostics, counters, and batch reports under `runtime/`.
-- **Testing:** Python unit and integration tests cover core logic, protocols, and end-to-end runs with simulated devices. Shared firmware protocol primitives also have a host-side C++ test.
+- **Operator and records:** the web interface starts and controls batches, displays live device status, and switches ESP32 B's transport while idle. The separate MQTT operator channel uses broker username/password authentication, topic ACLs, command validation, and rejection logging. The gateway stores event logs, diagnostics, counters, and batch reports under `runtime/`.
+- **Benchmark:** 381 real-hardware runs cover TCP, UDP, USB serial, MQTT QoS 0/1 and Modbus TCP. Results and analysis are in `benchmark_results/20261223T021500Z_submission_complete/` and `05_Protocol_Choice_Analysis.md`.
+- **Testing:** The latest gateway suite run passed 116/117 tests; one existing assertion expects UDP port 5001 while the working-tree gateway config sets 5003. The separate provisioning suite passed 18 tests (one POSIX-only skip on Windows). Shared firmware protocol primitives also have host-side C++ tests.
 
 ## Batch communication sequence
 
@@ -65,22 +74,26 @@ stateDiagram-v2
 
 | Path | Contents |
 |---|---|
+| `firmware/esp32_production/` | Unified production firmware for ESP32 A and B |
+| `firmware/esp32_bench/` | ESP32 B benchmark endpoints for TCP, UDP, MQTT, Modbus and USB serial |
 | `legacy/esp32_a_production/` | ESP-IDF firmware for the UART production station |
 | `legacy/esp32_b_inspection/` | ESP-IDF firmware for the Wi-Fi/TCP inspection station |
 | `firmware/components/common/` | Shared firmware protocol primitives and host test |
 | `gateway/production_gateway/` | Python gateway, protocols, links, orchestration, storage, and web API |
+| `gateway/benchmark/` | Hardware benchmark runner, adapters, statistics and plots |
 | `gateway/tools/simulators/` | Software simulators for both ESP32 stations |
 | `gateway/tests/` | Unit, protocol, and end-to-end tests |
 | `web/` | Operator web application |
 | `config/gateway.json` | Gateway network, serial, reliability, timing, queue, and storage settings |
+| `benchmark_results/20261223T021500Z_submission_complete/` | Canonical 381-run hardware dataset and plots |
 
 
 ## Requirements
 
 For a real-device run:
 
-- Windows PC with **Python 3.11+**
-- **ESP-IDF 5.x** and two ESP32-WROOM-32 boards
+- Windows PC with **Python 3.12** (the tested gateway runtime)
+- **ESP-IDF v6.1** and two ESP32-WROOM-32 boards
 - USB connection from ESP32 A to the gateway PC
 - ESP32 B and the gateway PC on the same Wi-Fi network (a local hotspot or router is sufficient)
 - A modern browser
@@ -95,7 +108,7 @@ From the repository root, open PowerShell:
 
 ```powershell
 cd gateway
-py -3.11 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
@@ -113,17 +126,19 @@ Alternatively, skip activation and use `.\.venv\Scripts\python.exe` in place of 
 
 In `config/gateway.json`, set `serial.mode` to `pyserial` and change `serial.port` to ESP32 A's COM port (find it in Windows Device Manager). The default is `COM4`.
 
-Connect the gateway PC, ESP32 B, and (if separate) the operator device to the same local network. Run `ipconfig` on the gateway PC and note its Wi-Fi/hotspot IPv4 address. Allow inbound TCP ports **5000** (ESP32 B) and **8000** (web interface) through Windows Firewall on the private network.
+Connect the gateway PC, ESP32 B, and (if separate) the operator device to the same local network. Run `ipconfig` on the gateway PC and note its Wi-Fi/hotspot IPv4 address. Allow inbound TCP ports **5000** (ESP32 B), **8000** (web interface), and **8883** (MQTT TLS-PSK broker), plus UDP **5001** (ESP32 B), through Windows Firewall on the private network. Modbus TCP port **5502** is served by ESP32 B and must be reachable at that board's address.
 
 ### 3. Build and flash ESP32 A
 
-From the repository root, use an ESP-IDF PowerShell terminal. Replace `COMx` with ESP32 A's port:
+From the repository root, use an ESP-IDF PowerShell terminal. Both boards use
+the unified production project; provision the station role and transport in
+NVS as described in `SETUP_AND_BENCHMARK.md` section 8.
 
 ```powershell
-cd firmware\esp32_a_production
+cd firmware\esp32_production
 idf.py set-target esp32
 idf.py build
-idf.py -p COMx flash
+idf.py -p COM4 flash
 ```
 
 Do not run `idf.py monitor` on ESP32 A: its USB serial port carries the gateway protocol.
@@ -133,19 +148,28 @@ Do not run `idf.py monitor` on ESP32 A: its USB serial port carries the gateway 
 From the repository root, in an ESP-IDF terminal:
 
 ```powershell
-cd firmware\esp32_b_inspection
+cd firmware\esp32_production
 idf.py set-target esp32
 idf.py menuconfig
 ```
 
-Under **Production Inspection Station**, enter the Wi-Fi SSID/password and the gateway PC's IPv4 address. Use TCP port `5000` unless you changed `network.tcp_port` in the gateway configuration. Then build and flash; replace `COMy` with ESP32 B's port:
+Set the Wi-Fi SSID/password and the gateway PC's IPv4 address in menuconfig.
+Provision NVS for role `B` and the selected transport. Use TCP port `5000`
+unless you changed `network.tcp_port` in the gateway configuration. UDP uses
+port `5001`, and Modbus TCP uses `5502` by default. To switch a running line,
+select the protocol in the HMI while idle; ESP32 B persists the selection and
+reboots, and the gateway updates its configuration. The Modbus option also
+requires ESP32 B's Wi-Fi address in `network.modbus_host`. Then build and flash:
 
 ```powershell
 idf.py build
-idf.py -p COMy flash monitor
+idf.py -p COM9 flash monitor
 ```
 
-The monitor can remain open while the board runs; it should report that it connected to the gateway.
+The monitor should report that it connected to the gateway for TCP; MQTT and
+UDP report their connection status, while Modbus is a gateway-client link.
+For an already provisioned board, use
+`idf.py -p COM9 app-flash` to update only the application and preserve NVS.
 
 ### 5. Start the gateway and open the interface
 
@@ -158,6 +182,14 @@ python -m production_gateway --config ..\config\gateway.json
 ```
 
 Wait for Uvicorn to report that it is serving on port `8000`, then open [http://localhost:8000](http://localhost:8000). Connect both stations, enter the batch parameters in the interface, and press **Start**.
+
+For a live demonstration, enable the Windows hotspot, power both boards, and
+double-click `Start-LiveDemo.cmd` in the repository root. It launches
+`Start-LiveDemo.ps1` with the required execution-policy bypass, keeps the
+console open, starts the local authenticated broker and gateway as needed,
+opens the operator page, and waits for both stations to connect. It does not
+flash boards or start a batch; enter the demonstration parameters in the HMI
+and press **Start** when ready.
 
 > **Start-up note:** Keep the gateway terminal running. If the browser cannot connect, check that the gateway started without errors and that port `8000` is available. If ESP32 B is disconnected, verify its Wi-Fi and gateway IP settings and the firewall rule for port `5000`.
 

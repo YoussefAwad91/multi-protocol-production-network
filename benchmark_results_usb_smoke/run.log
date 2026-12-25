@@ -1,0 +1,13 @@
+2026-12-22 11:45:46,920 run proto=usb_serial fault=none size=16 rate=10 rep=1 test_id=1
+2026-12-22 11:45:48,422   valid=11/12 rtt_median=20.0722
+2026-12-22 11:45:48,422 run proto=usb_serial fault=none size=16 rate=50 rep=1 test_id=2
+2026-12-22 11:45:48,880   valid=12/12 rtt_median=19.8808
+2026-12-22 11:45:48,881 run proto=usb_serial fault=none size=64 rate=10 rep=1 test_id=3
+2026-12-22 11:45:50,215   valid=12/12 rtt_median=30.2286
+2026-12-22 11:45:50,216 run proto=usb_serial fault=none size=64 rate=50 rep=1 test_id=4
+2026-12-22 11:45:50,786   valid=12/12 rtt_median=29.9962
+2026-12-22 11:45:50,787 run proto=usb_serial fault=none size=128 rate=10 rep=1 test_id=5
+2026-12-22 11:45:52,132   valid=12/12 rtt_median=38.7184
+2026-12-22 11:45:52,132 run proto=usb_serial fault=none size=128 rate=50 rep=1 test_id=6
+2026-12-22 11:45:52,824   valid=12/12 rtt_median=39.6206
+2026-12-22 11:45:53,080 done: 6 runs written to ..\benchmark_results_usb_smoke

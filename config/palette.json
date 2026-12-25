@@ -1,20 +1,20 @@
 {
-  "_note": "Single editable palette for GUI, figures and reports. Bluish industrial. Project palette, NOT an official Siemens palette. Edit values, then run: python theme/build_theme.py",
-  "name": "Bluish industrial",
+  "_note": "Single editable palette for GUI, benchmark figures and reports. Matches the benchmark graph theme.",
+  "name": "Benchmark graph dark",
   "colors": {
-    "ink": "#0B1F33",
-    "panel": "#F3F7FB",
-    "surface": "#FFFFFF",
-    "border": "#C9D6E3",
-    "primary": "#1F5C99",
-    "primary_dark": "#133A63",
-    "accent": "#2BA3C7",
-    "ok": "#2E8B57",
-    "warn": "#D98E04",
-    "fault": "#C0392B",
-    "muted": "#6B7C8F"
+    "ink": "#F4F5FB",
+    "panel": "#10142D",
+    "surface": "#1C2345",
+    "border": "#40496C",
+    "primary": "#35D6C3",
+    "primary_dark": "#F4F5FB",
+    "accent": "#FFC857",
+    "ok": "#35D6C3",
+    "warn": "#FFC857",
+    "fault": "#FF7895",
+    "muted": "#B7BDD4"
   },
-  "series": ["#1F5C99", "#2BA3C7", "#7FA7C9", "#133A63", "#8FB9A8", "#D98E04"],
+  "series": ["#35D6C3", "#FFC857", "#8EA2FF", "#FF7895", "#C59BFF", "#58C4DD"],
   "fonts": {
     "ui": "Segoe UI, Arial, sans-serif",
     "mono": "Consolas, Menlo, monospace"

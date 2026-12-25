@@ -62,6 +62,7 @@ class TcpAdapter:
 
     def reset(self) -> None:
         self.close()
+        self.open()
 
     def close(self) -> None:
         if self.sock is not None:

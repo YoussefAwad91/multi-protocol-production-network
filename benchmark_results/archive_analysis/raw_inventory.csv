@@ -1,0 +1,479 @@
+sha256,representative_path,archive,copies,duplicate_copies,raw_rows,status_counts,has_summary,scope
+0125f55eccf42270e5c564e76edf5aa89a802cded4b175c4b5585bde7a3f03fc,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r50_rep2.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+014d319952abeedebe3f8f236c3f905eb0a00064a6e2ecd626d43320d6ad5304,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+01cbe0c0e0327fa0b70eb561e8c0f4210130acc3781ec4dcf16628bc3fc4a8c4,20261222T094620Z/raw/mqtt_qos0_omit_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+02e073a33ad3f15a9dc0bdd0ecd57923d628b8a47926dfd34f51e3298c40c4bf,20261222T094620Z/raw/udp_omit_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+02e71d1798b9d22affe7e71524d567ef6caf23d3ea04bdfa8ccabcc5498a541f,20261222T094620Z/raw/modbus_tcp_none_p64_r10_rep3.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+04ba2bc84e5ddfafb8ab69e7021d134d7b2fe99bf29af1565f400df0c2f11ec4,20261222T094620Z/raw/mqtt_qos0_none_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0500399a083b8d7c913110709663026215ab6d6f84d5e297576f04b06752c24c,20261222T094620Z/raw/udp_corrupt_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+060cb696c868581896c7a67f60a795107c75adfc821d8ac336eeedb9104fffb9,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 26, ""ok"": 474}",False,supplemental
+064bfc4d84b6d283e44a481c5b0a2ca4d1816ca1291f5bd23fdbc8988c76806b,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+0650c2b498d8a2a33f1a802910ec17facea00ccbe9eac102549354b88f99cc06,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r10_rep2.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+06f66d972ba8ef1d6d2296dae36ce525cdc581b649aeb59c280511f2844a0d28,20261222T094620Z/raw/udp_corrupt_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+072f0b49d44cb3e7773373e096bf1df852584d8bcbca88934181b94e4b9dd5ad,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+0758cf1fe08a71a990534513da2d91e50edd68e939729be72f48a8fd73f2b395,20261222T094620Z/raw/usb_serial_none_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+07fdc7ff1a1eca17827ebd38323af4a39d1ccb76b656864feec2d1febf15ed1f,20261222T094620Z/raw/tcp_corrupt_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+083767a18fd97109e4bdf2579eb0ff4021b26ced54e0dd8da96c8fb29f979f2b,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+09fc6898a7d7a6486944eaf3d341d6ca6bccb66da3b3617e1675c12cfd253290,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 1, ""ok"": 499}",False,supplemental
+0a5e25880000396ee7373436d00b6375aad513c16ac6a1aab900a59c1745ca45,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+0aa137f8dcb24b438041f3b1b40267b64fb434b7ed658114594da01813c708a5,20261222T094620Z/raw/usb_serial_none_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0ab6e3cd83d004d5527d2981b630959448a0cf0bd49e3df1849bda10d653dde6,20261222T094620Z/raw/usb_serial_none_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0b62424b66dc62509793ec484dc5c54cd4ceaadcd5a5a5e7b0ba016786435334,20261222T094620Z/raw/usb_serial_none_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0b8dd91a4f622d19a63230232bcb7cbd841f77fd95878e9d40223c229c970bd4,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+0bf6c79a85b336273ff7b4d9167005f4ab9ca8b06cdbc7e1c0b7ba2ec6913955,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+0c658d5c837558d3986e32242701f5f758e6276ac414a1d0f7445cf222af72db,20261222T094620Z/raw/mqtt_qos1_none_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0c786a5cc4d5409e3425239290a644bf737d98a525c91e550f4a2afef9e5f01a,20261222T094620Z/raw/mqtt_qos1_omit_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+0c9f668dd3c153f6140106af21aeb05954a44069f4d6bc1191c9e157e87f2930,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+0d032906d750fb707b676cd873e4670cf42e3380183840f9d88e4ec190995c3e,20261222T094620Z/raw/tcp_corrupt_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+0d0503a55c47ad36ee66caedcfd204e5ab35c4909d9fa118249f1f34f33bc579,20261222T094620Z/raw/usb_serial_none_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0d157b9e62e0d97cf586c3550d0c71ba16f345c7b0f38406033433ec6b72e6c7,20261222T094620Z/raw/udp_duplicate_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0d7fdee8d66e986cbae1281ee213048befcc7553e2213fb5e69c5bc06fe63ffe,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+0e179c18a60117a31a4e2d2ee1e5c3cc01601b318447efc4846455b7a18810f6,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+0e532003ec2a75f0beec3fbcdd711e8559bc329added15c62bad9834c6a2a897,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+0fbefc7af52fa4ca722ae5b5c5e7c40bb6643b4f201cd4bbabd39d088c4fac59,20261222T094620Z/raw/mqtt_qos1_omit_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+0fe5ac08f30f023ee7c794c638577418a48bb2d7733b5291332157fe462ab64d,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 29, ""ok"": 471}",False,supplemental
+0fec4da40d2ca392f0850f37959934338859ed26853de652133819899733fa5a,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+1049f1c4cb78b9a39cfdde3ec5c131d1d56de0712fc356bf100316080b92aa1f,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r10_rep1.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+1050918abf41db90c41ee9fe97448c90b991d1e201d695ad121f327fb3528e48,20261222T094620Z/raw/udp_omit_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+1052b17d9f6576d6441b2a3cb1ed009bacdb09dafccc018182fe59f4aa989643,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+10b94a19fe63052c6a3469a88e1e73835c968147ed7a43bf5a34765787fc974d,20261222T094620Z/raw/tcp_omit_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+10fb85a079430467866c30565f8a6b54e14c856d18c9cc349d017e0797b08aa9,20261222T094620Z/raw/mqtt_qos1_none_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+1258ebfa9f0ee9caaf1309e6447b3b0f3a0007b5fea0a15f18f48ce3e25d9717,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+127ca35fbe49c006cc251e5af736eae88b2ded2cefda7acaed756f031b4b4871,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+12a08a73f932416507f293afe3225ca79105d03906af4293ed57888dc596631d,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+12a49e239495a4b08ead2e550868116f2460a89a2893197645420b573399198f,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+12d496b47b1030b3a1a1cbd69ed072f85237db1c220c6cfea5dc18685028ba41,20261222T094620Z/raw/mqtt_qos0_none_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+13e94c90ebbe7633b3e0e097ce3f0ca3e047574480b0b58d9dd2fdab67b9f44c,20261222T094620Z/raw/tcp_duplicate_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+14eafda0b76ac43d5e9b26a606f458791d9a2b4d77b19e91fe1e1db9d621fea9,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+153417db990ccbdc9025e227692c091c73e676a87c9b6632bce016e8ead75bcb,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+1552f830a63397b4c8975ff43d99b9d262baadb9804d00503378187b45b65837,20261222T094620Z/raw/udp_none_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+16d3f7698b5c540d61aebe04dd44247393f37afdcaef00c7bfd4e1957bbb0460,20261222T094620Z/raw/tcp_none_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+16f48d536cf8320ddc8ec5997ef14a2e326e4be9a92e0495413300abc8202347,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+1799347e2a332273a9ca0110e0465984fbb406b037d45c0925075e097cedf188,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+17f7484fe6a51bf0c7542d56468ccb000f016fcf5e50cf5d425da43ad5bd0bc1,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p64_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+182823754c32f8b3d386a9b1481863c375c7db5d1849cd56eae886e9d11afa6e,20261222T094620Z/raw/udp_duplicate_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+183b9ba6c64504945676c940da32ec91f400ecbbc87d41eb21f225055b318147,20261222T094620Z/raw/udp_duplicate_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+1920ff870a39dde02ba66a2695cc2d88a140cc54222a2de7646966324ee43075,20261222T094620Z/raw/udp_duplicate_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+1946dc8b8bf95afeab71b0f85e409d25c0df9f97cbd1da9db892ba7e600da014,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+1a7c5b209dc1335ee95c606bc7e0dbe280d69e3418a1ac5af63226f06b06b3da,20261222T094620Z/raw/mqtt_qos0_none_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+1bdb793b641d5e2685541e6370d9f473d57dd79959e676cdd19e4f7926b40d5b,20261222T094620Z/raw/mqtt_qos0_omit_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+1d1f77befff8a5c2be0902cb8ccc7d25a5fc231dba45f1bdb603cb191f82ebd8,20261222T094620Z/raw/tcp_omit_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+1e37fbdb3dd38b32cdbe4bd1c9f0ba0a68a22924a1c301e0d178299d23ef9307,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r50_rep1.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+1e6bf0c6ac4cb68ec29c786d573ea2958a4cb522217ac450410fcbe2756f77a1,20261222T094620Z/raw/modbus_tcp_none_p64_r50_rep1.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+1e92282374173b4f2e31c56d69b2bcace6da5fa823636f007647c50da528ea3d,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+1f4dd43bc8c0d7c25b7d631d218e35e4803f362befe413d04283325452f22e5c,20261222T094620Z/raw/mqtt_qos0_omit_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+1f649c4a79c343c4cedfa70412bd857ee9d70a91893dd987c28b3de05f8686b9,20261222T094620Z/raw/mqtt_qos1_omit_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+202f8208ec386be117463b3d077c8d4ea5f525a64d7b50c6a42fde0420c81b25,20261222T094620Z/raw/udp_duplicate_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+206ee2fb9b7ee70d58705ca37b2f379f37fc1ea287397d838b936b3e53c538e6,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+2200bcc9f10a069a615ace0dbaabe2010e0fad362dc291f8e3270460f8ff8e36,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+221067ec98d978a84393e115647067aa868a00602b5ad7ba746a0d97244a1602,20261222T094620Z/raw/mqtt_qos0_omit_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+222db7d5b91f6d8d912ed74d717ce3e2562cc274ecc1a90de428fb73e74bbca7,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+2244e58e6f86cfc89fff3f7db237374e47c67b03be20edfc2fe177fe830b5828,20261222T094620Z/raw/tcp_corrupt_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+241a77b5ec5d7473999b83915a1f9785355a3b9a54f160f19c030db7f2aff589,20261222T094620Z/raw/mqtt_qos0_omit_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+256f7bfce9b5210c91a0e5e0c013f43eff0f7766a98fcd085015e1dd74dad793,20261222T094620Z/raw/udp_omit_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+25dfe07f4216cf7afd1c2a67879045ff9c6a5cdf6f265818c7114c3f7ade61b2,20261222T094620Z/raw/mqtt_qos1_none_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+26346c112270f3e441330fc8329b4aed7f8fa677cdc0fc3f2b8fa295953a78f8,20261222T094620Z/raw/mqtt_qos0_omit_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+269dae8568aee10058bb3fec650ae78a88143c2a015a44e7d1ab47c7457585aa,20261222T094620Z/raw/udp_duplicate_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+26a7e38df1c5bba0ade7aaee0bb6d6de0ed7b0ae15fbe2f4fd1261c8baef96b1,20261222T094620Z/raw/udp_omit_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+26cac4beb7130046584e118aa7baa44a2ec03f14a5b42d13807ab13a482c4bc3,20261222T094620Z/raw/tcp_corrupt_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+27170da08d09cb3a9bb662aa6989d85805b52dddc451036f97429a278049ff99,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 1, ""ok"": 499}",True,canonical
+271ab2998e79f13e98744c8a4f8cb3f502cd578f3f90ad1a3c25777ca04813e1,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+27256aa7d7a2679de7f0035be0927cf015a710702739714d3a9203b19e0ecefd,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+27bb47169e866149c79986ec9cbd139483d1625d943d7ccf14e7152343a2e2ba,20261222T094620Z/raw/modbus_tcp_none_p16_r50_rep1.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+28eced7aa3a52d4aeee82d6ac32c9feb457aad7919f375bb0d15b175cfebf080,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+28fe88140bf5d2fbe4867060fb99ffe8b3671e996e555c359df538c66a9b80fe,20261222T094620Z/raw/tcp_none_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+298a3755c51bed49d8867dbdfdd011b9d042c7bde932f99ae5e8dbebc7172054,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+2b08e8c56f4ea20c49fbb5af6c2e66870dfd496a9a768a47a1b74628a7a0b1b0,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+2bd8d0e4364b8fffb8ba7ce25372fffbe3ad0be5c4cdfb31243ff9ac9c4477bc,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r50_rep3.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+2d0123888fccb36eb2e4292fc33c7e56dd9d17d6d22f30a1c3156ff29fb1b6a4,20261222T094620Z/raw/mqtt_qos1_omit_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+2e85dcab297e0f7d2d47299bad90bd7ff80e8590590c02e9074f900c30e86405,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+2ea7cff32e4078cf614b99348a7dfe94092432c25b3202095a30a5234750f02e,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+2ec3bcc3da600fdfa011650cb473ced9f345309c2fe191241a4e8f7aeb4715f9,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+2f5ed1ea41f42fcb4278feb2002d3dda4fc32b7d8b17fabc1d2b4cb2983737b8,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+2f61e8d3059801932d13d24d992f18b24c774edc61490640d8c7fb32e2d7e666,20261222T094620Z/raw/tcp_omit_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+2fb719713caada7ee731d9c8a84987daafdfdb7dd47511ac614daca019bad2bf,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+2fc76aae39612f7d018925a1b1036acac45511ef1acf31802a01f5bab3c114fa,20261222T094620Z/raw/udp_corrupt_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+30601f3740d316e7e119f944a88a83a2114e460c159c49ff3e20a5f380084eaa,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+3144c9af4738133491463e8fbe929e81c115c6934b1482c22417606ee1ffccd8,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+32196f465a5a04c403994ae82c20192288c19637cff05608df71c3f2d1925065,20261222T094620Z/raw/udp_omit_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+32e1810201151e38a89e8df1fc24c63acda69b238493db0ccdc9eff13fbfc2e0,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 3, ""ok"": 497}",False,supplemental
+33609b1c50e6909df0150f5c4a134c3a19a42fddf2db869fdc0eaeb1c3946ad1,20261222T094620Z/raw/usb_serial_none_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+34a74a1a34bb4ad325bebeffe451e796767d38c1a24f82f597d19349d4b6a8c4,20261222T094620Z/raw/mqtt_qos0_none_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+34b99a2f1b06171d9f6c8caaaeb6a266ba256393ebb95762ebba7c8b95d51b7b,20261222T094620Z/raw/mqtt_qos1_none_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+34c4105394de84b4443e6f427f1c30156b486770f513129aefb60748304a9b30,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+353bc1162b2c7a0e17464c368a183979f93528ee8d117ed4046e9bc564e4ccc0,20261222T094620Z/raw/tcp_omit_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+35b0bdb7d1c89dfc5819713c13c2f8dae790fcdc92cc7d4db9da2bc23a3fa137,20261222T094620Z/raw/udp_corrupt_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+35ba0d690989c62dd29a048dcd15eabd04caa0b5821e8f144ae1644b305750c4,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+35d2c6c364f8445c5ce01c4719c0934acd5a2e54b3c7f0358a847a0ef400c7bd,20261222T094620Z/raw/tcp_none_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+360e4a31fd57fb43c622677a64ae6adba5713b0303c121f65d0f51da708049c9,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+37a5f09cd124446ec135114406adc43a80c8351e781e40c251fd63548c678847,20261222T094620Z/raw/udp_corrupt_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+37c6ddb6af26644126aa314514e13c7a0c6924f95a9e9e95a1959987b38c51e1,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+37dd3c1af7a93d15963d14584d036391278ca7a25d010e614c0fbf890812b3ca,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+383307d1c873341617efad622965edc242b5c2b819d8e9c44e132e2373e9d089,20261222T094620Z/raw/mqtt_qos1_none_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+3889f6387b6880add910a7bf8e5a6890be7b0d13a8847faa4f92c0a96906610f,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+38e915668195666b7ad32de2de68707bc2cea0da392cecade90d979e715b43ac,20261222T094620Z/raw/udp_omit_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+39225d7a5cbb98dc58d202e680f13c0db39de969529ec02c645d76a5922e627c,20261222T094620Z/raw/mqtt_qos0_none_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+3947d4ea8a04ec2cf7a92cfc341dfc6a233fefe4254aa321e134840d3dddd495,20261222T094620Z/raw/tcp_corrupt_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+399a618e7198f1d9f4288dd6cd8a0f7694ec26f2710879d7776c5fde9a40aa8d,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+3a5b93d319afb52cede6c0941acc398d151081744f24f36de007ba6b085b9e93,20261222T094620Z/raw/modbus_tcp_none_p64_r50_rep3.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+3aaa5336ab552ae6b8d68220915dddb7da6bcd89defcaa91bd5fcd0d1c064c09,20261222T094620Z/raw/mqtt_qos0_omit_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+3abd0c7c5da373b72ef8a534901ceae13d4490a3d85c038b017dcc6d540f78d6,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+3ba04c35f50f3a027520b1991afdc164662d72fb21ff6ea01c1adf169aff1bc1,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+3bcbb148e157a35506ee6c37296f9ba44977f086c43287d63dc554dd5797a67d,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+3c6ae4cf6244e62fb3b634815b083aa7e5cc0c28f29eb0a9040a9160bb4000e1,20261222T094620Z/raw/udp_none_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+3c705367e191dee7eedca64282257334173e1a06a6581d6db747fdf64691ec85,20261222T094620Z/raw/mqtt_qos0_omit_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+3e34614dbcdbb3748d2d6ce7c311ece07fc25743e31cb7f79637109b2944551a,20261222T094620Z/raw/mqtt_qos1_none_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+3e7fb4d6899962f8b0047cc420043747ba54218c19e8c7d2ee97f879f881944a,20261222T094620Z/raw/mqtt_qos0_omit_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+3ee025be787299a004f35bba6f9f0c5a885136ae6239774bedacdca74b780f6e,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+41a0b2443913b24e648aac5d91c7f7b159d7de1d88ec0562742e8c9dd441d425,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+424ff29ac613de0e6c5b927562b8f0c975f7b43b28b64272cfe1f1f04069126c,20261222T094620Z/raw/udp_duplicate_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4344c4464ea2df77e1a7ca6b5d06cd8c9eaf1a198f8746587f338571928e3808,20261222T094620Z/raw/udp_none_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+453de2d4a1d169ca6abfe336b2e56d73ddcc3f8b50cfec4adc2a90791e8bfa94,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+45cce2d8b5f399840343020147c2b21f63f993d5d1ca5789c5c737c233eb7f23,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+45fcd92f32c6dcbcc2ee8fa0172164c901323f5d818ef5d01e27e09bfed3158a,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+465c3a88709d47a5e5e08175e93588e7b59a8a87664c3f5f91b9f344815fb8e8,20261222T094620Z/raw/mqtt_qos1_omit_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+467d455d34ca6faff4f6cd1798f6714021b797fffcdf0c768383ad25c32f721b,20261222T094620Z/raw/mqtt_qos0_omit_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+46ae709b5d393a0f97fbb4d2417568f5e378400830d137d822d7615f941828a5,20261222T094620Z/raw/udp_corrupt_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+47142398797e64b8ae98b11724937a4756776615e1b3678948ab84933d900af6,20261222T094620Z/raw/udp_none_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+47509a8b875466f66d6e5575bd5e2ecb738e9fd8777854fcb6ed54e7d7ce09c8,20261222T094620Z/raw/tcp_omit_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+48035567d79d61f4d3f4f92a507f45a0deb484504c6dd43a2886bffc6172add1,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+48505a1888828ee527a62d4031fe417f236a75faf07e0cda1ec35e2d07d89eb2,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+48628af5a1aa1aa63d8bfcd3bae2fadd99da8e3605f2eade745ea814e1460857,20261222T094620Z/raw/udp_corrupt_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+48d1da9c5ba5a1958ab7004b73a005a286b2bfdd8568f7bf992875ad0d35bbed,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+48f66f7a8e48d8eab0ec84cedd9cd27ebb4af2ca273cd2aec1713e0c070e76c2,20261222T094620Z/raw/tcp_duplicate_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4b757c0e84c8d6dfe69b97adaeca2db2c12e8c59b70b2c544db926d777e8a782,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+4bc2aaeedd357f1730e17815ab17ca27201dfcb4aabca50a759c697147ca3b8d,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+4d0150e88b49ea2e72a2acf4af3594cffdaa601b774db89464c3a7ef0a1a7ff1,20261222T094620Z/raw/tcp_none_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4dad7baf03fcd67bc48088dfe779840db0c7dbd70862a63bf4bb972bf3748949,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r10_rep2.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+4dea948bb9187234b77f1f10d3517da345e067ff916e5849f90b84d011f85200,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+4e1c122160b986f43a391ea60e5062b900a552c63b05ed8b3c1089b5780e60fa,20261222T094620Z/raw/udp_none_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4ed3ebd99504fdd722bfea0fb12ec3b2e5d9b1ce6a48d652b63c129dfb2ffdf9,20261222T094620Z/raw/tcp_duplicate_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4ed7e46edc388f238ecff2595eaa71201416feb392282647e605a2563eed7d8c,20261222T094620Z/raw/modbus_tcp_none_p64_r50_rep2.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+4f0e550f73775372b7b95fcaf4bebaa4966493e15416959cb7e423bf36f4b2d8,20261222T094620Z/raw/udp_none_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+4f220ab5b4dfd312e6502a3ea7ebd0bdc86f1d1e969b2a7f841d7a5fefed8bfa,20261222T094620Z/raw/mqtt_qos0_none_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+503f13647f1a215c50937ce0f930f464a7417d7c0e69e42d6863870bcb1d6077,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+5096a141a73446f19e1e3287abec247c7a0c9c132838cfebbea4b27a325df5a5,20261222T094620Z/raw/tcp_duplicate_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+52cd1095d9d6e3645194d9d542a07760aadc93fb26e9871b220a7480544e8210,20261222T094620Z/raw/udp_none_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+53fa6ae29200d861f0eefd04027b103edfaccc044fe4cee189db67df66c5efdd,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+54746eff164be7df3177069edf3d9c6ab8319f0b0dc08d3c349c1b491b5f7d5b,20261222T094620Z/raw/udp_none_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+55d715f24f9fcf05fb16501809f0c684d704f5805d20470bc9b70034ecbb5792,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+5611f6d8d4d17fba80638cd3724bbcffe134abb5e4eea90cebb008e2970a14c9,20261222T094620Z/raw/tcp_none_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+565d369b7de10bd85ff64cd01d4066164ac15591b76088040335f98731c4de81,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+56ef6806c20cded477507d68acb09b485fa04569de73960fb9b91bcc771404d7,20261222T094620Z/raw/udp_corrupt_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+571a2b1cd02473c1dd95e7adf1041a4c31529aed68feeb9fa32ece9a6b8b42df,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+5841317ab39b5a446f7da43173ff616a0d584f653eaa17b2a55175ea41be2364,20261222T094620Z/raw/tcp_duplicate_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+5867567c8bc41a63026d4e1b9a52f7f131ba5e3f2617ff234454b2a2f239d492,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r50_rep1.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+5918653893ece4b31abca7838fd8ccb213b579c9c3d4ca35b9c3c3bff7687eb9,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 1, ""ok"": 499}",False,supplemental
+595874ab465c74c9e2f4a717c43625e056ae7f988fbb7a423b4087b6971c1595,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+599675622b796d675ecd591477d7dd2e575dc7e44e240ebf56e35e371c418f17,20261222T094620Z/raw/tcp_corrupt_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+59f428974b8fe338a4595bcbcab6d37d015a496ed44bada413a0835fe5661bfd,20261222T094620Z/raw/mqtt_qos1_omit_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+5b05d0ff3ed42561085699b71f5bc278944df95cdf3ea126030299914ba73cb6,20261222T094620Z/raw/tcp_omit_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+5b2aae4a8a2f80010e77a85e2f1152029e1de8c5e6cd9a9acd51ceae2d2a1b91,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+5c11eda7e04e2fa30b283eeede5743ab281d1ae875b3e7a5cb92db56607ac6b6,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+5c37f5572a8a6f3370eee0399f2133a83dad7079e12d6a32e65aa0adab514866,20261222T094620Z/raw/tcp_duplicate_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+5cacbcaabcdfcc8eb308df48c0b95fca23361fbb4b09034f1adb413ba295a6ba,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+5cd5a3ce524e0f73b7cee5aa591c50dbabd5fe2efac64a26f07fc4f9cf3f30b1,20261222T094620Z/raw/mqtt_qos1_none_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+5cee70e7bc06b291ba5101f878561d148bd68291ec5106856f64ef30f31e343f,20261222T094620Z/raw/mqtt_qos1_omit_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+5d3e45b46286479961e6f80bd772ecf0e7922b65a16756c32f45663f5b08b224,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+5d8717c5d7f30bac1c1b1acebad10452e7382643e9d5dae3a3f9cb86ae57d772,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+5dd066a43547e79740f8be7c573796ef391bd908c2bfa31933df6e78d43d03c1,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+5de729766ca134f72ea265884857e898cdfc5fefad5e99e8c07375c2e72fe87e,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+5df6d5d455443353285abcbaef1b308dccc9e59de07efe6915fd5e5a6a46f3c2,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+5eb11650061688733100df7293d5af65d425007fb0d2c4cd224391534cb45ecd,20261222T094620Z/raw/tcp_corrupt_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+5f92eabb5569bccaf5ac226756d47b64d8db462e1e15b5b3232857d85a4d67e5,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+5fb68d14cf8e1198be41c9337d2eac47b36c3641ae818ea51936c686d04e1574,20261222T094620Z/raw/mqtt_qos1_omit_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+5fc8f249e4db3eb6712f1653937d6d60fa01a23d09cc72b0fb580f1836c24d72,20261222T094620Z/raw/tcp_duplicate_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+60eaf30aaf145256112b9838c4d6c28e3092bf8f9ef662cae26073dc2abb8429,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+6152e7fb4909eb87ccf6699ab0323aef451be0975ce2aa80026cd7f73749a422,20261222T094620Z/raw/udp_none_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+638aa14577059ddc378edd5114afcabf1593d6096cced67fafee78b2b701688d,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+63a1d86eb4dfd2b19b311da4dc0b26b4913b26543803ce6d879a95c6c967df31,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+63b33aae69cd775ce4f55f86b89f67a746e33a923299db266091d4f7abe73cfd,20261222T094620Z/raw/udp_omit_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+63cf52002419cdd1c82aaf2098a74dbc0d5c6e9d895b405cbd86de56480c4390,20261222T094620Z/raw/udp_corrupt_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+63f21c6e99414f7413a3e6b056404ff664d4b78ee673b9304beeffe788f16130,20261222T094620Z/raw/mqtt_qos0_none_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+64410c945adb1f13f5492200fba51dcfd481add69126fd3c796a2d9bd9956e19,20261222T094620Z/raw/modbus_tcp_none_p64_r10_rep2.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+64d25f055303aadaaaf9372e0a13bba41a4a745f600432972aa08dc0ecc1fcf5,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+653820cb8900b1844e08563aefedc5f55d9d0daf605695f58cda81938b51bb4c,20261222T094620Z/raw/mqtt_qos1_none_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+65af208b3853410866b6f44249b13d9538e87f70566ce1bdeadd38546d9f0e73,20261222T094620Z/raw/tcp_none_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+6670b90bbf22127bc166877224eb00706a5d19717dff1cb8fe7b09e700dfae74,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+66d5ca11d0515eb9eb11925a2b0c41915f8f3e045c115392e01e10b3c2d8684c,20261222T094620Z/raw/tcp_omit_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+67f0816d1ade972954c121c5ad8768402517c89efe5b8b933e50d25598fcd58a,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r10_rep2.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""missing"": 1, ""ok"": 474}",True,supplemental
+687c9a9ae4383ab0658a42d92c24792c90baae240b7d72b1af7f775f992440dc,20261222T094620Z/raw/tcp_corrupt_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+68c7a363042ea217c709b7302cbf16f02084d47303b97f7a6563f79798fa10bb,20261222T094620Z/raw/mqtt_qos0_omit_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+698921b07b96d33e2eda240452190710441a6548bf7a88466aa6b0352783a8a9,20261222T094620Z/raw/tcp_corrupt_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+69912b144351fc3ffec0246948ae28aa33825bb6455c36018efd6be2e21134cf,20261222T094620Z/raw/mqtt_qos1_omit_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+69cb7eb88dc42fbec4804e4e41f730c498b028df5935c93a27d997e2602e8362,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+69e0c4b23e63a05936471e2f3a8e08168c1cdb21c12696d020a45a7c9a8c6c6c,20261223T021500Z_modbus_complete/raw/modbus_tcp_disconnect_p16_r0_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+6b0bbad4a75b7e71000f4fe7d013cbd3f522a0652d9bd619b1fcd8ff086201d3,20261222T094620Z/raw/mqtt_qos0_omit_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+6b3b1f27cc907e4e995dd25939a3a25dfde4f9eb9b36473431aece661fcc1164,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+6b724c9fd27048406a275bf94ac9af5335b1af4bbe3bb124b209787a00086391,20261222T094620Z/raw/tcp_duplicate_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+6df2b34b256b9b120a720858a00be3ddd41e73ae746f15b447499f1c59996289,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+6df63dfaa7159b116addc6d9f759e018c551d2135ce0abfa97797a3f68cfa61e,20261222T094620Z/raw/mqtt_qos0_omit_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+6ec0f3a8228929f2cefe357d1558d8156de852e98d7d3ee22eccf28ce17da40a,20261222T094620Z/raw/tcp_corrupt_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+6ef51cda69f97905c8e13b64df8a6e79d432352f59ae2462c9c9720823464c6d,20261222T094620Z/raw/mqtt_qos0_none_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+6f3ad72afa821080b3e7e1a3b865b80cc51b6ee32815ca1b246c636bec2b4877,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+6f637ac9377a2f43074fe69200b9909d418ba38381e434b9384d5a14553ebbc8,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r10_rep3.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+6fde8354232efa08ceaf029b39f8673b28562cb39bfdfadc49757a945749a4e8,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+712606baa8d0fd4da45071f231b98967e4ecd23dc07edfe28d13336a900adb81,20261223T021100Z_completion/raw/modbus_tcp_omit_p64_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+7137794705915ec06f70b40780673be835a79a0ea9db5103a0d61a8cbf5f8830,20261222T094620Z/raw/mqtt_qos1_omit_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+72a236f0e450f32b6134dbee1ee236a2de3aca0f06901009062dbc1cc379f3e0,20261222T094620Z/raw/udp_omit_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+731a514fd706891551595c1713731375c17cd9cc34b1b8492b834918e107c6da,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+73974d327e668a66c1499c876ccaa27c0f1d37f8ea37d454eb5c4d2fcfdad233,20261222T094620Z/raw/udp_none_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+74ad136d258b336de9b3b0601140f498ffdc09e9a59c6dfcec6f42734f068132,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+74cd710a29e37072a3d0e311b9b6721b19b19194ef10e9a08d31408fd8ea0ce6,20261222T094620Z/raw/udp_duplicate_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+752cd984db6461fe47f1504d367c6861f433cdaf6594375414afcf7f5b637c43,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+75536a7d0f1be63b191115a8bf52d528b6b0229534c806c5bce51d8c56a68483,20261222T094620Z/raw/tcp_duplicate_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+765f4a2dea0b35c21224a7656f09638b4b7ff1a24e5694ab6e2c3903ea6c4d46,20261222T094620Z/raw/mqtt_qos1_none_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+772193a8baabdcba46f6903cc5620836fb210fe4754253f49a47f11c36a166b2,20261222T094620Z/raw/udp_omit_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+77b9aa7e822c98ef492686944a6a9d4f7a87e69f82d4c0a01b7bdf8302f0ece4,20261222T094620Z/raw/udp_omit_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+7885d2c03c7f09e2bf6dc34b5615f32db3211202fc9f2a914698a31dd916b22b,20261222T094620Z/raw/udp_corrupt_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+788a7a0eb65e042460f94d0efb414aa4046dbd0ec9d7ddfd8e6289ca3149163a,20261222T094620Z/raw/tcp_omit_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+78dc133f0bb401fb4c8553b99fe53008a28e226ae3c2be8ad6ed75672a1ea850,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+797b4cf17fbe77b5f8c07c77197adcc6db8ec769fcc1631deb15c0d28abcf2a0,20261222T094620Z/raw/tcp_omit_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+7a86aa3b864a304c30bcca8fca3d5a2a1580dca4bcc2e07732dc72b0490a4bbe,20261222T094620Z/raw/tcp_duplicate_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+7a955a262a9ba92a02bf20c95b7eedb2437b6e02850ccb78539aa2a0eb745b31,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r10_rep1.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""missing"": 1, ""ok"": 474}",True,supplemental
+7a9e10f05cd0851af1b5e023aa6dfe5f462d36226d834cbd5cd2eba1484c4df4,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+7aa72ecd445c078a30d008f2e4099c9fc7ad069e97ea9235d0d201a40716ae98,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+7ab8b02adc8735b287a18170824058ad775b3736683ec0c1e022b8e73a923ee5,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+7bd449e108add2f9c823812ee84f892fa26df63529632ffa0980abbc3e79bbb1,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+7d12a89b88686fb18735c187ecd08e6f28977e389dff1f4742113812ce16b518,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+7f8ac31cb1696b24697ff7dfd2ad96ca1ca8cd46efb6e83181f25f126ed60be7,20261222T094620Z/raw/mqtt_qos1_omit_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+80076fbef32e94e310769eeb8cf5cf31cf5242d2a8692f69a7d5cc2a046fb8dc,20261222T094620Z/raw/mqtt_qos1_none_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+802c2ce94982c9e5f9fba76100a11001a90e4af6df16452367da80bb21161e71,20261223T021100Z_completion/raw/modbus_tcp_none_p128_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 1, ""ok"": 499}",False,supplemental
+811e373a9c723331308a93b6cef5277c66f606cb62e52b25e7e2ac9f13769653,20261223T021100Z_disconnect/raw/modbus_tcp_disconnect_p16_r0_rep1.csv,20261223T021100Z_disconnect,1,0,500,"{""ok"": 500}",True,supplemental
+81bd785b9dd489e183ed835c2941fb26f5469b7aa56ce5eaeb4e361d7891f57e,20261222T094620Z/raw/udp_none_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+81bdbdfe3856aa6bdd0cd98dfb65b02bb32f18ebd7c0938acc3ea3059ae62cb3,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r50_rep3.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+822d0875484bb781866922f4a9e244ae68812af68eec8080e8b741328457d03c,20261222T094620Z/raw/mqtt_qos1_omit_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+8275225af607c2dcb8141e43552e37e5a20f12826e9453bf1e01871e3f79a93f,20261222T094620Z/raw/modbus_tcp_none_p64_r10_rep1.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+82cbaa9ad00bc2dc443c1efdf30d7d9b9edc1cefc02ecff70d83d045edc3b313,20261222T094620Z/raw/mqtt_qos0_none_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+835cefbc038eb58451c608419d4b4d54822d7b5580f3303b6d721f021d83b274,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+83fd4c6870b43d87edea069dddd51bd8790bd26eda2bf643b1a9d7fc1776c435,20261222T094620Z/raw/udp_duplicate_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+84cd47eb8f011dc0a9d1ea1de9f5e1ab3a318acc75b453d896123b84b9de5199,20261222T094620Z/raw/usb_serial_none_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+8575fe12e9a5dac0a62a314df5855576d7934c5c1bf0908573ef5507c5efe4e9,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+8609fa19b011d7eb3c0684b07212aa12030611efa63ff36d817de10f6c9fa72a,20261222T094620Z/raw/modbus_tcp_none_p16_r50_rep2.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+879a4b101f759d72c2e08190fd55d636ebe220804aa79e9ec66672afe11e5b45,20261222T094620Z/raw/tcp_corrupt_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+8826d4a5ed9d8cbd23f0ebe415384850f1b4c570f704d955be77e9f9fa47c3b3,20261222T094620Z/raw/tcp_corrupt_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+8893ab8ee916ca45a576f153e49d5e7ce9adbe33807f69fbabd0cea085bfb338,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+89a50a99860508e142f1e71874f171eb43f18e59b4e761deefcd5c1660540878,20261222T094620Z/raw/modbus_tcp_none_p16_r10_rep1.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+89c220c443325ea20851cdf9dae402c6ecadea39469ccc8ffc88a91e7abe0f24,20261223T021100Z_remaining/raw/modbus_tcp_none_p64_r50_rep2.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+8a12be9555639040be1e316c38e95469bb4e83425e5606c4067d04b6909dd896,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+8af880b5dbdee8afad065e9f48bc9a1a8f46b2c67d53d6ef80d2a8292ebc1379,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+8b04637ea085e483efc62fa33f11fec7a4699138f5744a8f9acf5a01aaf3e7f8,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+8c341c77a8f985a996b9509d33f42fb001ca5c6955f754f3f84ec8601559e881,20261222T094620Z/raw/mqtt_qos0_omit_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+8d2db86a83825372bd0a01ef4c7201ec138a61739bbbf87be56c98a6c46e4261,20261222T094620Z/raw/mqtt_qos1_omit_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+8d7da9a9fc483feb255a280b3a724d5bf669e47115404b959ba85522f8a10789,20261222T094620Z/raw/udp_corrupt_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+8d87b5d03a5f7c63d34bd3bd5bf3c572a072e9120a3d550c7d2320e3f3a51fac,20261222T094620Z/raw/modbus_tcp_none_p16_r10_rep3.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+8f6715c2f98bb8f2b5ddce38038ed56f648077c63f6d264c46348cfb4db6f539,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+8f98fa01f3fbe900e064aa3f75d37ee1ae978356c1f671a55a3d31b2bf4d7a5d,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r50_rep2.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+8ff6cafa89b8c69f1297fc615566c2d2cbabdd0d85a12037343a18f954a87a5e,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+9023f1fedd24cd76aa3167aabe1c694a9a23ad80f28c1e1afb153be40ce2a925,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+905714a4e18f7d7c6c495f9e822fd008790482c2acb3e383a3603b8357dfda43,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+90b66c5b11b98fe16266b6860f87bf21b70ea459d39156c30e9dfd6e515af530,20261222T094620Z/raw/mqtt_qos0_none_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+912d636305eccdb036910533be7c684466e89d8cc1759c0cb155fb1b9281aed4,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+91b04d62f2a150c942bf058b1630570cc9d0f50c3faf7c08e619c1a34e35c5a9,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r10_rep3.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+927eb9cb04239c02b30a1feb828b1e7875752167f880dea529f1342f4d6c3109,20261222T094620Z/raw/tcp_none_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+92ad96d618ec7384ef063462d1c416a4c6a68bd72579df76bfaad5f38a2e42d0,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+92ff4edbe9e73c023e6f984f7341e7dafce91ebe2a3a347f530f8e92837482e9,20261222T094620Z/raw/udp_duplicate_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+93852b7a00cb69d614835280ab3d088344b50ee6aa7eabb260be95a6c3722d3c,20261222T094620Z/raw/udp_duplicate_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+9478252cbdf48c3a01ae3c9ebc38e5a3b80a2a467f3b1af6089a6aa76689704c,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+94987739929d0c602d0805e2c442674580d0fb036a11b2ac9d9da79e587055cf,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+952931cf85a006944f3f7bcac0879c4ce018d78893ef3393a4c297ea0d117cf9,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+9646d552262d58e312a4cf2e814ac17a3dda9a3a1529cbaab134db7bab10c9da,20261222T094620Z/raw/tcp_corrupt_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+9703a1259fd8c6a4c8f69fa578da8ee9c12dfdf1004be307b900d86724c71292,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+991d0201dc9d49bf1ff8867a8bafad76c018164f9d801f0f875691e692213b1b,20261222T094620Z/raw/tcp_none_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+99e8fc55abd3559ca2a19d23e44d7ac7c4f449df70bddbb220172bdb6a77c78f,20261222T094620Z/raw/tcp_none_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+9ae1057c9948caadfb572da85d1a673988a94f419534630a4f62656b5fff1dd0,20261222T094620Z/raw/tcp_none_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+9b601b2b534f656ffd21d0ecd4362068c1784b10640d5175be14f41929a71f72,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+9cddbe80b2f5f32f7275699e9f8e05d00bd50f810525467587f9660689ff0ceb,20261222T094620Z/raw/mqtt_qos1_none_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+9d6087c981e3056f3540a6724b1457a6a0e6b005c800543b51ae4e7ef06320dc,20261222T094620Z/raw/udp_omit_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+9d6b579d9bbd03d0162dd445c76a2b6490cbb954907c860dea8167caccc90074,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+9dd888179905b7f1c9c4b0ebbfb23730484413b287e03b45a2a5f8881e081206,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+9df9a9c3942f2511cc2e3271837fec23f9f9e503a4446ee6cefed3965628b5cf,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+9f61944552b706c6e3f2f38d495837e3db7ed98096c2c70fc77e8561cb9012a3,20261222T094620Z/raw/udp_omit_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+9fbcee2dc9a5d617a20c5937f5ed4c87ebf24c827b8fca87527aabb41ddf7e64,20261223T021100Z_remaining/raw/modbus_tcp_none_p128_r10_rep2.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+a0ff6a731498a0fd17412ae4457a9c20e89b08ae5f3b4ba334a32369674c94c4,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+a160983abaae68cc969bc3fb252df66d07104b0d271dd397e981cb529324b3fa,20261222T094620Z/raw/tcp_corrupt_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+a1f14f4f99dd6b104934a70e2402fb5bd90703adee492648f184f49ed0c85098,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 25, ""ok"": 475}",False,supplemental
+a20cd14ee27a7d4cd63406533cbf81e8b4738c161710305a037a44858b022f45,20261222T094620Z/raw/usb_serial_none_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+a25fe0fdca1161ed3173d6b533b6fab7f1b72ebc27f0eea7f1c8c8d0d5398ba1,20261222T094620Z/raw/mqtt_qos1_omit_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+a380e0b163474714dde74459b575f57848f7046cdffb26ec584ed88b3fa87ba0,20261222T094620Z/raw/tcp_corrupt_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+a4844886048fdec32973b33e2958072c4de66277fd28d3f540ea1ff91ae5fc0e,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+a505c500f7dbc560d3f0b58f196237b4a30d3dc924039247f09a2ba306e8a699,20261222T094620Z/raw/tcp_duplicate_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+a5e950c975f69e04dd974132e6a4da454508d6af4f021cea20ea5605da9cce04,20261222T094620Z/raw/mqtt_qos0_omit_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+a62622a4b795a59b87032bd5c0006247ea200ee92f2c91549a71f4e09a717266,20261222T094620Z/raw/udp_none_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+a71c29b38c589d45b0b91f872168389264e10ce2eed3c67ed4ca83d2b2fe60a3,20261222T094620Z/raw/tcp_omit_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+a7cdcd907d4011cfafafb45ed3a65bd47e113529196cbeac908ed4df71eccaea,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+a977261e3bac31236e0e3dbc83621f3d2531fa25afc9f0b3c22611de5715e6f4,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+aa5f5719fe68c6281b1e19036cc989aeb1f7958814971c350f4d473ebdaae75f,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+aa9344d72d358a1be53aabc171764b6e6fd203e430c21fac14afc9b402815b50,20261222T094620Z/raw/udp_omit_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+aaf9e76fef79bdac6b1d68f18770a796e9168996325e0471b29844479d53ec88,20261222T094620Z/raw/mqtt_qos0_none_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ab4a31c83a8f90d48c8739dcb997f986cba511706994e20f1bf2df87dc058ef7,20261222T094620Z/raw/modbus_tcp_none_p16_r50_rep3.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+ab5b19ed3ca98d0c5b779a5bbcae4878d2fb9c9e84cd2a88c67d0f17dbac0791,20261222T094620Z/raw/tcp_none_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ac2d4f113d79cc197982beae77d9251680a2962e5127fcc36ececf5107fd1729,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ac51547d76584c82a94ce7fe205f018765617aa0902cf166c528e752b606f2d3,20261222T094620Z/raw/udp_none_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ad01285cbef43b5a6bab51c55224fe957b80757446d47ebe58bb0a7831bab54d,20261222T094620Z/raw/mqtt_qos1_omit_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+ad3728e539d04ca5d135c4397136094ca5b7ad1ee93d8b096efc699d7d4896ed,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+af036c821af5d906e441250f97a1678bfbfac9b8a4c843da10c2659094963ff3,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 1, ""ok"": 499}",False,supplemental
+af083fa1fb7e4e3952f2083660f02a21888bfa402125b841644efb0f9f5d8e09,20261222T094620Z/raw/tcp_none_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+af4d41983130df8880e6dfcdb258bbabc3a38c2ebd6d8e278e1348e3e0f5d0c8,20261222T094620Z/raw/tcp_omit_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+afb6a69c7f74b8b0dc11b2417a5998098afe9faa4da245c270cdf60e1040b539,20261222T094620Z/raw/udp_omit_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+aff2320518ebffd25ac9d1af3a9cc246f700aa75042d92291140eaf22f6c8cd8,20261222T094620Z/raw/mqtt_qos0_corrupt_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b06c039689e47a9f074d7f95e881d2e646d0683000de8157d2552e4d5eb93f50,20261222T094620Z/raw/udp_corrupt_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b1308e85edf7c93bcb9be876ff83ad9bdfb98f2f9cf83a59a6ee06ebe7db68aa,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+b17fc75efd6298a436264d66fed3ba5bd6af5cb20bc8943a94232ae1380fa402,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+b1bec09d0594cc92f2f1d629a83feede9c7025801c051ec8a52153f73cb0eed4,20261222T094620Z/raw/tcp_omit_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+b2b66b508d6af1f9dcf65a5fc222ad9c478de494d47b916d5e478fbf7268daca,20261222T094620Z/raw/mqtt_qos1_none_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+b33785aeeccc25d51679b6fd8349e2ec7adb6718903cfe0453eccf6dab5f7814,20261222T094620Z/raw/udp_duplicate_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+b3742e5b6de5dfdba6e654c48e02dc3d07d9651b0428676d96aecf899acaaf2d,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+b3c465d1fe62454db50642515cb499814dbac414aaa61ee14d6a9090d996f271,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+b3e4a0bb8a34c9eb21265d03ac8f7c4554a1cf3d52881b7e2eaf4a5b9e62a563,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+b56a36046fd81bf69481a1eda1878bf9683240b07349e4757bc161237b748cef,20261222T094620Z/raw/udp_corrupt_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b66b190a1f8e7ff8ee2b411c9ff9f071caa5ba92d259f662e059e67f895b0e66,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b675eb0809478dfd98f892c120844a9a5b9e70927d870f38c6648ff77166e7af,20261222T094620Z/raw/udp_omit_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+b696f69c64a8305cc6f9bc18534974fa9f70e59dd28607ebb4c4234c381ba7d7,20261223T021100Z_disconnect/raw/tcp_disconnect_p16_r0_rep1.csv,20261223T021100Z_disconnect,2,1,500,"{""ok"": 500}",True,canonical
+b770c25cbe89b0e1dd81bd2463ca8a7f1bd773f719dcbf62a74da23fc67cfa42,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+b7c5be8b2b1896690b871fe00bcea8296ef89609caaf4380483b88bba3bfabf4,20261222T094620Z/raw/mqtt_qos0_none_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+b810c91d544f5b3e4613c0e4b225e169ef23760f666047f8124d142de611efe6,20261222T094620Z/raw/tcp_none_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+b82e30a1195c8db80c8a0853850851c2affdfdfb771f26669a4bda5faa29f979,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b88e4ecaa0ffcbbc76776a90db6b9a229083197d7e1a610e0a0374f2885c72e6,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+b8b373b77d847e7b163092937dced4f95282b1e6ac05ff98064f2fbf2d52c11f,20261222T094620Z/raw/udp_omit_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+b9327158597cea26597a8325ec759062c20aafa62eff057e7e08f159dfce25d3,20261222T094620Z/raw/tcp_omit_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+b95a879b558cd890c0d198157fa39dd58baaf0799d5fca2f9e82ee954af1b99e,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+b995c5210a4ff7eff5abb38cc67382bca40abbceadc02cb4dc2fc12db5ea3259,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+baf5e870f06230e5bb159c0641feba967fdd9088327036291a79684af7e63c66,20261223T021100Z_completion/raw/modbus_tcp_none_p16_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+bafd6c2894c65c75a9227a7ab2dd1e34ad41698b708e8e3db6d494a0a6c3a59f,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+bb91892e75c2fa157e0f2b9d9781732c5647268d0a53eb9c4c3b6d05f7af4e7c,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p64_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+bc605e0a88f7c7472f3ba1ae79a5d7dc3b831646527609eddad40fef20331ccf,20261222T094620Z/raw/udp_duplicate_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+bc785ca15e8c7c398ab8c496a634ac09fd6d0a4d825120c3caf4a427cdb1d47d,20261222T094620Z/raw/tcp_duplicate_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+bdafcb2b91c79d0bea8e189e4d75173a6dc9536abb42da2dad64ae673ded9ea0,20261222T094620Z/raw/mqtt_qos0_none_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+be5f6fe49a33be4003bfc06e8d9d4cd192b9847263663e2d5c6f224b018d6ed8,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r10_rep3.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+bf10d848f3ea6c1e1236212d9ce9380e323dc4ee9cb759e8ef4a16554270b212,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r10_rep1.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+bf40d8d59b0d8628434cb307bd1057500179de8899d5d85a3e29bc7086d0cbe8,20261222T094620Z/raw/udp_none_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+bf58fe6eb1d4890c91b115e7037a3fee84fd3b8f0605846257850e968680fafa,20261222T094620Z/raw/mqtt_qos0_none_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+bf734c52d537d5f27ab16c00deef164a73fba1cba64070f1fc95de37e5aaaa4d,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p128_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+bf986b739ce887ce7420b110112e8c891e1cc55e77c93b2cd6c3f2101911e1ef,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+bff57a1b9039ede12d4e5e7f2848a0beaf6669eeb36ab3aff1f68db87f5954ae,20261222T094620Z/raw/udp_corrupt_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+c0073da0b7b61e40ae0217969b2d0a67d0195ecde7ef2fa8530c052225facd1e,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+c04ce100a56bd282a572dce7bb38550257e71c502f53264122ad7bbe2280c522,20261222T094620Z/raw/usb_serial_none_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c09e0893002cc2f487498ab4d760304ed6f4e21bb7751773db95a79ca325792f,20261222T094620Z/raw/usb_serial_none_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c0b2ba36a16d1a4278b34db8e0fb073873fa6e4be1c4c83bb26d407944ec1036,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c0cd1fe126ce53d739b795bde680443e5c319d13014d051ce2c084176169ddd2,20261223T021100Z_completion/raw/modbus_tcp_omit_p16_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 27, ""ok"": 473}",False,supplemental
+c0e7c5f9b3082846bc92e204b7aee6be87b9b771cc599bbd12f4b36777b1b397,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+c133bf002353f92d651b9078b1cd9dada914bfc2c77dc99c5c426f9bcc3bf190,20261222T094620Z/raw/tcp_none_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c295cb157e8e7cfad1d6af77cc3cbd573ca3c427a0b2747867a3dab514ebdc6e,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+c38f281e7b2aa81389351106a8acb062ce697e9d5633494f88c1ff32d7203335,20261222T094620Z/raw/mqtt_qos1_omit_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+c3af021f2bbee557320778cdf4a901b940add1613d2fa4f1483643eee5fa8c8e,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+c3d339a4afef5658479c14939435079b0e2abf6707f891e1143f7f681a90d448,20261222T094620Z/raw/mqtt_qos1_omit_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+c49ac637b52fbd5e0176c109488f95fe41faa991899ca76b1b7400ac9d144d12,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+c4a7981184df4807416f6515bd1a6f780f3726d73a1512c19735e35bf2568eba,20261222T094620Z/raw/usb_serial_none_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c52423b114d4b0145561ea5eabe4ab7e1fa274d1d06e8c5fdb2e835412c02462,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+c5609f353d722a3d41c43884995906ed2992eb16fd649155719584f48aa94582,20261222T094620Z/raw/mqtt_qos0_omit_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+c5970476375ea890447ebaaa31565e3e54fc631b0392ba368b921d6acc3a6e2c,20261222T094620Z/raw/tcp_duplicate_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c5ed166fad481de01844f41713276bf67dc93dc6f1dfdd60a984db5e29f9842c,20261222T094620Z/raw/mqtt_qos0_none_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 1, ""ok"": 499}",True,canonical
+c6eae03f11f0efbfb23dd2167a0c92e6d32e276b39d1b6fd9aa6feb2038e7061,20261222T094620Z/raw/udp_duplicate_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c779ff6a323594df883ea0e476ad5cae16108be4e6b36fcb07fbbf3a049f2c29,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c78eaa37c00038d9c9c7c1afa0fa8dd62a173764e7c891690f690a0a5575154b,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+c826891a88b3cc46140b0d12045a4fc969a4343ba521a7abb256aedc63e4d7c6,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p64_r10_rep1.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+c9a1e93f7a82590fba1708aacaab5a1d6a69d7f02dc59c6e42ba05b9dfce11f8,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+c9d0a3e06cb21172cd1e55e18a5c1740a7153c811585c8f2f28d79383d359ff5,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+ca3c90884516a64b283ff1557429c9718f05e08b4279c503665636ae698e6723,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+ca4eb8ab6dcfc8039338601b28c7d68514e43e34bde2bb0fc6663ed0cbb7d236,20261222T094620Z/raw/mqtt_qos1_none_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ca82aee203b545ef54496a6489838b32880b0a46ee545eb19d2dfbcf5ffc87df,20261222T094620Z/raw/udp_none_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cbebe6bf7d825303cbcdb7024287effaf5c201b27f900f0cc249a394cfaba083,20261222T094620Z/raw/mqtt_qos0_duplicate_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cc22edf9504b5b513ee79dbc531f4cfc773e6b092991e8089d40456b0d2cc10a,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cc43e9a9f27569cd7675d3f967c2d7380f01345cb833c004054d125c94923ef9,20261222T094620Z/raw/tcp_none_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cc5dfaf844f1445b912de7f8cd2d838c8124fb6d229df0b5ac4e7915cba4544a,20261222T094620Z/raw/mqtt_qos1_none_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cd3c4467532412d50aad7880b9241e06b873ca33fb708dbfb26bcb1d763a9c69,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p64_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+ce02234cdf6dbb724a910b5a8eea93783426cf88886a25be55b4ddadfca54b32,20261222T094620Z/raw/tcp_duplicate_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+cf92461572a1f99f12abcd686b423b456598137e10bf65c2e0a9398517b39378,20261222T094620Z/raw/mqtt_qos0_none_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d000ec2ce4a6051974e6bb4353442284fe0fd2c8b092554e4a1435d395b61fb2,20261222T094620Z/raw/mqtt_qos0_duplicate_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d03b91bf0f1018cc4a6c546934c98048d429a9b1922d7fdb5e2cccd6ca6b5e54,20261222T094620Z/raw/tcp_omit_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+d0960b539054c1538e3e5f16f94d22cabb85abc7d46def4440fffd3a1a3ef792,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+d1924858ae3c717e047e185ad87c14137d5c18153884b6751fb3252466553aa7,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+d1cf40cb8128bb743cd57fa90a3a6acd45f2f061434801255320e0debf980aae,20261222T094620Z/raw/usb_serial_none_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d1d37b91d615ca3368da15b07b16ec68eccfa751534901406be611a2a5179632,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+d1d9c8c7d96c613bdbc65cf77e6c9c9cbc4953bf63a79c8baa9a291d706b7106,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+d209c45b6248d3be61f8c09da623e58c2a7676afe8708ca031eb696bb39f61a4,20261222T094620Z/raw/udp_duplicate_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d224c7b52aa5ebe9b0952b0fde55de752da637eb923c4dfb12731629835acd5f,20261222T094620Z/raw/mqtt_qos1_none_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d22981deb09d478c07840145b74d9d4dd556bbe6d11ab52ffa8e3a3ed78858f7,20261222T094620Z/raw/tcp_duplicate_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d2797916050ce8a42251ee89f90d118a0402af3027fb1890513a26e8dcdaec03,20261222T094620Z/raw/usb_serial_none_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d371b90d496fe37091e0cd6d74df612bba9fc59363cc4d573766460a9900c008,20261222T094620Z/raw/mqtt_qos1_corrupt_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+d45ef1858ee71f308fc4e9da21217bc8044b5a3a6ed39d3b1f7eb0e3152c080f,20261222T094620Z/raw/mqtt_qos1_duplicate_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d64e4fec9bbd4364be1ad8db91e4177f66e891da9ff67ae148a6aadc430f6ba2,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+d725d4f88ce48939cb8ab0f91671d625b0cdd62f985e5bd09e1ca2d0c9c78f1f,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p64_r50_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+d74ec579692728e361ab7ab21454da1d7a5e8a108885887ff0aabfefb146414e,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+d8b39da8dccc25f49ee2b973971d46460fe047ba0047145d1d2dcf673eb53bab,20261222T094620Z/raw/udp_duplicate_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d8feff1bc73406a36f636172d74a629a8b09f324b7be17049392190f6b0303a8,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p16_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+d93098e83cec4220f0528828a960a0044b2532fd3a754a664e1f6589a1a82daf,20261222T094620Z/raw/tcp_omit_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+d95c7783fb36f1de9aad90a30253f980942fd3a483cbab5c32564bda9390fb9f,20261222T094620Z/raw/udp_none_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+d97b7fbf19bb8e34b471e338d6f0f6cd8915c04066a09f2da7727a187d3496c3,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p64_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+d9c843f6f7a1a053cc837189d4c582caacc8836081983407b69ac325edf5431f,20261222T094620Z/raw/modbus_tcp_none_p128_r10_rep1.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+da23ef0c1dfef5d82178d8179d0a6716cbf987756542a430a06798da0481e471,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r50_rep2.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+da9401ac25121209841c3345552a6bcfc5e93f7cdcc551c3f1cd613d3ff03ff5,20261222T094620Z/raw/udp_none_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ddf9a576abfd03ec6767af5834402be2941fbc0decfbed3e075d0e5cbf7d3c23,20261222T094620Z/raw/modbus_tcp_none_p128_r10_rep2.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+de013848e1197265342e926563bdc4211bda95277b57ea8c3efcf0afdde9c87e,20261222T094620Z/raw/tcp_omit_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+de433bccf99285c19049405d596786c8623f9a7a59d8933b094b983a892b8034,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+debb90a493b6e37b50ce0f5c5a2874673aaa057bfec0052d4eeee15121b94a40,20261222T094620Z/raw/usb_serial_none_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+df4d1b9a0e9fcc4a10376c6c7a2af4c3ebe83ed46250189761e70d9a2ccf1cca,20261222T094620Z/raw/modbus_tcp_none_p16_r10_rep2.csv,20261222T094620Z,1,0,500,"{""ok"": 500}",True,supplemental
+dfaa287f0d0e647e5ec66546dcc2feacd7e6165198639ee35f589efcbd51a800,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+dff698f775c5a3f619996cd92bfe4f3c7421d4b2610af19393dfe78cc18cd942,20261222T094620Z/raw/tcp_none_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+dffe39900ee755dc3dd1487663bfb32053048cb68603a48318ea7e90c471140d,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p128_r50_rep3.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+e015b27574451378397e0e980de7c99f5cb3bc39c7489b34314b4177b0209a77,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r10_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+e077e707815f1d087c6aa9533b1916e3fc844e8fd43e9c826d44da2598f78280,20261223T021100Z_completion/raw/modbus_tcp_none_p64_r50_rep1.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+e0fb118f5ba280aec75a22d703efd640ede959c815884c15417b3d440d6f0834,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r50_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e1007ae42c8611590bff9751561f0b5348adb22a22a945d0faaa4b5bb116359c,20261222T094620Z/raw/udp_omit_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+e13e96e1bca5a046079ec8d7d92437f4e111c27fb56fc738f7f864a6ef7ea1c7,20261222T094620Z/raw/tcp_corrupt_p64_r50_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e152351aa392421e7b256100de58e38cb56889313a4a4f561a4e23a284ecc186,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p16_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e1d55186b6c30f2012dddc8b38eee881880c18c3afac38b3adbb1b992a886efd,20261222T094620Z/raw/udp_none_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+e320f907a4bcd434db3767cd57741a57b5372d1eaddcafcff4a84448794f03e6,20261223T021500Z_modbus_complete/raw/modbus_tcp_duplicate_p128_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+e351321d0836b047278a07be19cf892907548032d88d15b110ee76dee9982f8b,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+e38948f02dbaf873e94b0f94c185ed9078c4497bcc779270bcb8ffbb3722df6a,20261222T094620Z/raw/tcp_none_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+e43481b0da9960df3b9d191f18312473aa4fbfc2a992cd963629b12f53636fe9,20261222T094620Z/raw/mqtt_qos1_corrupt_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e4c58f7eedb75ea0610b0eb164db2bb5f8d5ed66898f5196a38b34ed47baba16,20261222T094620Z/raw/tcp_duplicate_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+e59b316866204b6148c748da89c160bcb44441d0da0653cafb6f74d6cb05e43c,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e64053e7ec74ea29d3a3dd0a2cc8a375246e1586fc5463dad288e6bd2151cde1,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p16_r10_rep3.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical
+e745f09a5c4ac394cfc232099423f95d9d6019644546174185b867d3fadc507c,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 1, ""ok"": 499}",False,supplemental
+e7726752d483a7209a7c68a43993b93fb4b85fb395c38b268c549838fd386ac1,20261222T094620Z/raw/mqtt_qos1_omit_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+e78b9056391dc6e87bddb616c151c82426476711c02df0df2463ec3616f4e3e0,20261222T094620Z/raw/mqtt_qos1_duplicate_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+e7f17dd10a5f3df2b4a8a3f3019a48bbf1c6291fa2ae17cd1f342bf8acee06bd,20261223T021100Z_remaining/raw/modbus_tcp_none_p128_r10_rep1.csv,20261223T021100Z_remaining,1,0,500,"{""ok"": 500}",False,supplemental
+e95c4672db5dcce26cdf8db76eccbeaba7fd22e98511cc758600672868b5ca37,20261222T094620Z/raw/tcp_corrupt_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e98c0abe800b6c3c45cd64c7d59823d61f2b467ec5d64a52f16c068e5eaf2c81,20261222T094620Z/raw/mqtt_qos1_corrupt_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+e9a9736f993564596754223d3f4ae27a4b6726903032e3079f93d56974bac24e,20261222T094620Z/raw/mqtt_qos1_none_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ea4b38baa522b45902484f0c405d53ca25e0ab8e7bbdf5079d9f8afc0240c5ac,20261222T094620Z/raw/udp_omit_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+ecf6d1abdb0566a668c434261b93deae875489dc76a5d2f72b20eaf35d344e7d,20261223T021100Z_disconnect/raw/mqtt_qos1_disconnect_p16_r0_rep1.csv,20261223T021100Z_disconnect,2,1,500,"{""ok"": 500}",True,canonical
+ed393d3b14e6affc725e96aef4986db8ff0f0dac301d2463728962c38b81538d,20261222T094620Z/raw/udp_corrupt_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+ed3e44facbdead34ddbf20dafaef38648402b295d25e7f7b78ead4353bf3f3fb,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 26, ""ok"": 474}",True,canonical
+ee5e17e35eb51470e4465207554a32ae6c32a89648aa17d22a25f55dbcf72f19,20261223T021100Z_completion/raw/modbus_tcp_omit_p128_r10_rep2.csv,20261223T021100Z_completion,1,0,500,"{""missing"": 28, ""ok"": 472}",False,supplemental
+eee3724b1b05e332d42275619a8511aababb1c92898545dab2be21cc3715b940,20261222T094620Z/raw/mqtt_qos0_omit_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+f0326a897db4f4f92b1be54233d7f9d7457a151b64c3d873606f4a2e6e4a1757,20261222T094620Z/raw/udp_duplicate_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f070dc24713883f752ce86da64ea3d5de1347722c0af47fb7d830cccafc94c12,20261222T094620Z/raw/udp_duplicate_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f0ca3ffee0dfac05ab8a500b04d3199e1b8c10e334c61fd001a379b917dc1ec2,20261222T094620Z/raw/udp_corrupt_p128_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+f2452c4e46839953a8fe2815a51887f58fd1d412ed94dbab3ddde8ba2fadb309,20261223T021500Z_modbus_complete/raw/modbus_tcp_corrupt_p64_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+f3f7b993a3dbc030cc678f2f4d4f343a890a056286766ba3f3a63efc374bb0f7,20261222T094620Z/raw/mqtt_qos1_none_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f49ec684b64988b94490888f5e1c6a57ce0fbc355907812a3472bfbcd462823a,20261222T094620Z/raw/tcp_omit_p16_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+f4dc1308fae70f601525243a56e1b904b7ca435d6821bf83d908858f458cce38,20261222T094620Z/raw/udp_corrupt_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+f55c0c72c035b1fccfcb1d8f4869bbb9646d0f6dce8055b939399a29710b01d3,20261223T021100Z_faults/raw/modbus_tcp_corrupt_p64_r50_rep1.csv,20261223T021100Z_faults,1,0,500,"{""corrupt"": 25, ""ok"": 475}",True,supplemental
+f561fd3bb68102794b23efe1bfa8663286e8eb0e65c082f30996dfbc2c664fc0,20261222T094620Z/raw/usb_serial_none_p64_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f5b80974385a6c0e20519f3a9a4e00079ff10551648bf68890cec7b1d57301a3,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p16_r50_rep2.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+f5d91d508f69c12af797e54bd76e3ce1bf0a13b9fd1a699cf43f95336f4930ed,20261222T094620Z/raw/usb_serial_none_p128_r50_rep2.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f6b64c0e5b3e9a3c7f447b2d75f18da7a5d01ebbfd22a4380abd79d0d4f9ebd9,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f6f1bcfaee4d55cfe5d8991fde373d69b6ed9eaca76a8161ed354bf4cd2c6d61,20261222T094620Z/raw/tcp_corrupt_p16_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+f70cda6773ff78ab0cd1bab3e0c384e859e74340b27797256fec10aa7ffe05b8,20261222T094620Z/raw/usb_serial_none_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f71127f291c8e5003c50875274763e5a3f263bcb089f56443712e729a039ce37,20261222T094620Z/raw/mqtt_qos1_duplicate_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f87eb880546bff8325f553bcd7c51b533680e8b03523553ed52e3f81ffe50f46,20261222T094620Z/raw/tcp_omit_p16_r10_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+f94af7732b13d355e7fdbe3676aefc623700f8c5a25c832741c34f3f024cb4b5,20261222T094620Z/raw/mqtt_qos0_none_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+f96f8abda298fc327ba299a49b9ac29300ef559d95ebb79f34093c7f249d830f,20261222T094620Z/raw/tcp_duplicate_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+fa8f72b65042b4e3315e3da580d7fc34208b951a245396fd0fee37b177bd92bb,20261222T094620Z/raw/mqtt_qos0_corrupt_p64_r10_rep2.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+fa9e840a27be63c23b4a9ec39b08b76a68e45ce3ccd8ee311b0d347edd68f3dd,20261222T094620Z/raw/tcp_duplicate_p16_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+facefdfb5f1edfe1700dd4a8f8e3c17b347b49d18578e2c9367a30ca1f6e86ea,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p128_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+faec16b17729de3df8cec21ac0ce38c729494af97f4ed32ab2f180de709eab13,20261222T094620Z/raw/mqtt_qos1_none_p64_r10_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+fbf3c67a06d99adfbf5c696c30b03da90f80925e9331b42dcb88031460d81dde,20261223T021100Z_completion/raw/modbus_tcp_corrupt_p16_r10_rep3.csv,20261223T021100Z_completion,1,0,500,"{""corrupt"": 25, ""ok"": 475}",False,supplemental
+fc2676244c8a74139f1acea25cb925fd8a81e91030788ac345ade44f3b4fea5c,20261222T094620Z/raw/usb_serial_none_p128_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+fc963129e8e43fa0705b3a9f78237a469c7b2da1d7fa2442fcf1a8daeadbfca0,20261222T094620Z/raw/mqtt_qos0_none_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+fc9c2683c2c1a4224bb98c9470b664c0939cc89a3e39405cfb6ac172c25b9c4c,20261222T094620Z/raw/mqtt_qos0_duplicate_p128_r50_rep3.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+fcb251f12f5aec970382c1a7e75459853df721bc0057a38b1cb32fa83335d6d0,20261222T094620Z/raw/udp_corrupt_p128_r50_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+fd87fa2bf8cb902b33be81b65a9943fba90b1a072420918a672b2a13295c84f5,20261223T021500Z_modbus_complete/raw/modbus_tcp_omit_p128_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+fdd21e2ea163874bb0b3da95e9ce8895386eaa6713615c51e9f7ebc31b44c307,20261223T021100Z_completion/raw/modbus_tcp_duplicate_p16_r50_rep3.csv,20261223T021100Z_completion,1,0,500,"{""ok"": 500}",False,supplemental
+fef134ae325b91625b96a8fc082da32a748c11112dc12861e27ac5d45d66f6ab,20261222T094620Z/raw/mqtt_qos0_corrupt_p16_r10_rep1.csv,20261222T094620Z,2,1,500,"{""corrupt"": 25, ""ok"": 475}",True,canonical
+ff16d559c0422ba1a9b973a55776a588e303aafb215685e4e78aec015747e726,20261222T094620Z/raw/mqtt_qos0_omit_p64_r50_rep3.csv,20261222T094620Z,2,1,500,"{""missing"": 25, ""ok"": 475}",True,canonical
+ff1e9b91fd6b27a1184e26a1df635ce7dc82049742a26ce475ea1b2f991b7fed,20261222T094620Z/raw/tcp_none_p64_r10_rep1.csv,20261222T094620Z,2,1,500,"{""ok"": 500}",True,canonical
+ff5f48f6631782b2fec301a3153f0aff86f90cc7990501bb16a7e81169950c9f,20261223T021500Z_modbus_complete/raw/modbus_tcp_none_p128_r10_rep1.csv,20261223T021500Z_modbus_complete,2,1,500,"{""ok"": 500}",True,canonical

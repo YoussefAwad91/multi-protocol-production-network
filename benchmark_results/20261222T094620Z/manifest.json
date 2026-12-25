@@ -1,0 +1,53 @@
+{
+  "finished_utc": "2026-12-22T12:48:01.379000+00:00",
+  "host": "Youssef",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.2",
+  "esp_idf": "v6.1",
+  "board_a_port": "COM4",
+  "board_b_port": "COM9",
+  "messages_per_run": 500,
+  "repetitions": 3,
+  "protocols": [
+    "usb_serial",
+    "tcp",
+    "udp",
+    "mqtt_qos0",
+    "mqtt_qos1",
+    "modbus_tcp"
+  ],
+  "loopback": false,
+  "runs": 320,
+  "planned_runs": 381,
+  "run_status": "partial",
+  "completed_runs_by_protocol": {
+    "tcp": 72,
+    "udp": 72,
+    "usb_serial": 18,
+    "mqtt_qos0": 72,
+    "mqtt_qos1": 72,
+    "modbus_tcp": 14
+  },
+  "incomplete_started_run": {
+    "protocol": "modbus_tcp",
+    "fault": "none",
+    "payload_len": 128,
+    "rate_req_hz": 10.0,
+    "repetition": 3,
+    "test_id": 321
+  },
+  "missing_evidence": [
+    "remaining Modbus matrix runs and fault cases",
+    "configured disconnect-recovery runs"
+  ],
+  "note": "Real hardware measurements only. Summary metrics reconstructed from raw CSV files; elapsed duration and achieved rate use run-log start/completion timestamps.",
+  "library_versions": {
+    "paho-mqtt": "2.2.0",
+    "pymodbus": "3.16.3",
+    "pyserial": "3.5",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.163.2",
+    "uvicorn": "0.54.0"
+  },
+  "hardware_status": "ESP32 A COM4 and ESP32 B COM9 flashed with production firmware and connected; live 3-part batch B000048 reconciled."
+}

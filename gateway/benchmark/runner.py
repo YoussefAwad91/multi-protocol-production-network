@@ -9,6 +9,7 @@ read. Only valid responses contribute to RTT statistics.
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 
@@ -17,6 +18,7 @@ from .faults import FaultPlan
 from .stats import summarize
 
 ERROR_KINDS = ("missing", "corrupt", "duplicate", "late", "out_of_order", "other")
+log = logging.getLogger("benchmark.runner")
 
 
 @dataclass
@@ -67,32 +69,39 @@ def run_condition(adapter, *, test_id: int, payload_len: int, messages: int, rat
                 time.sleep(target - now)
         frame = record.encode(test_id, seq, payload_len)
         t_send = time.perf_counter()
-        for tx in fault.transform(frame, seq):
-            adapter.send(tx)
         status = record.SHORT  # overwritten below
         rtt_ms = None
         deadline = t_send + deadline_s
-        while True:
-            remaining = deadline - time.perf_counter()
-            resp = adapter.recv(max(remaining, 0.0)) if remaining > 0 else None
-            if resp is None:
-                status = "missing"
-                errors["missing"] += 1
-                break
-            t_recv = time.perf_counter()
-            tid, rseq, rlen, _ = record.decode(resp) if len(resp) >= record.HEADER_LEN else (None, None, None, None)
-            if rseq == seq and tid == test_id:
-                status = record.validate(resp, test_id, seq, payload_len)
-                if status == record.OK:
-                    rtt_ms = (t_recv - t_send) * 1000.0
-                    valid += 1
-                    answered.add(seq)
-                    rtts.append(rtt_ms)
-                else:
-                    errors["corrupt"] += 1
-                    answered.add(seq)
-                break
-            _classify_foreign(resp, test_id, seq, answered, errors)
+        try:
+            for tx in fault.transform(frame, seq):
+                adapter.send(tx)
+            while True:
+                remaining = deadline - time.perf_counter()
+                resp = adapter.recv(max(remaining, 0.0)) if remaining > 0 else None
+                if resp is None:
+                    status = "missing"
+                    errors["missing"] += 1
+                    break
+                t_recv = time.perf_counter()
+                tid, rseq, rlen, _ = record.decode(resp) if len(resp) >= record.HEADER_LEN else (None, None, None, None)
+                if rseq == seq and tid == test_id:
+                    status = record.validate(resp, test_id, seq, payload_len)
+                    if status == record.OK:
+                        rtt_ms = (t_recv - t_send) * 1000.0
+                        valid += 1
+                        answered.add(seq)
+                        rtts.append(rtt_ms)
+                    else:
+                        errors["corrupt"] += 1
+                        answered.add(seq)
+                    break
+                _classify_foreign(resp, test_id, seq, answered, errors)
+        except OSError as exc:
+            status = "missing"
+            errors["missing"] += 1
+            log.warning("%s transport error at seq=%d; marking missing and reopening adapter: %s",
+                        protocol, seq, exc)
+            adapter.reset()
         rows.append({
             "protocol": protocol, "repetition": repetition, "seq": seq,
             "t_send_s": round(t_send - t0, 6), "rtt_ms": None if rtt_ms is None else round(rtt_ms, 4),
@@ -140,6 +149,7 @@ def run_disconnect_test(adapter, *, test_id: int, payload_len: int, messages: in
     valid = 0
     recovery_s = None
     injected = False
+    opened = False
     t0 = time.perf_counter()
     for seq in range(messages):
         frame = record.encode(test_id, seq, payload_len)
@@ -147,13 +157,13 @@ def run_disconnect_test(adapter, *, test_id: int, payload_len: int, messages: in
         done = False
         while not done:
             try:
-                if getattr(adapter, "sock", None) is None:
+                if not opened:
                     adapter.open()
+                    opened = True
                 if seq == at_message and not injected:
                     injected = True
                     t_fault = time.perf_counter()
                     adapter.reset()
-                    adapter.open()
                 t_send = time.perf_counter()
                 adapter.send(frame)
                 resp = adapter.recv(deadline_s)
@@ -164,6 +174,7 @@ def run_disconnect_test(adapter, *, test_id: int, payload_len: int, messages: in
                     raise TimeoutError(f"no recovery within {max_wait_s} s")
                 errors["missing"] += 1
                 adapter.close()
+                opened = False
                 time.sleep(0.2)
                 continue
             if resp is None:

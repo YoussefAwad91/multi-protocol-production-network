@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import threading
+import os
 
 from .command_gate import CommandGate
 from .core.events import EventBus
@@ -13,6 +13,7 @@ from .orchestrator import ApiError, Orchestrator
 from .security import SecurityLog
 
 log = logging.getLogger("mqtt_operator")
+BRIDGE_PASSWORD_ENV = "MCT431_OPERATOR_MQTT_PASSWORD"
 
 
 class MqttOperatorBridge:
@@ -25,6 +26,15 @@ class MqttOperatorBridge:
         self.client = None
 
     def start(self) -> None:
+        if self.loop is None:
+            raise RuntimeError("MQTT operator bridge loop is not set")
+
+        password = os.environ.get(BRIDGE_PASSWORD_ENV)
+        if not password:
+            raise RuntimeError(
+                f"MQTT operator authentication requires {BRIDGE_PASSWORD_ENV}"
+            )
+
         import paho.mqtt.client as mqtt
 
         security = SecurityLog(self.storage.record)
@@ -34,6 +44,7 @@ class MqttOperatorBridge:
             security=security,
         )
         client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="mct431-gateway")
+        client.username_pw_set(self.cfg.username, password)
 
         def on_connect(c, _userdata, _flags, reason_code, _properties):
             if reason_code.is_failure:
@@ -50,6 +61,8 @@ class MqttOperatorBridge:
                     client_id = payload.get("client_id")
             except (UnicodeDecodeError, ValueError):
                 pass
+            if not isinstance(client_id, str):
+                client_id = self._broker_client_id(getattr(c, "_client_id", None))
             admitted = gate.admit(
                 topic=msg.topic,
                 client_id=client_id,
@@ -69,8 +82,8 @@ class MqttOperatorBridge:
         client.loop_start()
         self.client = client
 
-        status_queue = bus.subscribe()
-        threading.Thread(target=self._status_publisher, args=(status_queue,), daemon=True).start()
+        status_queue = self.bus.subscribe()
+        asyncio.run_coroutine_threadsafe(self._status_publisher(status_queue), self.loop)
 
     def stop(self) -> None:
         if self.client is not None:
@@ -104,8 +117,7 @@ class MqttOperatorBridge:
             retain=True,
         )
 
-    def _status_publisher(self, queue) -> None:
+    async def _status_publisher(self, queue) -> None:
         while True:
-            queue.get()
-            if self.loop is not None:
-                self.loop.call_soon_threadsafe(lambda: asyncio.create_task(self._publish_status()))
+            await queue.get()
+            await self._publish_status()

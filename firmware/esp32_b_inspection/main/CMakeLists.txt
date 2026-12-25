@@ -1,3 +1,3 @@
 idf_component_register(SRCS "main.cpp"
                        INCLUDE_DIRS "."
-                       REQUIRES common esp_wifi esp_netif esp_event nvs_flash cjson)
+                       REQUIRES common esp_wifi esp_netif esp_event nvs_flash cjson mqtt tls_psk lwip)

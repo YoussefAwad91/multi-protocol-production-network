@@ -1,7 +1,11 @@
 """Tests for the Modbus register map helpers (pure Python, no libraries needed)."""
+import sys
 import unittest
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from benchmark import modbus_map, record
+from production_gateway.protocol import production_modbus_map
 
 
 class ModbusMapTest(unittest.TestCase):
@@ -45,6 +49,12 @@ class ModbusMapTest(unittest.TestCase):
         block[0] = 9999
         rsp = modbus_map.device_respond(1, block)
         self.assertEqual(rsp[1], 0)
+
+    def test_production_map_roundtrips_larger_json_frames(self):
+        frame = b"x" * 200
+        words = production_modbus_map.bytes_to_words(frame)
+        self.assertEqual(production_modbus_map.words_to_bytes(words, len(frame)), frame)
+        self.assertGreater(production_modbus_map.MAX_FRAME_BYTES, modbus_map.MAX_FRAME_BYTES)
 
 
 if __name__ == "__main__":

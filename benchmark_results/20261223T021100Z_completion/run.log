@@ -1,0 +1,140 @@
+2026-12-23 04:15:35,764 run proto=modbus_tcp fault=none size=16 rate=10 rep=1 test_id=1
+2026-12-23 04:15:38,259 ERROR: request ask for transaction_id=32 but got id=31, Skipping.
+2026-12-23 04:16:26,113   valid=497/500 rtt_median=15.4221
+2026-12-23 04:16:26,115 run proto=modbus_tcp fault=none size=16 rate=10 rep=2 test_id=2
+2026-12-23 04:17:16,069   valid=499/500 rtt_median=15.4885
+2026-12-23 04:17:16,069 run proto=modbus_tcp fault=none size=16 rate=10 rep=3 test_id=3
+2026-12-23 04:17:48,240 ERROR: request ask for transaction_id=851 but got id=850, Skipping.
+2026-12-23 04:17:48,240 Repeating....
+2026-12-23 04:18:06,088   valid=499/500 rtt_median=14.92
+2026-12-23 04:18:06,088 run proto=modbus_tcp fault=none size=16 rate=50 rep=1 test_id=4
+2026-12-23 04:18:16,105   valid=500/500 rtt_median=13.2419
+2026-12-23 04:18:16,105 run proto=modbus_tcp fault=none size=16 rate=50 rep=2 test_id=5
+2026-12-23 04:18:26,113   valid=500/500 rtt_median=13.5354
+2026-12-23 04:18:26,113 run proto=modbus_tcp fault=none size=16 rate=50 rep=3 test_id=6
+2026-12-23 04:18:36,112   valid=500/500 rtt_median=13.5546
+2026-12-23 04:18:36,112 run proto=modbus_tcp fault=none size=64 rate=10 rep=1 test_id=7
+2026-12-23 04:19:26,262   valid=500/500 rtt_median=14.6632
+2026-12-23 04:19:26,262 run proto=modbus_tcp fault=none size=64 rate=10 rep=2 test_id=8
+2026-12-23 04:20:13,550 ERROR: request ask for transaction_id=1355 but got id=1354, Skipping.
+2026-12-23 04:20:13,553 Repeating....
+2026-12-23 04:20:16,196   valid=499/500 rtt_median=14.865
+2026-12-23 04:20:16,196 run proto=modbus_tcp fault=none size=64 rate=10 rep=3 test_id=9
+2026-12-23 04:21:06,127   valid=500/500 rtt_median=17.2488
+2026-12-23 04:21:06,127 run proto=modbus_tcp fault=none size=64 rate=50 rep=1 test_id=10
+2026-12-23 04:21:16,150   valid=500/500 rtt_median=13.7426
+2026-12-23 04:21:16,150 run proto=modbus_tcp fault=none size=64 rate=50 rep=2 test_id=11
+2026-12-23 04:21:26,154   valid=500/500 rtt_median=13.4757
+2026-12-23 04:21:26,154 run proto=modbus_tcp fault=none size=64 rate=50 rep=3 test_id=12
+2026-12-23 04:21:36,262   valid=500/500 rtt_median=13.7153
+2026-12-23 04:21:36,262 run proto=modbus_tcp fault=none size=128 rate=10 rep=1 test_id=13
+2026-12-23 04:22:26,277   valid=499/500 rtt_median=15.3717
+2026-12-23 04:22:26,277 run proto=modbus_tcp fault=none size=128 rate=10 rep=2 test_id=14
+2026-12-23 04:23:16,363   valid=500/500 rtt_median=15.072
+2026-12-23 04:23:16,363 run proto=modbus_tcp fault=none size=128 rate=10 rep=3 test_id=15
+2026-12-23 04:24:06,307   valid=500/500 rtt_median=14.4694
+2026-12-23 04:24:06,307 run proto=modbus_tcp fault=none size=128 rate=50 rep=1 test_id=16
+2026-12-23 04:24:16,332   valid=500/500 rtt_median=13.2266
+2026-12-23 04:24:16,332 run proto=modbus_tcp fault=none size=128 rate=50 rep=2 test_id=17
+2026-12-23 04:24:26,358   valid=500/500 rtt_median=13.6316
+2026-12-23 04:24:26,358 run proto=modbus_tcp fault=none size=128 rate=50 rep=3 test_id=18
+2026-12-23 04:24:36,358   valid=500/500 rtt_median=13.7126
+2026-12-23 04:24:36,358 run proto=modbus_tcp fault=omit size=16 rate=10 rep=1 test_id=19
+2026-12-23 04:25:26,265   valid=475/500 rtt_median=14.791
+2026-12-23 04:25:26,265 run proto=modbus_tcp fault=omit size=16 rate=10 rep=2 test_id=20
+2026-12-23 04:26:16,205   valid=475/500 rtt_median=15.3635
+2026-12-23 04:26:16,205 run proto=modbus_tcp fault=omit size=16 rate=10 rep=3 test_id=21
+2026-12-23 04:26:58,812 ERROR: request ask for transaction_id=1178 but got id=1177, Skipping.
+2026-12-23 04:27:01,550 ERROR: request ask for transaction_id=1197 but got id=1196, Skipping.
+2026-12-23 04:27:06,282   valid=473/500 rtt_median=15.3208
+2026-12-23 04:27:06,282 run proto=modbus_tcp fault=omit size=16 rate=50 rep=1 test_id=22
+2026-12-23 04:27:16,611   valid=475/500 rtt_median=13.8378
+2026-12-23 04:27:16,611 run proto=modbus_tcp fault=omit size=16 rate=50 rep=2 test_id=23
+2026-12-23 04:27:26,619   valid=475/500 rtt_median=13.823
+2026-12-23 04:27:26,619 run proto=modbus_tcp fault=omit size=16 rate=50 rep=3 test_id=24
+2026-12-23 04:27:36,624   valid=475/500 rtt_median=13.342
+2026-12-23 04:27:36,625 run proto=modbus_tcp fault=omit size=64 rate=10 rep=1 test_id=25
+2026-12-23 04:28:26,538   valid=475/500 rtt_median=14.0798
+2026-12-23 04:28:26,538 run proto=modbus_tcp fault=omit size=64 rate=10 rep=2 test_id=26
+2026-12-23 04:29:16,451   valid=475/500 rtt_median=15.8853
+2026-12-23 04:29:16,451 run proto=modbus_tcp fault=omit size=64 rate=10 rep=3 test_id=27
+2026-12-23 04:30:06,469   valid=475/500 rtt_median=15.9532
+2026-12-23 04:30:06,469 run proto=modbus_tcp fault=omit size=64 rate=50 rep=1 test_id=28
+2026-12-23 04:30:16,458   valid=475/500 rtt_median=13.6564
+2026-12-23 04:30:16,458 run proto=modbus_tcp fault=omit size=64 rate=50 rep=2 test_id=29
+2026-12-23 04:30:26,465   valid=475/500 rtt_median=13.7627
+2026-12-23 04:30:26,465 run proto=modbus_tcp fault=omit size=64 rate=50 rep=3 test_id=30
+2026-12-23 04:30:36,496   valid=475/500 rtt_median=13.731
+2026-12-23 04:30:36,496 run proto=modbus_tcp fault=omit size=128 rate=10 rep=1 test_id=31
+2026-12-23 04:31:10,999 ERROR: request ask for transaction_id=896 but got id=895, Skipping.
+2026-12-23 04:31:11,004 Repeating....
+2026-12-23 04:31:15,288 ERROR: request ask for transaction_id=908 but got id=907, Skipping.
+2026-12-23 04:31:18,048 ERROR: request ask for transaction_id=916 but got id=915, Skipping.
+2026-12-23 04:31:26,984   valid=471/500 rtt_median=15.7268
+2026-12-23 04:31:26,984 run proto=modbus_tcp fault=omit size=128 rate=10 rep=2 test_id=32
+2026-12-23 04:31:38,861 ERROR: request ask for transaction_id=236 but got id=235, Skipping.
+2026-12-23 04:31:47,586 ERROR: request ask for transaction_id=349 but got id=348, Skipping.
+2026-12-23 04:32:16,892   valid=472/500 rtt_median=17.6939
+2026-12-23 04:32:16,892 run proto=modbus_tcp fault=omit size=128 rate=10 rep=3 test_id=33
+2026-12-23 04:33:06,800   valid=475/500 rtt_median=16.9359
+2026-12-23 04:33:06,800 run proto=modbus_tcp fault=omit size=128 rate=50 rep=1 test_id=34
+2026-12-23 04:33:16,792   valid=475/500 rtt_median=13.8239
+2026-12-23 04:33:16,792 run proto=modbus_tcp fault=omit size=128 rate=50 rep=2 test_id=35
+2026-12-23 04:33:26,783   valid=475/500 rtt_median=14.088
+2026-12-23 04:33:26,784 run proto=modbus_tcp fault=omit size=128 rate=50 rep=3 test_id=36
+2026-12-23 04:33:28,921 ERROR: request ask for transaction_id=128 but got id=127, Skipping.
+2026-12-23 04:33:38,301   valid=474/500 rtt_median=14.4146
+2026-12-23 04:33:38,301 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=1 test_id=37
+2026-12-23 04:34:28,238   valid=500/500 rtt_median=15.8381
+2026-12-23 04:34:28,238 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=2 test_id=38
+2026-12-23 04:35:18,176   valid=500/500 rtt_median=15.9529
+2026-12-23 04:35:18,176 run proto=modbus_tcp fault=duplicate size=16 rate=10 rep=3 test_id=39
+2026-12-23 04:36:08,106   valid=500/500 rtt_median=15.8144
+2026-12-23 04:36:08,106 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=1 test_id=40
+2026-12-23 04:36:18,124   valid=500/500 rtt_median=14.3366
+2026-12-23 04:36:18,126 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=2 test_id=41
+2026-12-23 04:36:28,355   valid=500/500 rtt_median=16.3933
+2026-12-23 04:36:28,356 run proto=modbus_tcp fault=duplicate size=16 rate=50 rep=3 test_id=42
+2026-12-23 04:36:38,364   valid=500/500 rtt_median=13.9375
+2026-12-23 04:36:38,364 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=1 test_id=43
+2026-12-23 04:37:28,296   valid=500/500 rtt_median=15.6193
+2026-12-23 04:37:28,296 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=2 test_id=44
+2026-12-23 04:38:18,328   valid=500/500 rtt_median=16.3334
+2026-12-23 04:38:18,328 run proto=modbus_tcp fault=duplicate size=64 rate=10 rep=3 test_id=45
+2026-12-23 04:39:08,411   valid=500/500 rtt_median=17.3117
+2026-12-23 04:39:08,411 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=1 test_id=46
+2026-12-23 04:39:19,171   valid=500/500 rtt_median=15.3149
+2026-12-23 04:39:19,171 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=2 test_id=47
+2026-12-23 04:39:30,832   valid=500/500 rtt_median=15.6188
+2026-12-23 04:39:30,832 run proto=modbus_tcp fault=duplicate size=64 rate=50 rep=3 test_id=48
+2026-12-23 04:39:42,309   valid=500/500 rtt_median=15.1635
+2026-12-23 04:39:42,309 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=1 test_id=49
+2026-12-23 04:40:32,300   valid=500/500 rtt_median=21.9364
+2026-12-23 04:40:32,301 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=2 test_id=50
+2026-12-23 04:40:54,402 ERROR: request ask for transaction_id=644 but got id=643, Skipping.
+2026-12-23 04:41:22,412   valid=499/500 rtt_median=15.9905
+2026-12-23 04:41:22,414 run proto=modbus_tcp fault=duplicate size=128 rate=10 rep=3 test_id=51
+2026-12-23 04:42:12,703   valid=500/500 rtt_median=15.2907
+2026-12-23 04:42:12,703 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=1 test_id=52
+2026-12-23 04:42:26,553   valid=500/500 rtt_median=15.7571
+2026-12-23 04:42:26,553 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=2 test_id=53
+2026-12-23 04:42:38,027   valid=500/500 rtt_median=14.8007
+2026-12-23 04:42:38,027 run proto=modbus_tcp fault=duplicate size=128 rate=50 rep=3 test_id=54
+2026-12-23 04:42:50,480   valid=500/500 rtt_median=15.5142
+2026-12-23 04:42:50,480 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=1 test_id=55
+2026-12-23 04:43:40,685   valid=475/500 rtt_median=31.3838
+2026-12-23 04:43:40,686 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=2 test_id=56
+2026-12-23 04:44:30,760   valid=475/500 rtt_median=28.1522
+2026-12-23 04:44:30,760 run proto=modbus_tcp fault=corrupt size=16 rate=10 rep=3 test_id=57
+2026-12-23 04:45:20,935   valid=475/500 rtt_median=24.5483
+2026-12-23 04:45:20,935 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=1 test_id=58
+2026-12-23 04:45:32,997   valid=475/500 rtt_median=16.2479
+2026-12-23 04:45:32,997 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=2 test_id=59
+2026-12-23 04:45:45,195   valid=475/500 rtt_median=17.1787
+2026-12-23 04:45:45,195 run proto=modbus_tcp fault=corrupt size=16 rate=50 rep=3 test_id=60
+2026-12-23 04:45:57,045   valid=475/500 rtt_median=15.9477
+2026-12-23 04:45:57,045 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=1 test_id=61
+2026-12-23 04:46:47,031   valid=475/500 rtt_median=34.1458
+2026-12-23 04:46:47,032 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=2 test_id=62
+2026-12-23 04:47:37,076   valid=475/500 rtt_median=31.0552
+2026-12-23 04:47:37,076 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=3 test_id=63

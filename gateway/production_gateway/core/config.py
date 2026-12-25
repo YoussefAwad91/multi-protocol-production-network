@@ -24,8 +24,17 @@ class ConfigError(ValueError):
 class NetworkConfig:
     bind_ip: str
     tcp_port: int
+    udp_port: int
     http_host: str
     http_port: int
+    b_transport: str
+    mqtt_host: str
+    mqtt_port: int
+    mqtt_command_topic: str
+    mqtt_status_topic: str
+    modbus_host: str
+    modbus_port: int
+    modbus_unit_id: int
 
 
 @dataclass(frozen=True)
@@ -78,6 +87,7 @@ class MqttOperatorConfig:
     enabled: bool
     host: str
     port: int
+    username: str
     command_prefix: str
     status_topic: str
     allowed_client_ids: tuple[str, ...]
@@ -99,7 +109,13 @@ class GatewayConfig:
 _SPEC: dict[str, dict[str, tuple]] = {
     "network": {
         "bind_ip": ("str",), "tcp_port": ("int", 1, 65535),
+        "udp_port": ("int", 1, 65535),
         "http_host": ("str",), "http_port": ("int", 1, 65535),
+        "b_transport": ("choice", "tcp", "udp", "mqtt", "modbus"),
+        "mqtt_host": ("str",), "mqtt_port": ("int", 1, 65535),
+        "mqtt_command_topic": ("str",), "mqtt_status_topic": ("str",),
+        "modbus_host": ("str",),
+        "modbus_port": ("int", 1, 65535), "modbus_unit_id": ("int", 1, 247),
     },
     "serial": {
         "mode": ("choice", "pyserial", "tcp-sim"), "port": ("str",),
@@ -123,6 +139,7 @@ _SPEC: dict[str, dict[str, tuple]] = {
         "enabled": ("bool",),
         "host": ("str",),
         "port": ("int", 1, 65535),
+        "username": ("str",),
         "command_prefix": ("str",),
         "status_topic": ("str",),
         "allowed_client_ids": ("list_str",),
@@ -202,6 +219,7 @@ def load_config(path: str | Path) -> GatewayConfig:
             enabled=parsed["mqtt"]["enabled"],
             host=parsed["mqtt"]["host"],
             port=parsed["mqtt"]["port"],
+            username=parsed["mqtt"]["username"],
             command_prefix=parsed["mqtt"]["command_prefix"],
             status_topic=parsed["mqtt"]["status_topic"],
             allowed_client_ids=tuple(parsed["mqtt"]["allowed_client_ids"]),

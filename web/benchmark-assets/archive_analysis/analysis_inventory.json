@@ -1,0 +1,42 @@
+{
+  "duplicate_raw_copies": 381,
+  "raw_files": 859,
+  "raw_message_status_counts_by_protocol": {
+    "modbus_tcp": {
+      "corrupt": 950,
+      "missing": 921,
+      "ok": 83129
+    },
+    "mqtt_qos0": {
+      "corrupt": 450,
+      "missing": 451,
+      "ok": 35099
+    },
+    "mqtt_qos1": {
+      "corrupt": 450,
+      "missing": 451,
+      "ok": 35599
+    },
+    "tcp": {
+      "corrupt": 450,
+      "missing": 450,
+      "ok": 35600
+    },
+    "udp": {
+      "corrupt": 450,
+      "missing": 450,
+      "ok": 35100
+    },
+    "usb_serial": {
+      "ok": 9000
+    }
+  },
+  "raw_only_unique_runs": 70,
+  "source_summary_rows": 789,
+  "summary_files": 5,
+  "summary_metric_conflicts": 0,
+  "summary_only_unique_runs": 0,
+  "summary_rows_with_raw": 789,
+  "unique_raw_hashes": 478,
+  "unique_run_records": 478
+}

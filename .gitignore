@@ -8,6 +8,17 @@ runtime
 !README.md
 !SUBMISSION_GUIDE.md
 !MILESTONE2_SUBMISSION_GUIDE.md
+!01_Requirements_and_Running.md
+!02_Technical_Report.md
+!03_Detailed_Design_Report.md
+!04_Message_Specification.md
+!05_Protocol_Choice_Analysis.md
+!FINAL_SUBMISSION_REPORT.md
+!06_Contribution_Table.md
+!ONBOARDING.md
+!SETUP_AND_BENCHMARK.md
 # Provisioning secrets (PSK keys, NVS images) - never commit
 secrets/
 firmware/build/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old

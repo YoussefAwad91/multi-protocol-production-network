@@ -1,0 +1,26 @@
+2026-12-23 05:08:02,244 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=1 test_id=1
+2026-12-23 05:08:52,630   valid=475/500 rtt_median=40.631
+2026-12-23 05:08:52,630 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=2 test_id=2
+2026-12-23 05:09:31,106 modbus_tcp transport error at seq=361; marking missing and reopening adapter: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-23 05:09:42,770   valid=474/500 rtt_median=40.8547
+2026-12-23 05:09:42,770 run proto=modbus_tcp fault=corrupt size=64 rate=10 rep=3 test_id=3
+2026-12-23 05:10:32,843   valid=475/500 rtt_median=39.8116
+2026-12-23 05:10:32,843 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=1 test_id=4
+2026-12-23 05:10:50,528   valid=475/500 rtt_median=38.671
+2026-12-23 05:10:50,529 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=2 test_id=5
+2026-12-23 05:11:07,519   valid=475/500 rtt_median=35.7102
+2026-12-23 05:11:07,521 run proto=modbus_tcp fault=corrupt size=64 rate=50 rep=3 test_id=6
+2026-12-23 05:11:24,492   valid=475/500 rtt_median=36.0042
+2026-12-23 05:11:24,492 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=1 test_id=7
+2026-12-23 05:12:14,461   valid=474/500 rtt_median=40.4713
+2026-12-23 05:12:14,461 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=2 test_id=8
+2026-12-23 05:13:04,410   valid=475/500 rtt_median=37.7181
+2026-12-23 05:13:04,411 run proto=modbus_tcp fault=corrupt size=128 rate=10 rep=3 test_id=9
+2026-12-23 05:13:54,607   valid=475/500 rtt_median=41.556
+2026-12-23 05:13:54,607 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=1 test_id=10
+2026-12-23 05:14:05,893   valid=475/500 rtt_median=14.6522
+2026-12-23 05:14:05,893 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=2 test_id=11
+2026-12-23 05:14:21,588   valid=475/500 rtt_median=22.8227
+2026-12-23 05:14:21,588 run proto=modbus_tcp fault=corrupt size=128 rate=50 rep=3 test_id=12
+2026-12-23 05:14:39,254   valid=475/500 rtt_median=36.0933
+2026-12-23 05:14:39,490 done: 12 runs written to ..\benchmark_results\20261223T021100Z_faults

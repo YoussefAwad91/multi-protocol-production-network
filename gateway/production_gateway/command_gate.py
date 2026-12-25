@@ -6,15 +6,16 @@ sees it. A message that fails any check is never executed; it is recorded via
 
 Checks, in order:
     wrong_topic           topic does not start with the command prefix
-    unauthorised_identity client ID not on the allow-list
+    unauthorised_identity operator ID in the payload is not on the allow-list
     malformed_json        payload is not UTF-8 JSON object
     missing_cmd_id        no string cmd_id
     duplicate_cmd_id      cmd_id already seen (replay protection)
     unknown_command       op not in the supported command set
     invalid_parameter     start parameters missing or out of range
 
-Authentication itself is done by Mosquitto (TLS-PSK identity + ACL); this gate is
-the second line of defence and the audit point.
+Authentication is enforced by the Mosquitto listener's username/password file
+and topic ACL. The allow-listed operator ID is a second-line validation check,
+not an authentication credential.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ from .security import SecurityLog
 
 COMMANDS = ("start", "pause", "resume", "stop", "status")
 START_LIMITS = {  # same bounds as web/api.py StartRequest
-    "target": (1, 10_000), "cycle_ms": (50, 600_000), "insp_ms": (50, 600_000),
+    "target": (1, 10_000), "cycle_ms": (50, 600_000), "insp_ms": (1, 600_000),
     "N": (1, 1_000_000), "K": (0, 999_999),
 }
 MAX_SEEN_IDS = 10_000

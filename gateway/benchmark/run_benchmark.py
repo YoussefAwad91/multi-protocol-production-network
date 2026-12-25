@@ -20,6 +20,7 @@ import json
 import logging
 import platform
 import sys
+import time
 from pathlib import Path
 
 from . import echo_server, mqtt_modbus, responders, transports
@@ -33,6 +34,7 @@ SUMMARY_COLUMNS = [
     "repetition", "test_id", "sent", "valid", "success_rate", "rtt_mean_ms", "rtt_median_ms",
     "rtt_p95_ms", "rtt_std_ms", "jitter_ms", "goodput_Bps", "err_missing", "err_corrupt",
     "err_duplicate", "err_late", "err_out_of_order", "err_other", "recovery_s",
+    "raw_file",
 ]
 RAW_COLUMNS = ["protocol", "repetition", "seq", "t_send_s", "rtt_ms", "status"]
 SUPPORTED = {"tcp", "udp", "usb_serial", "mqtt_qos0", "mqtt_qos1", "modbus_tcp"}
@@ -57,11 +59,32 @@ def build_adapter(name: str, cfg: dict):
 def make_plan(cfg: dict, protocols: list[str], messages: int, reps: int, sizes, rates):
     """Yield (protocol, fault_name, payload, rate, rep) for every run."""
     for proto in protocols:
-        for fault in ["none"] + (cfg["fault_types"] if proto in cfg["fault_protocols"] else []):
+        faults = []
+        if cfg.get("include_baseline", True):
+            faults.append("none")
+        if proto in cfg["fault_protocols"]:
+            faults.extend(cfg["fault_types"])
+        for fault in faults:
             for size in sizes:
                 for rate in rates:
                     for rep in range(1, reps + 1):
                         yield proto, fault, size, rate, rep
+
+
+def _open_adapter(adapter, protocol: str, max_attempts: int = 3) -> None:
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be at least 1")
+    for attempt in range(1, max_attempts + 1):
+        try:
+            adapter.open()
+            return
+        except OSError as exc:
+            if attempt == max_attempts:
+                raise
+            delay_s = 0.5 * attempt
+            log.warning("%s open attempt %d/%d failed: %s; retrying in %.1f s",
+                        protocol, attempt, max_attempts, exc, delay_s)
+            time.sleep(delay_s)
 
 
 def run_all(cfg: dict, out_dir: Path, *, protocols: list[str], messages: int, reps: int,
@@ -91,8 +114,8 @@ def run_all(cfg: dict, out_dir: Path, *, protocols: list[str], messages: int, re
             adapter = build_adapter(proto, cfg)
             log.info("run proto=%s fault=%s size=%d rate=%s rep=%d test_id=%d",
                      proto, fault_name, size, rate, rep, test_counter)
-            adapter.open()
             try:
+                _open_adapter(adapter, proto)
                 res = run_condition(adapter, test_id=test_counter, payload_len=size, messages=messages,
                                     rate_hz=rate, deadline_ms=cfg["deadline_ms"], fault=plan,
                                     protocol=proto, repetition=rep)
@@ -114,11 +137,13 @@ def run_all(cfg: dict, out_dir: Path, *, protocols: list[str], messages: int, re
                     log.warning("disconnect at_message=%d clamped to %d (messages=%d)",
                                 dc["at_message"], at, messages)
                 log.info("run proto=%s fault=disconnect test_id=%d", proto, test_counter)
-                res = run_disconnect_test(adapter, test_id=test_counter, payload_len=16,
-                                          messages=messages, at_message=at,
-                                          deadline_ms=cfg["deadline_ms"], max_wait_s=dc["max_recovery_wait_s"],
-                                          protocol=proto, repetition=1)
-                adapter.close()
+                try:
+                    res = run_disconnect_test(adapter, test_id=test_counter, payload_len=16,
+                                              messages=messages, at_message=at,
+                                              deadline_ms=cfg["deadline_ms"], max_wait_s=dc["max_recovery_wait_s"],
+                                              protocol=proto, repetition=1)
+                finally:
+                    adapter.close()
                 name = f"{proto}_disconnect_p16_r0_rep1.csv"
                 _write_csv(raw_dir / name, RAW_COLUMNS, res.rows)
                 res.summary["raw_file"] = f"raw/{name}"

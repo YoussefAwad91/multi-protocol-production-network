@@ -1,0 +1,641 @@
+2026-12-22 11:46:20,477 run proto=usb_serial fault=none size=16 rate=10 rep=1 test_id=1
+2026-12-22 11:47:10,691   valid=500/500 rtt_median=23.6952
+2026-12-22 11:47:10,692 run proto=usb_serial fault=none size=16 rate=10 rep=2 test_id=2
+2026-12-22 11:48:00,824   valid=500/500 rtt_median=24.06
+2026-12-22 11:48:00,824 run proto=usb_serial fault=none size=16 rate=10 rep=3 test_id=3
+2026-12-22 11:48:50,954   valid=500/500 rtt_median=21.4057
+2026-12-22 11:48:50,954 run proto=usb_serial fault=none size=16 rate=50 rep=1 test_id=4
+2026-12-22 11:49:01,162   valid=500/500 rtt_median=19.8644
+2026-12-22 11:49:01,162 run proto=usb_serial fault=none size=16 rate=50 rep=2 test_id=5
+2026-12-22 11:49:11,382   valid=500/500 rtt_median=19.9167
+2026-12-22 11:49:11,382 run proto=usb_serial fault=none size=16 rate=50 rep=3 test_id=6
+2026-12-22 11:49:21,592   valid=500/500 rtt_median=19.9012
+2026-12-22 11:49:21,593 run proto=usb_serial fault=none size=64 rate=10 rep=1 test_id=7
+2026-12-22 11:50:11,726   valid=500/500 rtt_median=27.1528
+2026-12-22 11:50:11,726 run proto=usb_serial fault=none size=64 rate=10 rep=2 test_id=8
+2026-12-22 11:51:01,867   valid=500/500 rtt_median=33.4801
+2026-12-22 11:51:01,867 run proto=usb_serial fault=none size=64 rate=10 rep=3 test_id=9
+2026-12-22 11:51:52,008   valid=500/500 rtt_median=32.4303
+2026-12-22 11:51:52,008 run proto=usb_serial fault=none size=64 rate=50 rep=1 test_id=10
+2026-12-22 11:52:07,227   valid=500/500 rtt_median=29.7117
+2026-12-22 11:52:07,227 run proto=usb_serial fault=none size=64 rate=50 rep=2 test_id=11
+2026-12-22 11:52:22,439   valid=500/500 rtt_median=29.785
+2026-12-22 11:52:22,439 run proto=usb_serial fault=none size=64 rate=50 rep=3 test_id=12
+2026-12-22 11:52:37,648   valid=500/500 rtt_median=29.716
+2026-12-22 11:52:37,648 run proto=usb_serial fault=none size=128 rate=10 rep=1 test_id=13
+2026-12-22 11:53:27,792   valid=500/500 rtt_median=37.0821
+2026-12-22 11:53:27,793 run proto=usb_serial fault=none size=128 rate=10 rep=2 test_id=14
+2026-12-22 11:54:17,943   valid=500/500 rtt_median=43.0429
+2026-12-22 11:54:17,943 run proto=usb_serial fault=none size=128 rate=10 rep=3 test_id=15
+2026-12-22 11:55:08,093   valid=500/500 rtt_median=42.375
+2026-12-22 11:55:08,093 run proto=usb_serial fault=none size=128 rate=50 rep=1 test_id=16
+2026-12-22 11:55:28,302   valid=500/500 rtt_median=39.5306
+2026-12-22 11:55:28,302 run proto=usb_serial fault=none size=128 rate=50 rep=2 test_id=17
+2026-12-22 11:55:48,512   valid=500/500 rtt_median=39.5796
+2026-12-22 11:55:48,512 run proto=usb_serial fault=none size=128 rate=50 rep=3 test_id=18
+2026-12-22 11:56:08,734   valid=500/500 rtt_median=39.5843
+2026-12-22 11:56:08,734 run proto=tcp fault=none size=16 rate=10 rep=1 test_id=19
+2026-12-22 11:56:59,057   valid=500/500 rtt_median=3.7544
+2026-12-22 11:56:59,057 run proto=tcp fault=none size=16 rate=10 rep=2 test_id=20
+2026-12-22 11:57:49,280   valid=500/500 rtt_median=4.4799
+2026-12-22 11:57:49,280 run proto=tcp fault=none size=16 rate=10 rep=3 test_id=21
+2026-12-22 11:58:39,814   valid=500/500 rtt_median=3.7269
+2026-12-22 11:58:39,814 run proto=tcp fault=none size=16 rate=50 rep=1 test_id=22
+2026-12-22 11:58:50,115   valid=500/500 rtt_median=3.6526
+2026-12-22 11:58:50,115 run proto=tcp fault=none size=16 rate=50 rep=2 test_id=23
+2026-12-22 11:59:00,379   valid=500/500 rtt_median=3.5402
+2026-12-22 11:59:00,379 run proto=tcp fault=none size=16 rate=50 rep=3 test_id=24
+2026-12-22 11:59:10,684   valid=500/500 rtt_median=3.6654
+2026-12-22 11:59:10,684 run proto=tcp fault=none size=64 rate=10 rep=1 test_id=25
+2026-12-22 12:00:01,226   valid=500/500 rtt_median=4.05
+2026-12-22 12:00:01,226 run proto=tcp fault=none size=64 rate=10 rep=2 test_id=26
+2026-12-22 12:00:51,628   valid=500/500 rtt_median=3.8263
+2026-12-22 12:00:51,628 run proto=tcp fault=none size=64 rate=10 rep=3 test_id=27
+2026-12-22 12:01:41,996   valid=500/500 rtt_median=4.4056
+2026-12-22 12:01:41,996 run proto=tcp fault=none size=64 rate=50 rep=1 test_id=28
+2026-12-22 12:01:52,283   valid=500/500 rtt_median=3.594
+2026-12-22 12:01:52,284 run proto=tcp fault=none size=64 rate=50 rep=2 test_id=29
+2026-12-22 12:02:02,717   valid=500/500 rtt_median=3.7283
+2026-12-22 12:02:02,717 run proto=tcp fault=none size=64 rate=50 rep=3 test_id=30
+2026-12-22 12:02:13,187   valid=500/500 rtt_median=3.5917
+2026-12-22 12:02:13,187 run proto=tcp fault=none size=128 rate=10 rep=1 test_id=31
+2026-12-22 12:03:03,704   valid=500/500 rtt_median=4.1858
+2026-12-22 12:03:03,704 run proto=tcp fault=none size=128 rate=10 rep=2 test_id=32
+2026-12-22 12:03:54,088   valid=500/500 rtt_median=4.0473
+2026-12-22 12:03:54,088 run proto=tcp fault=none size=128 rate=10 rep=3 test_id=33
+2026-12-22 12:04:44,471   valid=500/500 rtt_median=4.0388
+2026-12-22 12:04:44,472 run proto=tcp fault=none size=128 rate=50 rep=1 test_id=34
+2026-12-22 12:04:54,762   valid=500/500 rtt_median=3.7954
+2026-12-22 12:04:54,762 run proto=tcp fault=none size=128 rate=50 rep=2 test_id=35
+2026-12-22 12:05:05,224   valid=500/500 rtt_median=3.6393
+2026-12-22 12:05:05,224 run proto=tcp fault=none size=128 rate=50 rep=3 test_id=36
+2026-12-22 12:05:15,676   valid=500/500 rtt_median=3.7778
+2026-12-22 12:05:15,676 run proto=tcp fault=omit size=16 rate=10 rep=1 test_id=37
+2026-12-22 12:06:07,014   valid=475/500 rtt_median=3.5966
+2026-12-22 12:06:07,014 run proto=tcp fault=omit size=16 rate=10 rep=2 test_id=38
+2026-12-22 12:06:58,326   valid=475/500 rtt_median=3.5254
+2026-12-22 12:06:58,326 run proto=tcp fault=omit size=16 rate=10 rep=3 test_id=39
+2026-12-22 12:07:49,642   valid=475/500 rtt_median=3.6881
+2026-12-22 12:07:49,642 run proto=tcp fault=omit size=16 rate=50 rep=1 test_id=40
+2026-12-22 12:08:20,880   valid=475/500 rtt_median=3.3752
+2026-12-22 12:08:20,880 run proto=tcp fault=omit size=16 rate=50 rep=2 test_id=41
+2026-12-22 12:08:52,215   valid=475/500 rtt_median=3.4259
+2026-12-22 12:08:52,215 run proto=tcp fault=omit size=16 rate=50 rep=3 test_id=42
+2026-12-22 12:09:23,589   valid=475/500 rtt_median=3.4038
+2026-12-22 12:09:23,589 run proto=tcp fault=omit size=64 rate=10 rep=1 test_id=43
+2026-12-22 12:10:14,921   valid=475/500 rtt_median=3.9907
+2026-12-22 12:10:14,921 run proto=tcp fault=omit size=64 rate=10 rep=2 test_id=44
+2026-12-22 12:11:06,216   valid=475/500 rtt_median=3.7487
+2026-12-22 12:11:06,217 run proto=tcp fault=omit size=64 rate=10 rep=3 test_id=45
+2026-12-22 12:11:57,547   valid=475/500 rtt_median=3.6307
+2026-12-22 12:11:57,547 run proto=tcp fault=omit size=64 rate=50 rep=1 test_id=46
+2026-12-22 12:12:28,808   valid=475/500 rtt_median=3.4528
+2026-12-22 12:12:28,808 run proto=tcp fault=omit size=64 rate=50 rep=2 test_id=47
+2026-12-22 12:13:00,041   valid=475/500 rtt_median=3.4229
+2026-12-22 12:13:00,041 run proto=tcp fault=omit size=64 rate=50 rep=3 test_id=48
+2026-12-22 12:13:31,481   valid=475/500 rtt_median=3.4242
+2026-12-22 12:13:31,481 run proto=tcp fault=omit size=128 rate=10 rep=1 test_id=49
+2026-12-22 12:14:22,832   valid=475/500 rtt_median=3.9462
+2026-12-22 12:14:22,832 run proto=tcp fault=omit size=128 rate=10 rep=2 test_id=50
+2026-12-22 12:15:14,319   valid=475/500 rtt_median=4.0005
+2026-12-22 12:15:14,320 run proto=tcp fault=omit size=128 rate=10 rep=3 test_id=51
+2026-12-22 12:16:05,454   valid=475/500 rtt_median=4.0898
+2026-12-22 12:16:05,454 run proto=tcp fault=omit size=128 rate=50 rep=1 test_id=52
+2026-12-22 12:16:37,006   valid=475/500 rtt_median=3.628
+2026-12-22 12:16:37,006 run proto=tcp fault=omit size=128 rate=50 rep=2 test_id=53
+2026-12-22 12:17:08,669   valid=475/500 rtt_median=3.6468
+2026-12-22 12:17:08,670 run proto=tcp fault=omit size=128 rate=50 rep=3 test_id=54
+2026-12-22 12:17:40,607   valid=475/500 rtt_median=3.5463
+2026-12-22 12:17:40,607 run proto=tcp fault=duplicate size=16 rate=10 rep=1 test_id=55
+2026-12-22 12:18:31,142   valid=500/500 rtt_median=4.1187
+2026-12-22 12:18:31,142 run proto=tcp fault=duplicate size=16 rate=10 rep=2 test_id=56
+2026-12-22 12:19:21,520   valid=500/500 rtt_median=4.0273
+2026-12-22 12:19:21,520 run proto=tcp fault=duplicate size=16 rate=10 rep=3 test_id=57
+2026-12-22 12:20:11,905   valid=500/500 rtt_median=4.1718
+2026-12-22 12:20:11,905 run proto=tcp fault=duplicate size=16 rate=50 rep=1 test_id=58
+2026-12-22 12:20:22,209   valid=500/500 rtt_median=3.7239
+2026-12-22 12:20:22,210 run proto=tcp fault=duplicate size=16 rate=50 rep=2 test_id=59
+2026-12-22 12:20:32,638   valid=500/500 rtt_median=3.8321
+2026-12-22 12:20:32,638 run proto=tcp fault=duplicate size=16 rate=50 rep=3 test_id=60
+2026-12-22 12:20:43,080   valid=500/500 rtt_median=3.6374
+2026-12-22 12:20:43,080 run proto=tcp fault=duplicate size=64 rate=10 rep=1 test_id=61
+2026-12-22 12:21:33,618   valid=500/500 rtt_median=4.3933
+2026-12-22 12:21:33,618 run proto=tcp fault=duplicate size=64 rate=10 rep=2 test_id=62
+2026-12-22 12:22:24,010   valid=500/500 rtt_median=5.4181
+2026-12-22 12:22:24,010 run proto=tcp fault=duplicate size=64 rate=10 rep=3 test_id=63
+2026-12-22 12:23:14,380   valid=500/500 rtt_median=5.6536
+2026-12-22 12:23:14,381 run proto=tcp fault=duplicate size=64 rate=50 rep=1 test_id=64
+2026-12-22 12:23:24,672   valid=500/500 rtt_median=4.3192
+2026-12-22 12:23:24,672 run proto=tcp fault=duplicate size=64 rate=50 rep=2 test_id=65
+2026-12-22 12:23:35,129   valid=500/500 rtt_median=4.3414
+2026-12-22 12:23:35,130 run proto=tcp fault=duplicate size=64 rate=50 rep=3 test_id=66
+2026-12-22 12:23:45,570   valid=500/500 rtt_median=4.393
+2026-12-22 12:23:45,571 run proto=tcp fault=duplicate size=128 rate=10 rep=1 test_id=67
+2026-12-22 12:24:36,096   valid=500/500 rtt_median=4.6773
+2026-12-22 12:24:36,096 run proto=tcp fault=duplicate size=128 rate=10 rep=2 test_id=68
+2026-12-22 12:25:26,475   valid=500/500 rtt_median=5.6087
+2026-12-22 12:25:26,475 run proto=tcp fault=duplicate size=128 rate=10 rep=3 test_id=69
+2026-12-22 12:26:16,861   valid=500/500 rtt_median=6.0013
+2026-12-22 12:26:16,861 run proto=tcp fault=duplicate size=128 rate=50 rep=1 test_id=70
+2026-12-22 12:26:27,193   valid=500/500 rtt_median=5.3822
+2026-12-22 12:26:27,193 run proto=tcp fault=duplicate size=128 rate=50 rep=2 test_id=71
+2026-12-22 12:26:37,607   valid=500/500 rtt_median=4.6594
+2026-12-22 12:26:37,607 run proto=tcp fault=duplicate size=128 rate=50 rep=3 test_id=72
+2026-12-22 12:26:48,059   valid=500/500 rtt_median=4.042
+2026-12-22 12:26:48,059 run proto=tcp fault=corrupt size=16 rate=10 rep=1 test_id=73
+2026-12-22 12:27:38,574   valid=475/500 rtt_median=3.9247
+2026-12-22 12:27:38,575 run proto=tcp fault=corrupt size=16 rate=10 rep=2 test_id=74
+2026-12-22 12:28:28,950   valid=475/500 rtt_median=4.3826
+2026-12-22 12:28:28,950 run proto=tcp fault=corrupt size=16 rate=10 rep=3 test_id=75
+2026-12-22 12:29:19,330   valid=475/500 rtt_median=4.7877
+2026-12-22 12:29:19,330 run proto=tcp fault=corrupt size=16 rate=50 rep=1 test_id=76
+2026-12-22 12:29:29,640   valid=475/500 rtt_median=3.905
+2026-12-22 12:29:29,640 run proto=tcp fault=corrupt size=16 rate=50 rep=2 test_id=77
+2026-12-22 12:29:40,085   valid=475/500 rtt_median=3.8793
+2026-12-22 12:29:40,085 run proto=tcp fault=corrupt size=16 rate=50 rep=3 test_id=78
+2026-12-22 12:29:50,538   valid=475/500 rtt_median=3.7806
+2026-12-22 12:29:50,539 run proto=tcp fault=corrupt size=64 rate=10 rep=1 test_id=79
+2026-12-22 12:30:41,047   valid=475/500 rtt_median=5.0176
+2026-12-22 12:30:41,048 run proto=tcp fault=corrupt size=64 rate=10 rep=2 test_id=80
+2026-12-22 12:31:31,430   valid=475/500 rtt_median=4.187
+2026-12-22 12:31:31,430 run proto=tcp fault=corrupt size=64 rate=10 rep=3 test_id=81
+2026-12-22 12:32:21,811   valid=475/500 rtt_median=3.8852
+2026-12-22 12:32:21,811 run proto=tcp fault=corrupt size=64 rate=50 rep=1 test_id=82
+2026-12-22 12:32:32,151   valid=475/500 rtt_median=3.7809
+2026-12-22 12:32:32,151 run proto=tcp fault=corrupt size=64 rate=50 rep=2 test_id=83
+2026-12-22 12:32:42,567   valid=475/500 rtt_median=3.5676
+2026-12-22 12:32:42,567 run proto=tcp fault=corrupt size=64 rate=50 rep=3 test_id=84
+2026-12-22 12:32:52,983   valid=475/500 rtt_median=3.9075
+2026-12-22 12:32:52,984 run proto=tcp fault=corrupt size=128 rate=10 rep=1 test_id=85
+2026-12-22 12:33:43,526   valid=475/500 rtt_median=4.572
+2026-12-22 12:33:43,527 run proto=tcp fault=corrupt size=128 rate=10 rep=2 test_id=86
+2026-12-22 12:34:33,743   valid=475/500 rtt_median=5.9795
+2026-12-22 12:34:33,743 run proto=tcp fault=corrupt size=128 rate=10 rep=3 test_id=87
+2026-12-22 12:35:23,981   valid=475/500 rtt_median=6.6477
+2026-12-22 12:35:23,981 run proto=tcp fault=corrupt size=128 rate=50 rep=1 test_id=88
+2026-12-22 12:35:34,305   valid=475/500 rtt_median=4.1021
+2026-12-22 12:35:34,305 run proto=tcp fault=corrupt size=128 rate=50 rep=2 test_id=89
+2026-12-22 12:35:44,710   valid=475/500 rtt_median=4.0725
+2026-12-22 12:35:44,710 run proto=tcp fault=corrupt size=128 rate=50 rep=3 test_id=90
+2026-12-22 12:35:55,175   valid=475/500 rtt_median=4.1145
+2026-12-22 12:35:55,175 run proto=udp fault=none size=16 rate=10 rep=1 test_id=91
+2026-12-22 12:36:45,398   valid=500/500 rtt_median=4.9558
+2026-12-22 12:36:45,398 run proto=udp fault=none size=16 rate=10 rep=2 test_id=92
+2026-12-22 12:37:35,512   valid=500/500 rtt_median=4.2437
+2026-12-22 12:37:35,513 run proto=udp fault=none size=16 rate=10 rep=3 test_id=93
+2026-12-22 12:38:25,858   valid=500/500 rtt_median=4.1357
+2026-12-22 12:38:25,858 run proto=udp fault=none size=16 rate=50 rep=1 test_id=94
+2026-12-22 12:38:36,067   valid=500/500 rtt_median=3.4062
+2026-12-22 12:38:36,069 run proto=udp fault=none size=16 rate=50 rep=2 test_id=95
+2026-12-22 12:38:46,264   valid=500/500 rtt_median=3.1768
+2026-12-22 12:38:46,264 run proto=udp fault=none size=16 rate=50 rep=3 test_id=96
+2026-12-22 12:38:56,457   valid=500/500 rtt_median=3.0677
+2026-12-22 12:38:56,458 run proto=udp fault=none size=64 rate=10 rep=1 test_id=97
+2026-12-22 12:39:46,645   valid=500/500 rtt_median=3.6481
+2026-12-22 12:39:46,645 run proto=udp fault=none size=64 rate=10 rep=2 test_id=98
+2026-12-22 12:40:37,029   valid=500/500 rtt_median=3.6873
+2026-12-22 12:40:37,029 run proto=udp fault=none size=64 rate=10 rep=3 test_id=99
+2026-12-22 12:41:27,158   valid=500/500 rtt_median=8.9592
+2026-12-22 12:41:27,158 run proto=udp fault=none size=64 rate=50 rep=1 test_id=100
+2026-12-22 12:41:37,382   valid=500/500 rtt_median=6.5967
+2026-12-22 12:41:37,383 run proto=udp fault=none size=64 rate=50 rep=2 test_id=101
+2026-12-22 12:41:47,601   valid=500/500 rtt_median=5.8975
+2026-12-22 12:41:47,602 run proto=udp fault=none size=64 rate=50 rep=3 test_id=102
+2026-12-22 12:41:57,807   valid=500/500 rtt_median=5.6942
+2026-12-22 12:41:57,807 run proto=udp fault=none size=128 rate=10 rep=1 test_id=103
+2026-12-22 12:42:47,947   valid=500/500 rtt_median=11.3572
+2026-12-22 12:42:47,947 run proto=udp fault=none size=128 rate=10 rep=2 test_id=104
+2026-12-22 12:43:38,267   valid=500/500 rtt_median=10.3032
+2026-12-22 12:43:38,267 run proto=udp fault=none size=128 rate=10 rep=3 test_id=105
+2026-12-22 12:44:28,395   valid=500/500 rtt_median=14.4508
+2026-12-22 12:44:28,395 run proto=udp fault=none size=128 rate=50 rep=1 test_id=106
+2026-12-22 12:44:38,602   valid=500/500 rtt_median=6.2198
+2026-12-22 12:44:38,602 run proto=udp fault=none size=128 rate=50 rep=2 test_id=107
+2026-12-22 12:44:48,833   valid=500/500 rtt_median=7.4476
+2026-12-22 12:44:48,833 run proto=udp fault=none size=128 rate=50 rep=3 test_id=108
+2026-12-22 12:44:59,043   valid=500/500 rtt_median=7.0935
+2026-12-22 12:44:59,043 run proto=udp fault=omit size=16 rate=10 rep=1 test_id=109
+2026-12-22 12:45:50,184   valid=475/500 rtt_median=6.4651
+2026-12-22 12:45:50,184 run proto=udp fault=omit size=16 rate=10 rep=2 test_id=110
+2026-12-22 12:46:41,466   valid=475/500 rtt_median=8.1312
+2026-12-22 12:46:41,467 run proto=udp fault=omit size=16 rate=10 rep=3 test_id=111
+2026-12-22 12:47:32,585   valid=475/500 rtt_median=6.2969
+2026-12-22 12:47:32,585 run proto=udp fault=omit size=16 rate=50 rep=1 test_id=112
+2026-12-22 12:48:05,341   valid=475/500 rtt_median=4.4672
+2026-12-22 12:48:05,341 run proto=udp fault=omit size=16 rate=50 rep=2 test_id=113
+2026-12-22 12:48:37,362   valid=475/500 rtt_median=4.7331
+2026-12-22 12:48:37,362 run proto=udp fault=omit size=16 rate=50 rep=3 test_id=114
+2026-12-22 12:49:10,992   valid=475/500 rtt_median=5.4301
+2026-12-22 12:49:10,994 run proto=udp fault=omit size=64 rate=10 rep=1 test_id=115
+2026-12-22 12:50:02,112   valid=475/500 rtt_median=9.3124
+2026-12-22 12:50:02,112 run proto=udp fault=omit size=64 rate=10 rep=2 test_id=116
+2026-12-22 12:50:53,337   valid=475/500 rtt_median=11.0537
+2026-12-22 12:50:53,337 run proto=udp fault=omit size=64 rate=10 rep=3 test_id=117
+2026-12-22 12:51:44,446   valid=475/500 rtt_median=9.9191
+2026-12-22 12:51:44,446 run proto=udp fault=omit size=64 rate=50 rep=1 test_id=118
+2026-12-22 12:52:16,107   valid=475/500 rtt_median=4.0061
+2026-12-22 12:52:16,107 run proto=udp fault=omit size=64 rate=50 rep=2 test_id=119
+2026-12-22 12:52:47,739   valid=475/500 rtt_median=4.4072
+2026-12-22 12:52:47,739 run proto=udp fault=omit size=64 rate=50 rep=3 test_id=120
+2026-12-22 12:53:20,039   valid=475/500 rtt_median=4.2962
+2026-12-22 12:53:20,039 run proto=udp fault=omit size=128 rate=10 rep=1 test_id=121
+2026-12-22 12:54:11,243   valid=475/500 rtt_median=6.0278
+2026-12-22 12:54:11,243 run proto=udp fault=omit size=128 rate=10 rep=2 test_id=122
+2026-12-22 12:55:02,488   valid=475/500 rtt_median=5.1828
+2026-12-22 12:55:02,489 run proto=udp fault=omit size=128 rate=10 rep=3 test_id=123
+2026-12-22 12:55:53,603   valid=475/500 rtt_median=4.6004
+2026-12-22 12:55:53,603 run proto=udp fault=omit size=128 rate=50 rep=1 test_id=124
+2026-12-22 12:56:26,846   valid=475/500 rtt_median=3.661
+2026-12-22 12:56:26,846 run proto=udp fault=omit size=128 rate=50 rep=2 test_id=125
+2026-12-22 12:56:58,075   valid=475/500 rtt_median=4.4212
+2026-12-22 12:56:58,075 run proto=udp fault=omit size=128 rate=50 rep=3 test_id=126
+2026-12-22 12:57:29,101   valid=475/500 rtt_median=2.9596
+2026-12-22 12:57:29,102 run proto=udp fault=duplicate size=16 rate=10 rep=1 test_id=127
+2026-12-22 12:58:19,313   valid=500/500 rtt_median=4.9347
+2026-12-22 12:58:19,313 run proto=udp fault=duplicate size=16 rate=10 rep=2 test_id=128
+2026-12-22 12:59:09,431   valid=500/500 rtt_median=3.757
+2026-12-22 12:59:09,431 run proto=udp fault=duplicate size=16 rate=10 rep=3 test_id=129
+2026-12-22 12:59:59,768   valid=500/500 rtt_median=5.336
+2026-12-22 12:59:59,768 run proto=udp fault=duplicate size=16 rate=50 rep=1 test_id=130
+2026-12-22 13:00:09,981   valid=500/500 rtt_median=5.8244
+2026-12-22 13:00:09,982 run proto=udp fault=duplicate size=16 rate=50 rep=2 test_id=131
+2026-12-22 13:00:20,213   valid=500/500 rtt_median=6.7509
+2026-12-22 13:00:20,213 run proto=udp fault=duplicate size=16 rate=50 rep=3 test_id=132
+2026-12-22 13:00:30,421   valid=500/500 rtt_median=6.393
+2026-12-22 13:00:30,421 run proto=udp fault=duplicate size=64 rate=10 rep=1 test_id=133
+2026-12-22 13:01:20,614   valid=500/500 rtt_median=13.5231
+2026-12-22 13:01:20,614 run proto=udp fault=duplicate size=64 rate=10 rep=2 test_id=134
+2026-12-22 13:02:10,970   valid=500/500 rtt_median=13.1423
+2026-12-22 13:02:10,970 run proto=udp fault=duplicate size=64 rate=10 rep=3 test_id=135
+2026-12-22 13:03:01,318   valid=500/500 rtt_median=13.1042
+2026-12-22 13:03:01,318 run proto=udp fault=duplicate size=64 rate=50 rep=1 test_id=136
+2026-12-22 13:03:11,540   valid=500/500 rtt_median=6.0268
+2026-12-22 13:03:11,540 run proto=udp fault=duplicate size=64 rate=50 rep=2 test_id=137
+2026-12-22 13:03:21,824   valid=500/500 rtt_median=8.9808
+2026-12-22 13:03:21,824 run proto=udp fault=duplicate size=64 rate=50 rep=3 test_id=138
+2026-12-22 13:03:32,074   valid=500/500 rtt_median=7.8337
+2026-12-22 13:03:32,074 run proto=udp fault=duplicate size=128 rate=10 rep=1 test_id=139
+2026-12-22 13:04:22,190   valid=500/500 rtt_median=11.773
+2026-12-22 13:04:22,190 run proto=udp fault=duplicate size=128 rate=10 rep=2 test_id=140
+2026-12-22 13:05:12,490   valid=500/500 rtt_median=11.9176
+2026-12-22 13:05:12,490 run proto=udp fault=duplicate size=128 rate=10 rep=3 test_id=141
+2026-12-22 13:06:02,637   valid=500/500 rtt_median=22.0148
+2026-12-22 13:06:02,637 run proto=udp fault=duplicate size=128 rate=50 rep=1 test_id=142
+2026-12-22 13:06:12,860   valid=500/500 rtt_median=4.4123
+2026-12-22 13:06:12,860 run proto=udp fault=duplicate size=128 rate=50 rep=2 test_id=143
+2026-12-22 13:06:23,058   valid=500/500 rtt_median=4.5221
+2026-12-22 13:06:23,059 run proto=udp fault=duplicate size=128 rate=50 rep=3 test_id=144
+2026-12-22 13:06:33,257   valid=500/500 rtt_median=4.4743
+2026-12-22 13:06:33,257 run proto=udp fault=corrupt size=16 rate=10 rep=1 test_id=145
+2026-12-22 13:07:23,474   valid=475/500 rtt_median=10.3198
+2026-12-22 13:07:23,474 run proto=udp fault=corrupt size=16 rate=10 rep=2 test_id=146
+2026-12-22 13:08:13,755   valid=475/500 rtt_median=12.5684
+2026-12-22 13:08:13,756 run proto=udp fault=corrupt size=16 rate=10 rep=3 test_id=147
+2026-12-22 13:09:03,880   valid=475/500 rtt_median=11.5305
+2026-12-22 13:09:03,880 run proto=udp fault=corrupt size=16 rate=50 rep=1 test_id=148
+2026-12-22 13:09:14,087   valid=475/500 rtt_median=6.2803
+2026-12-22 13:09:14,087 run proto=udp fault=corrupt size=16 rate=50 rep=2 test_id=149
+2026-12-22 13:09:24,920   valid=475/500 rtt_median=6.0843
+2026-12-22 13:09:24,920 run proto=udp fault=corrupt size=16 rate=50 rep=3 test_id=150
+2026-12-22 13:09:36,296   valid=475/500 rtt_median=7.9134
+2026-12-22 13:09:36,296 run proto=udp fault=corrupt size=64 rate=10 rep=1 test_id=151
+2026-12-22 13:10:26,488   valid=475/500 rtt_median=16.857
+2026-12-22 13:10:26,490 run proto=udp fault=corrupt size=64 rate=10 rep=2 test_id=152
+2026-12-22 13:11:16,635   valid=475/500 rtt_median=14.7167
+2026-12-22 13:11:16,636 run proto=udp fault=corrupt size=64 rate=10 rep=3 test_id=153
+2026-12-22 13:12:06,929   valid=475/500 rtt_median=15.2086
+2026-12-22 13:12:06,929 run proto=udp fault=corrupt size=64 rate=50 rep=1 test_id=154
+2026-12-22 13:12:18,746   valid=475/500 rtt_median=8.1106
+2026-12-22 13:12:18,746 run proto=udp fault=corrupt size=64 rate=50 rep=2 test_id=155
+2026-12-22 13:12:28,955   valid=475/500 rtt_median=5.5939
+2026-12-22 13:12:28,956 run proto=udp fault=corrupt size=64 rate=50 rep=3 test_id=156
+2026-12-22 13:12:39,185   valid=475/500 rtt_median=5.9403
+2026-12-22 13:12:39,185 run proto=udp fault=corrupt size=128 rate=10 rep=1 test_id=157
+2026-12-22 13:13:29,311   valid=475/500 rtt_median=12.6526
+2026-12-22 13:13:29,311 run proto=udp fault=corrupt size=128 rate=10 rep=2 test_id=158
+2026-12-22 13:14:19,622   valid=475/500 rtt_median=9.6505
+2026-12-22 13:14:19,623 run proto=udp fault=corrupt size=128 rate=10 rep=3 test_id=159
+2026-12-22 13:15:09,749   valid=475/500 rtt_median=10.8545
+2026-12-22 13:15:09,749 run proto=udp fault=corrupt size=128 rate=50 rep=1 test_id=160
+2026-12-22 13:15:19,955   valid=475/500 rtt_median=6.0153
+2026-12-22 13:15:19,955 run proto=udp fault=corrupt size=128 rate=50 rep=2 test_id=161
+2026-12-22 13:15:30,523   valid=475/500 rtt_median=5.3379
+2026-12-22 13:15:30,523 run proto=udp fault=corrupt size=128 rate=50 rep=3 test_id=162
+2026-12-22 13:15:40,780   valid=475/500 rtt_median=5.8288
+2026-12-22 13:15:40,781 run proto=mqtt_qos0 fault=none size=16 rate=10 rep=1 test_id=163
+2026-12-22 13:16:31,977   valid=500/500 rtt_median=16.8914
+2026-12-22 13:16:31,977 run proto=mqtt_qos0 fault=none size=16 rate=10 rep=2 test_id=164
+2026-12-22 13:17:23,029   valid=499/500 rtt_median=14.4672
+2026-12-22 13:17:23,029 run proto=mqtt_qos0 fault=none size=16 rate=10 rep=3 test_id=165
+2026-12-22 13:18:13,979   valid=500/500 rtt_median=14.6621
+2026-12-22 13:18:13,979 run proto=mqtt_qos0 fault=none size=16 rate=50 rep=1 test_id=166
+2026-12-22 13:18:25,030   valid=500/500 rtt_median=12.0987
+2026-12-22 13:18:25,030 run proto=mqtt_qos0 fault=none size=16 rate=50 rep=2 test_id=167
+2026-12-22 13:18:36,327   valid=500/500 rtt_median=11.7958
+2026-12-22 13:18:36,328 run proto=mqtt_qos0 fault=none size=16 rate=50 rep=3 test_id=168
+2026-12-22 13:18:48,194   valid=500/500 rtt_median=11.7709
+2026-12-22 13:18:48,195 run proto=mqtt_qos0 fault=none size=64 rate=10 rep=1 test_id=169
+2026-12-22 13:19:39,416   valid=500/500 rtt_median=16.1053
+2026-12-22 13:19:39,416 run proto=mqtt_qos0 fault=none size=64 rate=10 rep=2 test_id=170
+2026-12-22 13:20:30,394   valid=500/500 rtt_median=19.6286
+2026-12-22 13:20:30,395 run proto=mqtt_qos0 fault=none size=64 rate=10 rep=3 test_id=171
+2026-12-22 13:21:21,629   valid=500/500 rtt_median=15.4041
+2026-12-22 13:21:21,629 run proto=mqtt_qos0 fault=none size=64 rate=50 rep=1 test_id=172
+2026-12-22 13:21:32,837   valid=500/500 rtt_median=12.1045
+2026-12-22 13:21:32,837 run proto=mqtt_qos0 fault=none size=64 rate=50 rep=2 test_id=173
+2026-12-22 13:21:44,168   valid=500/500 rtt_median=12.5129
+2026-12-22 13:21:44,168 run proto=mqtt_qos0 fault=none size=64 rate=50 rep=3 test_id=174
+2026-12-22 13:21:55,382   valid=500/500 rtt_median=11.8107
+2026-12-22 13:21:55,382 run proto=mqtt_qos0 fault=none size=128 rate=10 rep=1 test_id=175
+2026-12-22 13:22:45,691   valid=500/500 rtt_median=14.7498
+2026-12-22 13:22:45,691 run proto=mqtt_qos0 fault=none size=128 rate=10 rep=2 test_id=176
+2026-12-22 13:23:36,809   valid=500/500 rtt_median=14.6802
+2026-12-22 13:23:36,809 run proto=mqtt_qos0 fault=none size=128 rate=10 rep=3 test_id=177
+2026-12-22 13:24:27,925   valid=500/500 rtt_median=17.3133
+2026-12-22 13:24:27,925 run proto=mqtt_qos0 fault=none size=128 rate=50 rep=1 test_id=178
+2026-12-22 13:24:39,810   valid=500/500 rtt_median=12.4918
+2026-12-22 13:24:39,811 run proto=mqtt_qos0 fault=none size=128 rate=50 rep=2 test_id=179
+2026-12-22 13:24:53,206   valid=500/500 rtt_median=13.1525
+2026-12-22 13:24:53,206 run proto=mqtt_qos0 fault=none size=128 rate=50 rep=3 test_id=180
+2026-12-22 13:25:04,903   valid=500/500 rtt_median=12.3215
+2026-12-22 13:25:04,904 run proto=mqtt_qos0 fault=omit size=16 rate=10 rep=1 test_id=181
+2026-12-22 13:25:56,844   valid=475/500 rtt_median=12.9659
+2026-12-22 13:25:56,844 run proto=mqtt_qos0 fault=omit size=16 rate=10 rep=2 test_id=182
+2026-12-22 13:26:48,887   valid=475/500 rtt_median=13.0707
+2026-12-22 13:26:48,887 run proto=mqtt_qos0 fault=omit size=16 rate=10 rep=3 test_id=183
+2026-12-22 13:27:40,988   valid=475/500 rtt_median=13.8228
+2026-12-22 13:27:40,988 run proto=mqtt_qos0 fault=omit size=16 rate=50 rep=1 test_id=184
+2026-12-22 13:28:21,111   valid=475/500 rtt_median=12.9973
+2026-12-22 13:28:21,111 run proto=mqtt_qos0 fault=omit size=16 rate=50 rep=2 test_id=185
+2026-12-22 13:29:01,820   valid=475/500 rtt_median=12.6075
+2026-12-22 13:29:01,820 run proto=mqtt_qos0 fault=omit size=16 rate=50 rep=3 test_id=186
+2026-12-22 13:29:43,074   valid=475/500 rtt_median=12.225
+2026-12-22 13:29:43,074 run proto=mqtt_qos0 fault=omit size=64 rate=10 rep=1 test_id=187
+2026-12-22 13:30:34,953   valid=475/500 rtt_median=12.4108
+2026-12-22 13:30:34,953 run proto=mqtt_qos0 fault=omit size=64 rate=10 rep=2 test_id=188
+2026-12-22 13:31:26,923   valid=475/500 rtt_median=12.8624
+2026-12-22 13:31:26,923 run proto=mqtt_qos0 fault=omit size=64 rate=10 rep=3 test_id=189
+2026-12-22 13:32:18,806   valid=475/500 rtt_median=12.1847
+2026-12-22 13:32:18,807 run proto=mqtt_qos0 fault=omit size=64 rate=50 rep=1 test_id=190
+2026-12-22 13:32:57,913   valid=475/500 rtt_median=11.7913
+2026-12-22 13:32:57,914 run proto=mqtt_qos0 fault=omit size=64 rate=50 rep=2 test_id=191
+2026-12-22 13:33:37,041   valid=475/500 rtt_median=11.4807
+2026-12-22 13:33:37,042 run proto=mqtt_qos0 fault=omit size=64 rate=50 rep=3 test_id=192
+2026-12-22 13:34:16,492   valid=475/500 rtt_median=12.1405
+2026-12-22 13:34:16,493 run proto=mqtt_qos0 fault=omit size=128 rate=10 rep=1 test_id=193
+2026-12-22 13:35:08,391   valid=475/500 rtt_median=12.1425
+2026-12-22 13:35:08,392 run proto=mqtt_qos0 fault=omit size=128 rate=10 rep=2 test_id=194
+2026-12-22 13:36:00,334   valid=475/500 rtt_median=13.2953
+2026-12-22 13:36:00,334 run proto=mqtt_qos0 fault=omit size=128 rate=10 rep=3 test_id=195
+2026-12-22 13:36:52,282   valid=475/500 rtt_median=13.0339
+2026-12-22 13:36:52,282 run proto=mqtt_qos0 fault=omit size=128 rate=50 rep=1 test_id=196
+2026-12-22 13:37:30,809   valid=475/500 rtt_median=11.9443
+2026-12-22 13:37:30,810 run proto=mqtt_qos0 fault=omit size=128 rate=50 rep=2 test_id=197
+2026-12-22 13:38:10,319   valid=475/500 rtt_median=12.239
+2026-12-22 13:38:10,319 run proto=mqtt_qos0 fault=omit size=128 rate=50 rep=3 test_id=198
+2026-12-22 13:38:49,181   valid=475/500 rtt_median=12.2526
+2026-12-22 13:38:49,181 run proto=mqtt_qos0 fault=duplicate size=16 rate=10 rep=1 test_id=199
+2026-12-22 13:39:40,154   valid=500/500 rtt_median=13.763
+2026-12-22 13:39:40,154 run proto=mqtt_qos0 fault=duplicate size=16 rate=10 rep=2 test_id=200
+2026-12-22 13:40:31,216   valid=500/500 rtt_median=12.8165
+2026-12-22 13:40:31,217 run proto=mqtt_qos0 fault=duplicate size=16 rate=10 rep=3 test_id=201
+2026-12-22 13:41:21,426   valid=500/500 rtt_median=13.4314
+2026-12-22 13:41:21,426 run proto=mqtt_qos0 fault=duplicate size=16 rate=50 rep=1 test_id=202
+2026-12-22 13:41:32,547   valid=500/500 rtt_median=12.2599
+2026-12-22 13:41:32,547 run proto=mqtt_qos0 fault=duplicate size=16 rate=50 rep=2 test_id=203
+2026-12-22 13:41:43,953   valid=500/500 rtt_median=12.3992
+2026-12-22 13:41:43,954 run proto=mqtt_qos0 fault=duplicate size=16 rate=50 rep=3 test_id=204
+2026-12-22 13:41:55,079   valid=500/500 rtt_median=11.6474
+2026-12-22 13:41:55,079 run proto=mqtt_qos0 fault=duplicate size=64 rate=10 rep=1 test_id=205
+2026-12-22 13:42:46,068   valid=500/500 rtt_median=12.5449
+2026-12-22 13:42:46,068 run proto=mqtt_qos0 fault=duplicate size=64 rate=10 rep=2 test_id=206
+2026-12-22 13:43:37,097   valid=500/500 rtt_median=13.7472
+2026-12-22 13:43:37,097 run proto=mqtt_qos0 fault=duplicate size=64 rate=10 rep=3 test_id=207
+2026-12-22 13:44:28,121   valid=500/500 rtt_median=13.4669
+2026-12-22 13:44:28,121 run proto=mqtt_qos0 fault=duplicate size=64 rate=50 rep=1 test_id=208
+2026-12-22 13:44:39,185   valid=500/500 rtt_median=11.971
+2026-12-22 13:44:39,185 run proto=mqtt_qos0 fault=duplicate size=64 rate=50 rep=2 test_id=209
+2026-12-22 13:44:50,308   valid=500/500 rtt_median=12.178
+2026-12-22 13:44:50,308 run proto=mqtt_qos0 fault=duplicate size=64 rate=50 rep=3 test_id=210
+2026-12-22 13:45:01,383   valid=500/500 rtt_median=12.1095
+2026-12-22 13:45:01,383 run proto=mqtt_qos0 fault=duplicate size=128 rate=10 rep=1 test_id=211
+2026-12-22 13:45:52,494   valid=500/500 rtt_median=13.541
+2026-12-22 13:45:52,494 run proto=mqtt_qos0 fault=duplicate size=128 rate=10 rep=2 test_id=212
+2026-12-22 13:46:42,773   valid=500/500 rtt_median=15.7012
+2026-12-22 13:46:42,774 run proto=mqtt_qos0 fault=duplicate size=128 rate=10 rep=3 test_id=213
+2026-12-22 13:47:33,958   valid=500/500 rtt_median=14.9792
+2026-12-22 13:47:33,959 run proto=mqtt_qos0 fault=duplicate size=128 rate=50 rep=1 test_id=214
+2026-12-22 13:47:45,098   valid=500/500 rtt_median=12.9574
+2026-12-22 13:47:45,098 run proto=mqtt_qos0 fault=duplicate size=128 rate=50 rep=2 test_id=215
+2026-12-22 13:47:56,172   valid=500/500 rtt_median=12.7025
+2026-12-22 13:47:56,172 run proto=mqtt_qos0 fault=duplicate size=128 rate=50 rep=3 test_id=216
+2026-12-22 13:48:06,630   valid=500/500 rtt_median=12.8482
+2026-12-22 13:48:06,631 run proto=mqtt_qos0 fault=corrupt size=16 rate=10 rep=1 test_id=217
+2026-12-22 13:48:57,713   valid=475/500 rtt_median=13.1439
+2026-12-22 13:48:57,713 run proto=mqtt_qos0 fault=corrupt size=16 rate=10 rep=2 test_id=218
+2026-12-22 13:49:48,774   valid=475/500 rtt_median=12.9814
+2026-12-22 13:49:48,774 run proto=mqtt_qos0 fault=corrupt size=16 rate=10 rep=3 test_id=219
+2026-12-22 13:50:39,724   valid=475/500 rtt_median=13.6739
+2026-12-22 13:50:39,725 run proto=mqtt_qos0 fault=corrupt size=16 rate=50 rep=1 test_id=220
+2026-12-22 13:50:50,775   valid=475/500 rtt_median=11.7702
+2026-12-22 13:50:50,776 run proto=mqtt_qos0 fault=corrupt size=16 rate=50 rep=2 test_id=221
+2026-12-22 13:51:01,826   valid=475/500 rtt_median=12.0158
+2026-12-22 13:51:01,826 run proto=mqtt_qos0 fault=corrupt size=16 rate=50 rep=3 test_id=222
+2026-12-22 13:51:12,172   valid=475/500 rtt_median=12.0611
+2026-12-22 13:51:12,172 run proto=mqtt_qos0 fault=corrupt size=64 rate=10 rep=1 test_id=223
+2026-12-22 13:52:02,552   valid=475/500 rtt_median=13.5304
+2026-12-22 13:52:02,552 run proto=mqtt_qos0 fault=corrupt size=64 rate=10 rep=2 test_id=224
+2026-12-22 13:52:53,652   valid=475/500 rtt_median=13.9755
+2026-12-22 13:52:53,652 run proto=mqtt_qos0 fault=corrupt size=64 rate=10 rep=3 test_id=225
+2026-12-22 13:53:44,948   valid=475/500 rtt_median=13.6876
+2026-12-22 13:53:44,948 run proto=mqtt_qos0 fault=corrupt size=64 rate=50 rep=1 test_id=226
+2026-12-22 13:53:55,998   valid=475/500 rtt_median=11.9914
+2026-12-22 13:53:55,998 run proto=mqtt_qos0 fault=corrupt size=64 rate=50 rep=2 test_id=227
+2026-12-22 13:54:07,004   valid=475/500 rtt_median=11.5378
+2026-12-22 13:54:07,005 run proto=mqtt_qos0 fault=corrupt size=64 rate=50 rep=3 test_id=228
+2026-12-22 13:54:18,018   valid=475/500 rtt_median=11.3695
+2026-12-22 13:54:18,018 run proto=mqtt_qos0 fault=corrupt size=128 rate=10 rep=1 test_id=229
+2026-12-22 13:55:09,135   valid=475/500 rtt_median=14.1578
+2026-12-22 13:55:09,135 run proto=mqtt_qos0 fault=corrupt size=128 rate=10 rep=2 test_id=230
+2026-12-22 13:56:00,128   valid=475/500 rtt_median=13.2314
+2026-12-22 13:56:00,128 run proto=mqtt_qos0 fault=corrupt size=128 rate=10 rep=3 test_id=231
+2026-12-22 13:56:51,107   valid=475/500 rtt_median=12.6844
+2026-12-22 13:56:51,107 run proto=mqtt_qos0 fault=corrupt size=128 rate=50 rep=1 test_id=232
+2026-12-22 13:57:02,165   valid=475/500 rtt_median=11.2673
+2026-12-22 13:57:02,165 run proto=mqtt_qos0 fault=corrupt size=128 rate=50 rep=2 test_id=233
+2026-12-22 13:57:13,227   valid=475/500 rtt_median=11.3191
+2026-12-22 13:57:13,228 run proto=mqtt_qos0 fault=corrupt size=128 rate=50 rep=3 test_id=234
+2026-12-22 13:57:24,282   valid=475/500 rtt_median=11.3212
+2026-12-22 13:57:24,283 run proto=mqtt_qos1 fault=none size=16 rate=10 rep=1 test_id=235
+2026-12-22 13:58:15,305   valid=500/500 rtt_median=16.9627
+2026-12-22 13:58:15,306 run proto=mqtt_qos1 fault=none size=16 rate=10 rep=2 test_id=236
+2026-12-22 13:59:06,284   valid=500/500 rtt_median=17.3579
+2026-12-22 13:59:06,284 run proto=mqtt_qos1 fault=none size=16 rate=10 rep=3 test_id=237
+2026-12-22 13:59:57,320   valid=500/500 rtt_median=16.5687
+2026-12-22 13:59:57,320 run proto=mqtt_qos1 fault=none size=16 rate=50 rep=1 test_id=238
+2026-12-22 14:00:08,392   valid=500/500 rtt_median=16.4854
+2026-12-22 14:00:08,393 run proto=mqtt_qos1 fault=none size=16 rate=50 rep=2 test_id=239
+2026-12-22 14:00:19,935   valid=500/500 rtt_median=18.2051
+2026-12-22 14:00:19,936 run proto=mqtt_qos1 fault=none size=16 rate=50 rep=3 test_id=240
+2026-12-22 14:00:31,461   valid=500/500 rtt_median=18.3833
+2026-12-22 14:00:31,461 run proto=mqtt_qos1 fault=none size=64 rate=10 rep=1 test_id=241
+2026-12-22 14:01:22,398   valid=500/500 rtt_median=17.0086
+2026-12-22 14:01:22,398 run proto=mqtt_qos1 fault=none size=64 rate=10 rep=2 test_id=242
+2026-12-22 14:02:13,390   valid=500/500 rtt_median=16.8863
+2026-12-22 14:02:13,390 run proto=mqtt_qos1 fault=none size=64 rate=10 rep=3 test_id=243
+2026-12-22 14:03:04,371   valid=500/500 rtt_median=16.8869
+2026-12-22 14:03:04,372 run proto=mqtt_qos1 fault=none size=64 rate=50 rep=1 test_id=244
+2026-12-22 14:03:16,788   valid=500/500 rtt_median=18.0699
+2026-12-22 14:03:16,788 run proto=mqtt_qos1 fault=none size=64 rate=50 rep=2 test_id=245
+2026-12-22 14:03:28,968   valid=500/500 rtt_median=17.864
+2026-12-22 14:03:28,969 run proto=mqtt_qos1 fault=none size=64 rate=50 rep=3 test_id=246
+2026-12-22 14:03:40,955   valid=500/500 rtt_median=18.0386
+2026-12-22 14:03:40,955 run proto=mqtt_qos1 fault=none size=128 rate=10 rep=1 test_id=247
+2026-12-22 14:04:31,905   valid=500/500 rtt_median=17.0206
+2026-12-22 14:04:31,905 run proto=mqtt_qos1 fault=none size=128 rate=10 rep=2 test_id=248
+2026-12-22 14:05:22,938   valid=500/500 rtt_median=17.6153
+2026-12-22 14:05:22,938 run proto=mqtt_qos1 fault=none size=128 rate=10 rep=3 test_id=249
+2026-12-22 14:06:13,963   valid=500/500 rtt_median=17.5257
+2026-12-22 14:06:13,963 run proto=mqtt_qos1 fault=none size=128 rate=50 rep=1 test_id=250
+2026-12-22 14:06:25,722   valid=500/500 rtt_median=18.3212
+2026-12-22 14:06:25,722 run proto=mqtt_qos1 fault=none size=128 rate=50 rep=2 test_id=251
+2026-12-22 14:06:38,018   valid=500/500 rtt_median=18.3578
+2026-12-22 14:06:38,019 run proto=mqtt_qos1 fault=none size=128 rate=50 rep=3 test_id=252
+2026-12-22 14:06:50,375   valid=500/500 rtt_median=18.1903
+2026-12-22 14:06:50,375 run proto=mqtt_qos1 fault=omit size=16 rate=10 rep=1 test_id=253
+2026-12-22 14:07:42,261   valid=475/500 rtt_median=18.4108
+2026-12-22 14:07:42,261 run proto=mqtt_qos1 fault=omit size=16 rate=10 rep=2 test_id=254
+2026-12-22 14:08:34,112   valid=475/500 rtt_median=18.2209
+2026-12-22 14:08:34,112 run proto=mqtt_qos1 fault=omit size=16 rate=10 rep=3 test_id=255
+2026-12-22 14:09:26,024   valid=475/500 rtt_median=18.3414
+2026-12-22 14:09:26,024 run proto=mqtt_qos1 fault=omit size=16 rate=50 rep=1 test_id=256
+2026-12-22 14:10:06,566   valid=475/500 rtt_median=18.4483
+2026-12-22 14:10:06,566 run proto=mqtt_qos1 fault=omit size=16 rate=50 rep=2 test_id=257
+2026-12-22 14:10:47,143   valid=475/500 rtt_median=18.3855
+2026-12-22 14:10:47,143 run proto=mqtt_qos1 fault=omit size=16 rate=50 rep=3 test_id=258
+2026-12-22 14:11:27,663   valid=475/500 rtt_median=18.7276
+2026-12-22 14:11:27,663 run proto=mqtt_qos1 fault=omit size=64 rate=10 rep=1 test_id=259
+2026-12-22 14:12:19,598   valid=475/500 rtt_median=18.8039
+2026-12-22 14:12:19,598 run proto=mqtt_qos1 fault=omit size=64 rate=10 rep=2 test_id=260
+2026-12-22 14:13:11,481   valid=475/500 rtt_median=18.985
+2026-12-22 14:13:11,481 run proto=mqtt_qos1 fault=omit size=64 rate=10 rep=3 test_id=261
+2026-12-22 14:14:03,406   valid=475/500 rtt_median=18.5447
+2026-12-22 14:14:03,407 run proto=mqtt_qos1 fault=omit size=64 rate=50 rep=1 test_id=262
+2026-12-22 14:14:43,357   valid=475/500 rtt_median=18.5874
+2026-12-22 14:14:43,357 run proto=mqtt_qos1 fault=omit size=64 rate=50 rep=2 test_id=263
+2026-12-22 14:15:24,177   valid=475/500 rtt_median=18.3997
+2026-12-22 14:15:24,178 run proto=mqtt_qos1 fault=omit size=64 rate=50 rep=3 test_id=264
+2026-12-22 14:16:05,411   valid=475/500 rtt_median=19.046
+2026-12-22 14:16:05,412 run proto=mqtt_qos1 fault=omit size=128 rate=10 rep=1 test_id=265
+2026-12-22 14:16:57,261   valid=475/500 rtt_median=18.269
+2026-12-22 14:16:57,261 run proto=mqtt_qos1 fault=omit size=128 rate=10 rep=2 test_id=266
+2026-12-22 14:17:49,105   valid=475/500 rtt_median=18.0522
+2026-12-22 14:17:49,105 run proto=mqtt_qos1 fault=omit size=128 rate=10 rep=3 test_id=267
+2026-12-22 14:18:40,949   valid=475/500 rtt_median=17.9933
+2026-12-22 14:18:40,949 run proto=mqtt_qos1 fault=omit size=128 rate=50 rep=1 test_id=268
+2026-12-22 14:19:22,005   valid=475/500 rtt_median=18.189
+2026-12-22 14:19:22,006 run proto=mqtt_qos1 fault=omit size=128 rate=50 rep=2 test_id=269
+2026-12-22 14:20:01,629   valid=475/500 rtt_median=18.1716
+2026-12-22 14:20:01,630 run proto=mqtt_qos1 fault=omit size=128 rate=50 rep=3 test_id=270
+2026-12-22 14:20:41,828   valid=475/500 rtt_median=18.3877
+2026-12-22 14:20:41,828 run proto=mqtt_qos1 fault=duplicate size=16 rate=10 rep=1 test_id=271
+2026-12-22 14:21:32,780   valid=500/500 rtt_median=17.6409
+2026-12-22 14:21:32,780 run proto=mqtt_qos1 fault=duplicate size=16 rate=10 rep=2 test_id=272
+2026-12-22 14:22:23,019   valid=500/500 rtt_median=17.7173
+2026-12-22 14:22:23,019 run proto=mqtt_qos1 fault=duplicate size=16 rate=10 rep=3 test_id=273
+2026-12-22 14:23:13,959   valid=500/500 rtt_median=16.6936
+2026-12-22 14:23:13,959 run proto=mqtt_qos1 fault=duplicate size=16 rate=50 rep=1 test_id=274
+2026-12-22 14:23:29,481   valid=500/500 rtt_median=18.5326
+2026-12-22 14:23:29,482 run proto=mqtt_qos1 fault=duplicate size=16 rate=50 rep=2 test_id=275
+2026-12-22 14:23:44,821   valid=500/500 rtt_median=18.1683
+2026-12-22 14:23:44,821 run proto=mqtt_qos1 fault=duplicate size=16 rate=50 rep=3 test_id=276
+2026-12-22 14:24:02,207   valid=500/500 rtt_median=18.4901
+2026-12-22 14:24:02,207 run proto=mqtt_qos1 fault=duplicate size=64 rate=10 rep=1 test_id=277
+2026-12-22 14:24:53,345   valid=500/500 rtt_median=15.9888
+2026-12-22 14:24:53,345 run proto=mqtt_qos1 fault=duplicate size=64 rate=10 rep=2 test_id=278
+2026-12-22 14:25:44,331   valid=500/500 rtt_median=16.9796
+2026-12-22 14:25:44,332 run proto=mqtt_qos1 fault=duplicate size=64 rate=10 rep=3 test_id=279
+2026-12-22 14:26:35,310   valid=500/500 rtt_median=17.192
+2026-12-22 14:26:35,312 run proto=mqtt_qos1 fault=duplicate size=64 rate=50 rep=1 test_id=280
+2026-12-22 14:26:50,753   valid=500/500 rtt_median=18.2325
+2026-12-22 14:26:50,753 run proto=mqtt_qos1 fault=duplicate size=64 rate=50 rep=2 test_id=281
+2026-12-22 14:27:05,947   valid=500/500 rtt_median=18.4242
+2026-12-22 14:27:05,947 run proto=mqtt_qos1 fault=duplicate size=64 rate=50 rep=3 test_id=282
+2026-12-22 14:27:21,228   valid=500/500 rtt_median=18.4511
+2026-12-22 14:27:21,228 run proto=mqtt_qos1 fault=duplicate size=128 rate=10 rep=1 test_id=283
+2026-12-22 14:28:12,188   valid=500/500 rtt_median=17.6923
+2026-12-22 14:28:12,188 run proto=mqtt_qos1 fault=duplicate size=128 rate=10 rep=2 test_id=284
+2026-12-22 14:29:02,389   valid=500/500 rtt_median=17.858
+2026-12-22 14:29:02,389 run proto=mqtt_qos1 fault=duplicate size=128 rate=10 rep=3 test_id=285
+2026-12-22 14:29:52,759   valid=500/500 rtt_median=17.0642
+2026-12-22 14:29:52,760 run proto=mqtt_qos1 fault=duplicate size=128 rate=50 rep=1 test_id=286
+2026-12-22 14:30:15,407   valid=499/500 rtt_median=19.1234
+2026-12-22 14:30:15,408 run proto=mqtt_qos1 fault=duplicate size=128 rate=50 rep=2 test_id=287
+2026-12-22 14:30:31,871   valid=500/500 rtt_median=19.0703
+2026-12-22 14:30:31,871 run proto=mqtt_qos1 fault=duplicate size=128 rate=50 rep=3 test_id=288
+2026-12-22 14:30:49,891   valid=500/500 rtt_median=19.4819
+2026-12-22 14:30:49,891 run proto=mqtt_qos1 fault=corrupt size=16 rate=10 rep=1 test_id=289
+2026-12-22 14:31:40,980   valid=475/500 rtt_median=16.919
+2026-12-22 14:31:40,980 run proto=mqtt_qos1 fault=corrupt size=16 rate=10 rep=2 test_id=290
+2026-12-22 14:32:32,010   valid=475/500 rtt_median=18.0137
+2026-12-22 14:32:32,010 run proto=mqtt_qos1 fault=corrupt size=16 rate=10 rep=3 test_id=291
+2026-12-22 14:33:23,010   valid=475/500 rtt_median=19.2063
+2026-12-22 14:33:23,010 run proto=mqtt_qos1 fault=corrupt size=16 rate=50 rep=1 test_id=292
+2026-12-22 14:33:38,153   valid=475/500 rtt_median=20.046
+2026-12-22 14:33:38,153 run proto=mqtt_qos1 fault=corrupt size=16 rate=50 rep=2 test_id=293
+2026-12-22 14:33:49,906   valid=475/500 rtt_median=18.7466
+2026-12-22 14:33:49,907 run proto=mqtt_qos1 fault=corrupt size=16 rate=50 rep=3 test_id=294
+2026-12-22 14:34:03,245   valid=475/500 rtt_median=19.2622
+2026-12-22 14:34:03,246 run proto=mqtt_qos1 fault=corrupt size=64 rate=10 rep=1 test_id=295
+2026-12-22 14:34:54,223   valid=475/500 rtt_median=18.089
+2026-12-22 14:34:54,224 run proto=mqtt_qos1 fault=corrupt size=64 rate=10 rep=2 test_id=296
+2026-12-22 14:35:45,158   valid=475/500 rtt_median=18.8796
+2026-12-22 14:35:45,159 run proto=mqtt_qos1 fault=corrupt size=64 rate=10 rep=3 test_id=297
+2026-12-22 14:36:36,208   valid=475/500 rtt_median=15.4751
+2026-12-22 14:36:36,209 run proto=mqtt_qos1 fault=corrupt size=64 rate=50 rep=1 test_id=298
+2026-12-22 14:36:49,192   valid=475/500 rtt_median=17.7827
+2026-12-22 14:36:49,192 run proto=mqtt_qos1 fault=corrupt size=64 rate=50 rep=2 test_id=299
+2026-12-22 14:37:01,141   valid=475/500 rtt_median=17.6854
+2026-12-22 14:37:01,141 run proto=mqtt_qos1 fault=corrupt size=64 rate=50 rep=3 test_id=300
+2026-12-22 14:37:13,285   valid=475/500 rtt_median=18.5596
+2026-12-22 14:37:13,285 run proto=mqtt_qos1 fault=corrupt size=128 rate=10 rep=1 test_id=301
+2026-12-22 14:38:03,420   valid=475/500 rtt_median=13.5174
+2026-12-22 14:38:03,420 run proto=mqtt_qos1 fault=corrupt size=128 rate=10 rep=2 test_id=302
+2026-12-22 14:38:54,371   valid=475/500 rtt_median=14.822
+2026-12-22 14:38:54,371 run proto=mqtt_qos1 fault=corrupt size=128 rate=10 rep=3 test_id=303
+2026-12-22 14:39:45,504   valid=475/500 rtt_median=13.4476
+2026-12-22 14:39:45,504 run proto=mqtt_qos1 fault=corrupt size=128 rate=50 rep=1 test_id=304
+2026-12-22 14:39:57,822   valid=475/500 rtt_median=17.8905
+2026-12-22 14:39:57,822 run proto=mqtt_qos1 fault=corrupt size=128 rate=50 rep=2 test_id=305
+2026-12-22 14:40:08,691   valid=475/500 rtt_median=14.989
+2026-12-22 14:40:08,691 run proto=mqtt_qos1 fault=corrupt size=128 rate=50 rep=3 test_id=306
+2026-12-22 14:40:19,138   valid=475/500 rtt_median=14.1168
+2026-12-22 14:40:19,139 run proto=modbus_tcp fault=none size=16 rate=10 rep=1 test_id=307
+2026-12-22 14:41:09,523   valid=500/500 rtt_median=14.6104
+2026-12-22 14:41:09,523 run proto=modbus_tcp fault=none size=16 rate=10 rep=2 test_id=308
+2026-12-22 14:41:59,616   valid=500/500 rtt_median=15.3313
+2026-12-22 14:41:59,616 run proto=modbus_tcp fault=none size=16 rate=10 rep=3 test_id=309
+2026-12-22 14:42:49,671   valid=500/500 rtt_median=14.3489
+2026-12-22 14:42:49,672 run proto=modbus_tcp fault=none size=16 rate=50 rep=1 test_id=310
+2026-12-22 14:42:59,671   valid=500/500 rtt_median=12.8631
+2026-12-22 14:42:59,671 run proto=modbus_tcp fault=none size=16 rate=50 rep=2 test_id=311
+2026-12-22 14:43:09,700   valid=500/500 rtt_median=13.9022
+2026-12-22 14:43:09,700 run proto=modbus_tcp fault=none size=16 rate=50 rep=3 test_id=312
+2026-12-22 14:43:19,700   valid=500/500 rtt_median=13.7443
+2026-12-22 14:43:19,700 run proto=modbus_tcp fault=none size=64 rate=10 rep=1 test_id=313
+2026-12-22 14:44:09,854   valid=500/500 rtt_median=14.44
+2026-12-22 14:44:09,854 run proto=modbus_tcp fault=none size=64 rate=10 rep=2 test_id=314
+2026-12-22 14:44:59,780   valid=500/500 rtt_median=16.3804
+2026-12-22 14:44:59,780 run proto=modbus_tcp fault=none size=64 rate=10 rep=3 test_id=315
+2026-12-22 14:45:49,776   valid=500/500 rtt_median=21.6995
+2026-12-22 14:45:49,776 run proto=modbus_tcp fault=none size=64 rate=50 rep=1 test_id=316
+2026-12-22 14:45:59,799   valid=500/500 rtt_median=14.5874
+2026-12-22 14:45:59,799 run proto=modbus_tcp fault=none size=64 rate=50 rep=2 test_id=317
+2026-12-22 14:46:09,846   valid=500/500 rtt_median=14.4969
+2026-12-22 14:46:09,847 run proto=modbus_tcp fault=none size=64 rate=50 rep=3 test_id=318
+2026-12-22 14:46:21,431   valid=500/500 rtt_median=15.7536
+2026-12-22 14:46:21,431 run proto=modbus_tcp fault=none size=128 rate=10 rep=1 test_id=319
+2026-12-22 14:47:11,455   valid=500/500 rtt_median=17.563
+2026-12-22 14:47:11,455 run proto=modbus_tcp fault=none size=128 rate=10 rep=2 test_id=320
+2026-12-22 14:48:01,379   valid=500/500 rtt_median=19.1378
+2026-12-22 14:48:01,380 run proto=modbus_tcp fault=none size=128 rate=10 rep=3 test_id=321

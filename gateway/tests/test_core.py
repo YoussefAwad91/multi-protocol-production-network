@@ -111,7 +111,10 @@ class ConfigTests(unittest.TestCase):
     def test_shipped_config_is_valid(self):
         cfg = load_config(CONFIG)
         self.assertEqual(cfg.network.tcp_port, 5000)
+        self.assertEqual(cfg.network.udp_port, 5001)
         self.assertEqual(cfg.serial.baud, 115200)
+        self.assertEqual(cfg.network.b_transport, "tcp")
+        self.assertEqual(cfg.mqtt.username, "mct431-gateway")
 
     def test_out_of_range_value_names_the_key(self):
         raw = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -141,6 +144,11 @@ class ConfigTests(unittest.TestCase):
         with self.assertRaises(ConfigError):
             load_config(self._write(raw))
 
+    def test_udp_is_a_supported_b_transport(self):
+        raw = json.loads(CONFIG.read_text(encoding="utf-8"))
+        raw["network"]["b_transport"] = "udp"
+        self.assertEqual(load_config(self._write(raw)).network.b_transport, "udp")
+
 
 class BatchParamTests(unittest.TestCase):
     def test_all_fields_required(self):
@@ -154,6 +162,10 @@ class BatchParamTests(unittest.TestCase):
     def test_valid(self):
         bp = BatchParams.from_mapping({"target": 3, "cycle_ms": 100, "insp_ms": 100, "N": 4, "K": 3})
         self.assertEqual(bp.N, 4)
+
+    def test_inspection_can_be_faster_than_production(self):
+        bp = BatchParams.from_mapping({"target": 3, "cycle_ms": 100, "insp_ms": 20, "N": 4, "K": 3})
+        self.assertEqual(bp.insp_ms, 20)
 
 
 class CounterTests(unittest.TestCase):

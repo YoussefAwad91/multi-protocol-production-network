@@ -20,6 +20,10 @@
 #include "lwip/sockets.h"
 #include "common.h"
 #include "nvs_flash.h"
+#include "nvs.h"
+#include "mqtt_client.h"
+#include "tls_psk_mqtt.h"
+#include "bench_regs.h"
 
 static const char* TAG = "MCT_B";
 static constexpr size_t kMaxFrame = 4096;
@@ -47,6 +51,11 @@ struct Args {
 static Record s_records[kSlots];
 static int s_next_slot = 0;
 static bool s_configured = false;
+enum class InspectionTransport : uint8_t { TCP, MQTT, MODBUS };
+static InspectionTransport s_transport = InspectionTransport::TCP;
+static esp_mqtt_client_handle_t s_mqtt = nullptr;
+static common::BenchRegisters* s_modbus_regs = nullptr;
+static uint16_t s_modbus_pending_seq = 0;
 static uint32_t s_N = 0, s_K = 0, s_insp_ms = 0;
 static char s_busy_jid[16] = "";
 static char s_session[24] = "";
@@ -85,13 +94,30 @@ static bool send_obj(cJSON* msg) {
     const size_t len = std::strlen(text);
     bool ok = false;
     if (len <= kMaxFrame) {
-        const uint8_t header[4] = {static_cast<uint8_t>(len >> 24), static_cast<uint8_t>(len >> 16),
-                                   static_cast<uint8_t>(len >> 8), static_cast<uint8_t>(len)};
-        xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
-        if (s_sock >= 0) {
-            ok = send_all(s_sock, header, 4) && send_all(s_sock, reinterpret_cast<const uint8_t*>(text), len);
+        if (s_transport == InspectionTransport::TCP) {
+            const uint8_t header[4] = {static_cast<uint8_t>(len >> 24), static_cast<uint8_t>(len >> 16),
+                                       static_cast<uint8_t>(len >> 8), static_cast<uint8_t>(len)};
+            xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+            if (s_sock >= 0) {
+                ok = send_all(s_sock, header, 4) && send_all(s_sock, reinterpret_cast<const uint8_t*>(text), len);
+            }
+            xSemaphoreGive(s_tx_mutex);
+        } else if (s_transport == InspectionTransport::MQTT) {
+            xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+            if (s_mqtt != nullptr) {
+                ok = esp_mqtt_client_publish(s_mqtt, CONFIG_MQTT_PRODUCTION_STATUS_TOPIC,
+                                             text, static_cast<int>(len), 1, 0) >= 0;
+            }
+            xSemaphoreGive(s_tx_mutex);
+        } else if (s_transport == InspectionTransport::MODBUS) {
+            xSemaphoreTake(s_state_mutex, portMAX_DELAY);
+            if (s_modbus_regs != nullptr && s_modbus_pending_seq != 0) {
+                ok = s_modbus_regs->set_response(s_modbus_pending_seq,
+                                                 reinterpret_cast<const uint8_t*>(text),
+                                                 static_cast<uint16_t>(len));
+            }
+            xSemaphoreGive(s_state_mutex);
         }
-        xSemaphoreGive(s_tx_mutex);
     }
     cJSON_free(text);
     return ok;
@@ -374,6 +400,128 @@ static void wifi_event_handler(void*, esp_event_base_t base, int32_t id, void*) 
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         xEventGroupSetBits(s_wifi_events, kGotIpBit);
     }
+
+    static void mqtt_event_handler(void*, esp_event_base_t, int32_t event_id, void* event_data) {
+        auto* e = static_cast<esp_mqtt_event_handle_t>(event_data);
+        if (event_id == MQTT_EVENT_CONNECTED) {
+            esp_mqtt_client_subscribe(e->client, CONFIG_MQTT_PRODUCTION_COMMAND_TOPIC, 1);
+            cJSON* hello = envelope("hello");
+            cJSON_AddStringToObject(hello, "dev", "B");
+            send_obj(hello);
+            ESP_LOGI(TAG, "MQTT production transport connected");
+        } else if (event_id == MQTT_EVENT_DATA) {
+            const char* topic = e->topic;
+            if (e->topic_len == std::strlen(CONFIG_MQTT_PRODUCTION_COMMAND_TOPIC) &&
+                std::memcmp(topic, CONFIG_MQTT_PRODUCTION_COMMAND_TOPIC, e->topic_len) == 0) {
+                handle_message(e->data, static_cast<size_t>(e->data_len));
+            }
+        }
+    }
+
+    static void mqtt_transport_start() {
+        nvs_handle_t handle;
+        char identity[40] = {0};
+        char key[136] = {0};
+        size_t id_len = sizeof identity, key_len = sizeof key;
+        if (nvs_open("station", NVS_READONLY, &handle) != ESP_OK) {
+            ESP_LOGE(TAG, "MQTT transport: station NVS namespace missing");
+            return;
+        }
+        const bool have_id = nvs_get_str(handle, "psk_id", identity, &id_len) == ESP_OK;
+        const bool have_key = nvs_get_str(handle, "psk_key", key, &key_len) == ESP_OK;
+        nvs_close(handle);
+        if (!have_id || !have_key) {
+            ESP_LOGE(TAG, "MQTT transport: PSK credentials missing");
+            return;
+        }
+        if (tls_psk_mqtt_start(CONFIG_MQTT_BROKER_URI, identity, key, &s_mqtt) != ESP_OK) {
+            ESP_LOGE(TAG, "MQTT transport: TLS-PSK client start failed");
+            return;
+        }
+        esp_mqtt_client_register_event(s_mqtt, MQTT_EVENT_ANY, mqtt_event_handler, nullptr);
+    }
+
+    static bool modbus_recv_exact(int sock, uint8_t* buf, size_t len) {
+        size_t got = 0;
+        while (got < len) {
+            const int n = recv(sock, buf + got, len - got, 0);
+            if (n <= 0) return false;
+            got += static_cast<size_t>(n);
+        }
+        return true;
+    }
+
+    static int modbus_listen_on(uint16_t port) {
+        const int sock = socket(AF_INET, SOCK_STREAM, IPPROTO_IP);
+        if (sock < 0) return -1;
+        int one = 1;
+        setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+        sockaddr_in addr{};
+        addr.sin_family = AF_INET;
+        addr.sin_port = htons(port);
+        addr.sin_addr.s_addr = htonl(INADDR_ANY);
+        if (bind(sock, reinterpret_cast<sockaddr*>(&addr), sizeof addr) != 0 || listen(sock, 1) != 0) {
+            close(sock);
+            return -1;
+        }
+        return sock;
+    }
+
+    static void modbus_transport_task(void*) {
+        static common::BenchRegisters regs;
+        s_modbus_regs = &regs;
+        static uint8_t pdu[260];
+        static uint8_t resp[260];
+        static uint8_t frame[263];
+        const int server = modbus_listen_on(CONFIG_MODBUS_PRODUCTION_PORT);
+        if (server < 0) {
+            ESP_LOGE(TAG, "Modbus transport: cannot listen on port %d", CONFIG_MODBUS_PRODUCTION_PORT);
+            vTaskDelete(nullptr);
+        }
+        uint16_t last_seq = 0;
+        for (;;) {
+            const int client = accept(server, nullptr, nullptr);
+            if (client < 0) continue;
+            int one = 1;
+            setsockopt(client, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
+            for (;;) {
+                uint8_t mbap[7];
+                if (!modbus_recv_exact(client, mbap, sizeof mbap)) break;
+                const uint16_t proto = static_cast<uint16_t>((mbap[2] << 8) | mbap[3]);
+                const uint16_t len = static_cast<uint16_t>((mbap[4] << 8) | mbap[5]);
+                if (proto != 0 || len < 2 || len > 254) break;
+                if (!modbus_recv_exact(client, pdu, len - 1u)) break;
+                if (mbap[6] != CONFIG_MODBUS_UNIT_ID) continue;
+                const size_t rlen = regs.handle_pdu(pdu, len - 1u, resp, sizeof resp);
+                if (rlen == 0) continue;
+                const uint16_t out_len = static_cast<uint16_t>(rlen + 1);
+                std::memcpy(frame, mbap, 4);
+                frame[4] = static_cast<uint8_t>(out_len >> 8);
+                frame[5] = static_cast<uint8_t>(out_len & 0xFF);
+                frame[6] = mbap[6];
+                std::memcpy(frame + 7, resp, rlen);
+                if (!send_all(client, frame, 7 + rlen)) break;
+
+                const uint16_t seq = regs.reg(common::modbus_map::CMD_SEQ);
+                if (seq != 0 && seq != last_seq) {
+                    last_seq = seq;
+                    const uint16_t json_len = regs.reg(common::modbus_map::CMD_LEN);
+                    uint8_t json[kMaxFrame];
+                    size_t copied = 0;
+                    if (json_len <= kMaxFrame) {
+                        for (uint16_t i = 0; i < json_len; i += 2) {
+                            const uint16_t word = regs.reg(static_cast<uint16_t>(common::modbus_map::CMD_DATA + i / 2));
+                            json[copied++] = static_cast<uint8_t>(word >> 8);
+                            if (copied < json_len) json[copied++] = static_cast<uint8_t>(word & 0xFF);
+                        }
+                        s_modbus_pending_seq = seq;
+                        handle_message(reinterpret_cast<const char*>(json), json_len);
+                    }
+                }
+            }
+            close(client);
+        }
+    }
 }
 
 static void wifi_start_station() {
@@ -400,12 +548,39 @@ extern "C" void app_main(void) {
         err = nvs_flash_init();
     }
     ESP_ERROR_CHECK(err);
+    nvs_handle_t handle;
+    char transport[16] = {0};
+    size_t transport_len = sizeof transport;
+    if (nvs_open("station", NVS_READONLY, &handle) == ESP_OK) {
+        if (nvs_get_str(handle, "transport", transport, &transport_len) == ESP_OK) {
+            if (std::strcmp(transport, "mqtt") == 0) s_transport = InspectionTransport::MQTT;
+            else if (std::strcmp(transport, "modbus") == 0) s_transport = InspectionTransport::MODBUS;
+            else s_transport = InspectionTransport::TCP;
+        }
+        nvs_close(handle);
+    }
+#if defined(CONFIG_INSPECTION_TRANSPORT_MQTT)
+    if (transport_len == sizeof transport && transport[0] == '\0') s_transport = InspectionTransport::MQTT;
+#elif defined(CONFIG_INSPECTION_TRANSPORT_MODBUS)
+    if (transport_len == sizeof transport && transport[0] == '\0') s_transport = InspectionTransport::MODBUS;
+#else
+    if (transport_len == sizeof transport && transport[0] == '\0') s_transport = InspectionTransport::TCP;
+#endif
+    ESP_LOGI(TAG, "production transport=%s",
+             s_transport == InspectionTransport::MQTT ? "mqtt" :
+             s_transport == InspectionTransport::MODBUS ? "modbus" : "tcp");
     s_wifi_events = xEventGroupCreate();
     s_tx_mutex = xSemaphoreCreateMutex();
     s_state_mutex = xSemaphoreCreateMutex();
     std::snprintf(s_session, sizeof s_session, "B-%08X", static_cast<unsigned>(esp_random()));
     ESP_LOGI(TAG, "boot session %s", s_session);
     wifi_start_station();
-    xTaskCreate(network_task, "net", 8192, nullptr, 5, nullptr);
+    if (s_transport == InspectionTransport::TCP) {
+        xTaskCreate(network_task, "net", 8192, nullptr, 5, nullptr);
+    } else if (s_transport == InspectionTransport::MQTT) {
+        mqtt_transport_start();
+    } else {
+        xTaskCreate(modbus_transport_task, "net_modbus", 8192, nullptr, 5, nullptr);
+    }
     xTaskCreate(heartbeat_task, "hb", 4096, nullptr, 4, nullptr);
 }

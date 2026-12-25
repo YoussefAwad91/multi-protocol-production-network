@@ -7,6 +7,7 @@ written concurrently. Files (relative to storage.dir):
     comm.jsonl         every application message in and out, with message IDs
     serial_raw.jsonl   raw SLIP/ATR frames (hex) and decoded serial messages
     diag.jsonl         diagnostics: invalid input, retries, disconnects, errors
+    security.jsonl     rejected or unauthorized application commands
     batches/<id>.json  final batch reports (atomic write)
 """
 
@@ -27,6 +28,7 @@ _STREAM_FILES = {
     "comm": "comm.jsonl",
     "serial_raw": "serial_raw.jsonl",
     "diag": "diag.jsonl",
+    "security": "security.jsonl",
 }
 
 

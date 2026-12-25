@@ -21,12 +21,12 @@ int main() {
     CHECK(!common::role_uses_wifi(Role::Unset));
     using common::Transport;
     CHECK(common::parse_transport("tcp") == Transport::Tcp);
+    CHECK(common::parse_transport("udp") == Transport::Udp);
     CHECK(common::parse_transport("mqtt") == Transport::Mqtt);
     CHECK(common::parse_transport("modbus") == Transport::Modbus);
     CHECK(common::parse_transport("") == Transport::Unset);
     CHECK(common::parse_transport(nullptr) == Transport::Unset);
     CHECK(common::parse_transport("TCP") == Transport::Invalid);  // case-sensitive on purpose
-    CHECK(common::parse_transport("udp") == Transport::Invalid);  // UDP is benchmark-only
     CHECK(common::parse_transport("tcp ") == Transport::Invalid);
     if (failures == 0) std::printf("role_test: all checks passed\n");
     return failures == 0 ? 0 : 1;

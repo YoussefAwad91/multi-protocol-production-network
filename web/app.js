@@ -5,12 +5,34 @@
   const parts = new Map();          // pid -> { status }
   let socket = null;
   let base = "";                    // "" = same origin as this page
+  let latestSnapshot = null;
 
   function resolveBase() {
     const saved = localStorage.getItem("gateway") || "";
     $("server").value = saved;
     base = saved ? `http://${saved}` : "";
     return saved ? `ws://${saved}/ws` : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`;
+  }
+
+  function updateTransportControls() {
+    if (!latestSnapshot) return;
+    if (!$("b-transport") || !$("modbus-host") || !$("apply-transport")) return;
+    const transport = latestSnapshot.transport || {};
+    $("b-transport").disabled = latestSnapshot.state !== "Idle" || !!transport.pending;
+    $("modbus-host").disabled = latestSnapshot.state !== "Idle" || !!transport.pending;
+    $("apply-transport").disabled = latestSnapshot.state !== "Idle" || !!transport.pending ||
+      !latestSnapshot.devices.B.connected ||
+      ($("b-transport").value === "modbus" && !$("modbus-host").value.trim());
+  }
+
+  async function loadNetworkConfig() {
+    try {
+      const config = await api("GET", "/api/config");
+      if ($("modbus-host")) $("modbus-host").value = config.network.modbus_host || "";
+      updateTransportControls();
+    } catch (e) {
+      log(`cannot load network configuration: ${e.message}`, "warn");
+    }
   }
 
   function log(text, cls = "") {
@@ -38,6 +60,7 @@
 
   // ---------- rendering -------------------------------------------------
   function renderSnapshot(s) {
+    latestSnapshot = s;
     $("state").textContent = s.state;
     $("state").className = `state ${s.state}`;
     const fault = s.fault;
@@ -57,6 +80,17 @@
     $("st-b").classList.toggle("active", !!s.inflight);
     renderDevices(s.devices);
     renderMetrics(s.metrics);
+    const transport = s.transport || { current: "tcp", pending: null };
+    if ($("b-transport")) {
+      $("b-transport").value = transport.pending || transport.current;
+      $("transport-status").textContent = transport.pending
+        ? `Switching ESP32 B to ${transport.pending.toUpperCase()}…`
+        : `Current: ${transport.current.toUpperCase()}. Switch is allowed while idle and reboots ESP32 B.`;
+      $("modbus-host-field").classList.toggle("hidden", $("b-transport").value !== "modbus");
+      $("b-transport").disabled = s.state !== "Idle" || !!transport.pending;
+      if ($("modbus-host")) $("modbus-host").disabled = s.state !== "Idle" || !!transport.pending;
+    }
+    updateTransportControls();
     parts.clear();
     for (const item of s.queue.items) parts.set(item.pid, { status: item.status });
     renderParts();
@@ -67,7 +101,8 @@
     $("devices").innerHTML = "";
     for (const [name, d] of Object.entries(devs)) {
       const li = document.createElement("li");
-      const label = name === "A" ? "ESP32 A (serial)" : "ESP32 B (TCP)";
+      const bTransport = $("b-transport")?.value?.toUpperCase() || "TCP";
+      const label = name === "A" ? "ESP32 A (serial)" : `ESP32 B (${bTransport})`;
       li.textContent = `${label}: ${d.connected ? "connected" : "DISCONNECTED"}${d.hb_age_ms != null ? `, heartbeat ${d.hb_age_ms} ms ago` : ""}`;
       $("devices").appendChild(li);
       $(`net-${name.toLowerCase()}`).classList.toggle("ok", d.connected);
@@ -126,6 +161,23 @@
       case "fault.raised": log(`FAULT ${d.code}: ${d.detail}`, "fault"); refresh(); break;
       case "backpressure": log(d.active ? "production blocked: queue full" : "production resumed: queue has space", d.active ? "warn" : ""); refresh(); break;
       case "device.status": log(`${d.name} ${d.connected ? "connected" : "disconnected"}`, d.connected ? "" : "warn"); refresh(); break;
+      case "transport.switching":
+        log(`switching ESP32 B to ${d.transport.toUpperCase()}; board will reboot`, "warn");
+        refresh(); break;
+      case "transport.changed":
+        log(`ESP32 B protocol changed to ${d.transport.toUpperCase()}`);
+        if (!$("feedback").textContent.startsWith("Protocol changed, but")) {
+          setFeedback(`ESP32 B is now using ${d.transport.toUpperCase()}.`);
+        }
+        refresh(); break;
+      case "transport.switch_failed":
+        log(`protocol switch to ${d.transport.toUpperCase()} failed: ${d.reason}`, "fault");
+        setFeedback(`Protocol switch failed: ${d.reason}`, true);
+        refresh(); break;
+      case "transport.persistence_failed":
+        log(`protocol changed, but gateway config was not saved: ${d.detail}`, "fault");
+        setFeedback(`Protocol changed, but gateway config could not be saved: ${d.detail}`, true);
+        refresh(); break;
       case "batch.started": log(`batch ${d.batch_id} started`); parts.clear(); refresh(); break;
       case "batch.completed":
         log(`batch ${d.batch_id} ${d.status}: accepted ${d.accepted}, rejected ${d.rejected}, cancelled ${d.cancelled}`);
@@ -154,7 +206,7 @@
     if (socket) socket.close();
     const url = resolveBase();
     socket = new WebSocket(url);
-    socket.onopen = () => { setLink(true); log(`connected to ${url}`); };
+    socket.onopen = () => { setLink(true); log(`connected to ${url}`); loadNetworkConfig(); };
     socket.onmessage = (msg) => {
       const ev = JSON.parse(msg.data);
       if (ev.type === "snapshot") renderSnapshot(ev.data); else onEvent(ev);
@@ -186,11 +238,39 @@
   $("pause").onclick = () => command("/api/batch/pause");
   $("resume").onclick = () => command("/api/batch/resume");
   $("stop").onclick = () => { if (confirm("Stop the batch? Queued parts will be cancelled.")) command("/api/batch/stop"); };
+  if ($("b-transport")) {
+    $("b-transport").onchange = () => {
+      $("modbus-host-field").classList.toggle("hidden", $("b-transport").value !== "modbus");
+      updateTransportControls();
+    };
+  }
+  if ($("modbus-host")) $("modbus-host").oninput = updateTransportControls;
+  if ($("apply-transport")) {
+    $("apply-transport").onclick = () => {
+      const transport = $("b-transport").value;
+      if (confirm(`Switch ESP32 B to ${transport.toUpperCase()}? This is only allowed while idle and will reboot the board.`)) {
+        const body = { transport };
+        if (transport === "modbus") body.modbus_host = $("modbus-host").value.trim();
+        command("/api/network/transport", body);
+      }
+    };
+  }
   $("reconnect").onclick = () => {
     const value = $("server").value.trim();
     if (value) localStorage.setItem("gateway", value); else localStorage.removeItem("gateway");
     connect(); refresh();
   };
+
+  document.querySelectorAll(".tab-button").forEach((button) => {
+    button.onclick = () => {
+      const selected = button.dataset.tab;
+      document.querySelectorAll(".tab-button").forEach((item) => {
+        item.classList.toggle("active", item === button);
+      });
+      $("overview-tab").classList.toggle("hidden", selected !== "overview");
+      $("results-tab").classList.toggle("hidden", selected !== "results");
+    };
+  });
 
   resolveBase();
   connect();

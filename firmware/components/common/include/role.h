@@ -15,12 +15,12 @@ inline Role parse_role(const char* text) {
 }
 
 // Transport for board B, from NVS station/transport. Board A has no transport (USB serial only).
-// Only "tcp" is implemented in the production firmware so far; "mqtt" and "modbus" are parsed but not built.
-enum class Transport { Unset, Tcp, Mqtt, Modbus, Invalid };
+enum class Transport { Unset, Tcp, Udp, Mqtt, Modbus, Invalid };
 
 inline Transport parse_transport(const char* text) {
     if (text == nullptr || text[0] == '\0') return Transport::Unset;
     if (std::strcmp(text, "tcp") == 0) return Transport::Tcp;
+    if (std::strcmp(text, "udp") == 0) return Transport::Udp;
     if (std::strcmp(text, "mqtt") == 0) return Transport::Mqtt;
     if (std::strcmp(text, "modbus") == 0) return Transport::Modbus;
     return Transport::Invalid;

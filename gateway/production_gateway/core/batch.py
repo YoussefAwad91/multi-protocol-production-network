@@ -33,7 +33,7 @@ class BatchParams:
     def from_mapping(cls, params: dict[str, Any]) -> "BatchParams":
         target = _int_field(params, "target", 1, 10_000)
         cycle_ms = _int_field(params, "cycle_ms", 50, 600_000)
-        insp_ms = _int_field(params, "insp_ms", 50, 600_000)
+        insp_ms = _int_field(params, "insp_ms", 1, 600_000)
         n = _int_field(params, "N", 1, 1_000_000)
         k = _int_field(params, "K", 0, n - 1)
         return cls(target=target, cycle_ms=cycle_ms, insp_ms=insp_ms, N=n, K=k)

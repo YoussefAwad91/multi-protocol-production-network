@@ -17,4 +17,39 @@ menu "Inspection Station"
         range 1 65535
         default 5000
 
+    choice INSPECTION_TRANSPORT
+        prompt "Production transport"
+        default INSPECTION_TRANSPORT_TCP
+        help "Runtime NVS transport overrides this build default."
+
+        config INSPECTION_TRANSPORT_TCP
+            bool "TCP"
+        config INSPECTION_TRANSPORT_MQTT
+            bool "MQTT TLS-PSK"
+        config INSPECTION_TRANSPORT_MODBUS
+            bool "Modbus TCP"
+    endchoice
+
+    config MODBUS_PRODUCTION_PORT
+        int "Modbus TCP server port"
+        range 1 65535
+        default 5502
+
+    config MODBUS_UNIT_ID
+        int "Modbus unit ID"
+        range 1 247
+        default 1
+
+    config MQTT_BROKER_URI
+        string "MQTT TLS-PSK broker URI"
+        default "mqtts://192.168.137.1:8883"
+
+    config MQTT_PRODUCTION_COMMAND_TOPIC
+        string "Board B command topic"
+        default "mct431/production/b/cmd"
+
+    config MQTT_PRODUCTION_STATUS_TOPIC
+        string "Board B response topic"
+        default "mct431/production/b/rsp"
+
 endmenu

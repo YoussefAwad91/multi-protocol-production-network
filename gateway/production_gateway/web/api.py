@@ -20,7 +20,7 @@ import asyncio
 import json
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
@@ -35,9 +35,14 @@ from ..orchestrator import ApiError, Orchestrator
 class StartRequest(BaseModel):
     target: int = Field(ge=1, le=10_000, description="number of parts in the batch")
     cycle_ms: int = Field(ge=50, le=600_000, description="production cycle time (ms)")
-    insp_ms: int = Field(ge=50, le=600_000, description="inspection time (ms)")
+    insp_ms: int = Field(ge=1, le=600_000, description="inspection time (ms)")
     N: int = Field(ge=1, le=1_000_000, description="inspection rule modulus")
     K: int = Field(ge=0, le=999_999, description="inspection rule offset (must be < N)")
+
+
+class TransportRequest(BaseModel):
+    transport: Literal["tcp", "udp", "mqtt", "modbus"]
+    modbus_host: str | None = None
 
 
 def create_app(cfg: GatewayConfig, orch: Orchestrator, bus: EventBus,
@@ -73,7 +78,17 @@ def create_app(cfg: GatewayConfig, orch: Orchestrator, bus: EventBus,
     async def config() -> dict[str, Any]:
         data = asdict(cfg)
         data["serial"].pop("port", None)  # hardware detail not needed by the HMI
+        data["network"]["b_transport"] = orch.current_transport
+        if orch.transport_manager is not None:
+            data["network"]["modbus_host"] = orch.transport_manager.modbus_host
         return data
+
+    @app.post("/api/network/transport", status_code=202)
+    async def set_transport(body: TransportRequest) -> dict[str, Any]:
+        return await orch.call("transport", {
+            "transport": body.transport,
+            "modbus_host": body.modbus_host,
+        })
 
     @app.post("/api/batch/start", status_code=202)
     async def start(body: StartRequest) -> dict[str, Any]:
